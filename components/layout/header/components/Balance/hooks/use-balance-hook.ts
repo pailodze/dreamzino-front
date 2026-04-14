@@ -3,6 +3,7 @@ import { IBalance } from "@/types/balance";
 import { useMemo, useState } from "react";
 import { ISelectedBalance } from "@/components/layout/header/components/Balance/types/interfaces/selected-balance";
 import { CryptoNamesEnum } from "@/types/enums/crypto-names";
+import { STORAGE_KEYS } from "@/config";
 
 export const useBalance = (
   balances: IBalance[],
@@ -12,7 +13,7 @@ export const useBalance = (
   const [isOpen, setIsOpen] = useState(false);
   const [shouldHideZeroBalances, setShouldHideZeroBalances] = useState(() => {
     if (typeof window === "undefined") return false;
-    return localStorage.getItem("hide_zero_balances") === "true";
+    return localStorage.getItem(STORAGE_KEYS.HideZeroBalances) === "true";
   });
   const [selectedBalanceName, setSelectedBalanceName] =
     useState(activeBalanceName);
@@ -23,7 +24,7 @@ export const useBalance = (
 
   const onHideZeroBalanceToggleValueChange = (value: boolean) => {
     setShouldHideZeroBalances(value);
-    localStorage.setItem("hide_zero_balances", String(value));
+    localStorage.setItem(STORAGE_KEYS.HideZeroBalances, String(value));
   };
 
   const selectedBalance: ISelectedBalance = useMemo(() => {

@@ -4,7 +4,8 @@ import {FC, PropsWithChildren, useCallback, useEffect, useState} from "react";
 import { useWebsocket } from "@/hooks/use-websocket";
 import { getCookie } from "cookies-next/client";
 import { userService } from "@/features/profile/services/user";
-import { API_CONFIG } from "@/config";
+import { COOKIE_NAMES, SOCKET_ACTIONS } from "@/config";
+import { getCookieName } from "@/lib/get-cookie-name";
 import { useDepositStatusToast } from "@/hooks/use-deposit-status-toast";
 import { ITransaction } from "@/types/transaction";
 import { usePathname } from "next/navigation";
@@ -20,9 +21,6 @@ import useAuthStore from "@/store/auth";
 interface Props extends PropsWithChildren {
   transactions: ITransaction[];
 }
-
-export const CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY =
-  "CLOSED_PENDING_TRANSACTION_IDS";
 
 const SocketProvider: FC<Props> = (props) => {
   const [isTransactionsRendered, setIsTransactionsRenderer] = useState(false);
@@ -66,7 +64,7 @@ const SocketProvider: FC<Props> = (props) => {
   useEffect(() => {
     addListener({
       id: 151,
-      action: "DAILY_WAGER_COMPLETED",
+      action: SOCKET_ACTIONS.DailyWagerCompleted,
       update: handleDailyWagerCompleted,
     });
   }, [addListener, handleDailyWagerCompleted]);
@@ -102,7 +100,7 @@ const SocketProvider: FC<Props> = (props) => {
   useEffect(() => {
     addListener({
       id: 150,
-      action: "FREESPIN_REWARD",
+      action: SOCKET_ACTIONS.FreespinReward,
       update: handleFreespinReward,
     });
   }, [addListener, handleFreespinReward]);
@@ -121,7 +119,7 @@ const SocketProvider: FC<Props> = (props) => {
   useEffect(() => {
     addListener({
       id: 154,
-      action: "VERIFICATION_FREESPINS_USED",
+      action: SOCKET_ACTIONS.VerificationFreespinsUsed,
       update: handleVerificationFreespinsUsed,
     });
   }, [addListener, handleVerificationFreespinsUsed]);
@@ -129,7 +127,7 @@ const SocketProvider: FC<Props> = (props) => {
   useEffect(() => {
     addListener({
       id: 152,
-      action: "BALANCE_UPDATED",
+      action: SOCKET_ACTIONS.BalanceUpdated,
       update: () => fetchBalances(),
     });
   }, [addListener, fetchBalances]);
@@ -137,7 +135,7 @@ const SocketProvider: FC<Props> = (props) => {
   useEffect(() => {
     addListener({
       id: 153,
-      action: "DEPOSIT",
+      action: SOCKET_ACTIONS.Deposit,
       update: handleDepositNotification,
     });
   }, [addListener, handleDepositNotification]);
@@ -163,10 +161,7 @@ const SocketProvider: FC<Props> = (props) => {
   }, [addDepositStatusToast, doesClosedPendingTransactionOrderIdsIncludeId, isTransactionsRendered, props.transactions]);
 
   useEffect(() => {
-    const cookieName = API_CONFIG.isStaging
-      ? "staging_accessToken"
-      : "accessToken";
-    if (!!getCookie(cookieName)) {
+    if (!!getCookie(getCookieName(COOKIE_NAMES.AccessToken))) {
       userService.ping();
       setInterval(() => {
         userService.ping();

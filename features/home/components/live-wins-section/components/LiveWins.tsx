@@ -3,6 +3,7 @@ import { ILatestBet } from "@/types/latest-bet";
 import { FC, useEffect, useState } from "react";
 import { useWebsocket } from "@/hooks/use-websocket";
 import RecentWinItem from "@/features/transactions/components/recent-wins/RecentWinItem";
+import { SOCKET_ACTIONS } from "@/config";
 
 interface Props {
   latestBets: ILatestBet[];
@@ -20,7 +21,7 @@ const LiveWins: FC<Props> = (props) => {
 
   useEffect(() => {
     addListener({
-      action: "LATEST_BETS",
+      action: SOCKET_ACTIONS.LatestBets,
       update: (data) => {
         setLiveWins((prevState) => {
           const values = [...prevState];

@@ -16,6 +16,7 @@ import useAuthStore from "@/store/auth";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
 import { useTranslations } from "next-intl";
+import { SOCKET_ACTIONS } from "@/config";
 
 dayjs.extend(utc);
 
@@ -60,13 +61,13 @@ const LatestBets: FC<Props> = (props) => {
   }, [props.latestBets]);
 
   useEffect(() => {
-    subscribeEvent('SUBSCRIBE', 'LATEST_BETS');
+    subscribeEvent(SOCKET_ACTIONS.Subscribe, SOCKET_ACTIONS.LatestBets);
   }, [subscribeEvent]);
 
   useEffect(() => {
     addListener({
       id: 1,
-      action: 'LATEST_BETS',
+      action: SOCKET_ACTIONS.LatestBets,
       update: (data) => {
         const newBet: ILatestBet = data.data;
 

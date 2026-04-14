@@ -1,4 +1,4 @@
-import { API_CONFIG, PUBLIC_PATTERNS } from "@/config";
+import { API_CONFIG, COOKIE_NAMES, HTTP_HEADERS, PUBLIC_PATTERNS } from "@/config";
 import {
   IData,
   IPaginatedData,
@@ -21,7 +21,7 @@ export const baseFetch = async <T, P extends boolean = false>(
   let userIp;
   let userCountry;
   let userAgent;
-  const cookieName = getCookieName("accessToken");
+  const cookieName = getCookieName(COOKIE_NAMES.AccessToken);
 
   if (typeof window === "undefined") {
     const { cookies } = await import("next/headers");
@@ -30,12 +30,12 @@ export const baseFetch = async <T, P extends boolean = false>(
     const headersStore = await nextHeaders();
 
     accessToken = cookieStore.get(cookieName)?.value;
-    userIp = headersStore.get("real-ip");
-    userCountry = headersStore.get("real-country");
-    userAgent = headersStore.get("real-user-agent");
+    userIp = headersStore.get(HTTP_HEADERS.RealIp);
+    userCountry = headersStore.get(HTTP_HEADERS.RealCountry);
+    userAgent = headersStore.get(HTTP_HEADERS.RealUserAgent);
   } else {
     accessToken = getCookie(cookieName);
-    userCountry = getCookie("user_country") as string | undefined;
+    userCountry = getCookie(COOKIE_NAMES.UserCountry) as string | undefined;
   }
 
 
@@ -46,7 +46,7 @@ export const baseFetch = async <T, P extends boolean = false>(
   };
 
   if (typeof window === "undefined" && process.env.WAF_BYPASS_SECRET) {
-    headers["X-WAF-Bypass"] = process.env.WAF_BYPASS_SECRET;
+    headers[HTTP_HEADERS.WafBypass] = process.env.WAF_BYPASS_SECRET;
   }
 
   if (!isFormData) {
@@ -66,19 +66,19 @@ export const baseFetch = async <T, P extends boolean = false>(
 
   if (userIp) {
     Object.assign(headers, {
-      "X-IP-Address-Real-IP-X": userIp,
+      [HTTP_HEADERS.RealIpSource]: userIp,
     });
   }
 
   if (userCountry) {
     Object.assign(headers, {
-      "X-IP-Country-Real-IP-X": userCountry,
+      [HTTP_HEADERS.RealCountrySource]: userCountry,
     });
   }
 
   if (userAgent) {
     Object.assign(headers, {
-      "X-IP-User-Agent-Real-IP-X": userAgent,
+      [HTTP_HEADERS.RealUserAgentSource]: userAgent,
     });
   }
 

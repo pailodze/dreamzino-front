@@ -11,6 +11,7 @@ import NavbarMenuIcon from "@/components/ui/icons/NavbarMenuIcon";
 import { IUser } from "@/types/user";
 import useDialogsStore from "@/features/dialogs/stores";
 import { show as showIntercom } from "@intercom/messenger-js-sdk";
+import { PROFILE_ROUTES } from "@/config";
 
 interface UseMobileNavbarProps {
   user: IUser | null;
@@ -53,7 +54,7 @@ export const useMobileNavbar = ({ user }: UseMobileNavbarProps) => {
     {
       title: 'Profile',
       icon: <ProfileIcon />,
-      href: '/profile/dashboard',
+      href: PROFILE_ROUTES.Dashboard,
       isActive: pathName.startsWith('/profile'),
     }
   ];

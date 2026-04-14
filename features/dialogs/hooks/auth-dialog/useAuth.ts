@@ -8,7 +8,8 @@ import { authSchema, signUpSchema, extendedSignUpSchema } from "@/features/dialo
 import { AuthActionType } from "../types/auth-action";
 import { useWebsocket } from "@/hooks/use-websocket";
 import { getCookie } from "cookies-next/client";
-import { API_CONFIG } from "@/config";
+import { COOKIE_NAMES } from "@/config";
+import { getCookieName } from "@/lib/get-cookie-name";
 import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
 import { useAffiliateData } from "@/features/affiliate/hooks/use-affiliate-data";
@@ -43,8 +44,7 @@ export const useAuth = (authType: AuthActionType, registrationSource?: string, e
     });
 
     const authenticateWebSocket = useCallback(() => {
-        const cookieName = API_CONFIG.isStaging ? 'staging_accessToken' : 'accessToken';
-        const token = getCookie(cookieName);
+        const token = getCookie(getCookieName(COOKIE_NAMES.AccessToken));
         if (token) {
             authenticate(token);
         }

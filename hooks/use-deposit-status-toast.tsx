@@ -6,7 +6,7 @@ import DepositToast from "@/features/transactions/components/deposit-toast/Depos
 import { TransactionStatusEnum } from "@/types/enums/transaction-status";
 import { Toast } from "@/features/notifications/stores";
 import useBalanceStore from "@/store/balance";
-import { CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY } from "@/providers/SocketProvider";
+import { STORAGE_KEYS } from "@/config";
 
 export const useDepositStatusToast = () => {
   const { addToast, removeToast } = useToasts();
@@ -15,7 +15,7 @@ export const useDepositStatusToast = () => {
   const getPendingTransactionOrderIds = useCallback(() => {
     if (typeof window === "undefined" || typeof localStorage?.getItem !== "function") return [];
     const closedPendingTransactionIdsString = localStorage.getItem(
-      CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY,
+      STORAGE_KEYS.ClosedPendingTransactionIds,
     );
     const parsedClosedPendingTransactionIds: string[] = JSON.parse(
       closedPendingTransactionIdsString ?? "[]",
@@ -29,7 +29,7 @@ export const useDepositStatusToast = () => {
       const pendingTransactionOrderIds = getPendingTransactionOrderIds();
       pendingTransactionOrderIds.push(orderId);
       localStorage.setItem(
-        CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY,
+        STORAGE_KEYS.ClosedPendingTransactionIds,
         JSON.stringify(pendingTransactionOrderIds),
       );
     },

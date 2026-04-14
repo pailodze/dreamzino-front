@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { STORAGE_KEYS } from "@/config";
 
 export enum OnboardingStepId {
   KYC = "kyc",
@@ -43,13 +44,13 @@ const useOnboardingStore = create<OnboardingState>((set) => ({
     set({ completedSteps: new Set(steps) }),
   dismissOnboarding: () => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("onboarding_dismissed", "true");
+      localStorage.setItem(STORAGE_KEYS.OnboardingDismissed, "true");
     }
     set({ isOnboardingActive: false });
   },
   isOnboardingDismissed: () => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("onboarding_dismissed") === "true";
+      return localStorage.getItem(STORAGE_KEYS.OnboardingDismissed) === "true";
     }
     return false;
   },

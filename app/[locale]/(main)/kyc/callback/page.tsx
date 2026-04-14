@@ -2,6 +2,7 @@ import { FC } from "react";
 import { cookies } from "next/headers";
 import { getCookieName } from "@/lib/get-cookie-name";
 import Link from "next/link";
+import { PROFILE_ROUTES } from "@/config";
 
 const KycCallbackPage: FC = async () => {
     const cookieStore = await cookies();
@@ -22,7 +23,7 @@ const KycCallbackPage: FC = async () => {
                         Your identity verification has been submitted and is being processed.
                     </p>
                     <Link
-                        href="/profile/security"
+                        href={PROFILE_ROUTES.Security}
                         className="mt-2 px-6 h-[40px] flex items-center justify-center rounded-[8px] bg-primary text-white text-sm font-medium"
                     >
                         Back to Profile

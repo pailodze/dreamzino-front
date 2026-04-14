@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import { STORAGE_KEYS } from '@/config';
 
 interface TrackingProperties {
   utm_source?: string;
@@ -23,7 +24,7 @@ export const useTrackingProperties = (): TrackingProperties => {
     const urlParams = new URLSearchParams(window.location.search);
 
     // Get stored UTM params from sessionStorage (set on first visit)
-    const storedUtm = sessionStorage.getItem('utm_params');
+    const storedUtm = sessionStorage.getItem(STORAGE_KEYS.UtmParams);
     const utmParams = storedUtm ? JSON.parse(storedUtm) : {};
 
     // Current URL params take precedence
@@ -34,7 +35,7 @@ export const useTrackingProperties = (): TrackingProperties => {
 
     // Store UTM params if present in URL
     if (urlParams.get('utm_source')) {
-      sessionStorage.setItem('utm_params', JSON.stringify({
+      sessionStorage.setItem(STORAGE_KEYS.UtmParams, JSON.stringify({
         utm_source,
         utm_campaign,
         utm_medium,
@@ -73,7 +74,7 @@ export const getTrackingProperties = (): TrackingProperties => {
 
   const urlParams = new URLSearchParams(window.location.search);
 
-  const storedUtm = sessionStorage.getItem('utm_params');
+  const storedUtm = sessionStorage.getItem(STORAGE_KEYS.UtmParams);
   const utmParams = storedUtm ? JSON.parse(storedUtm) : {};
 
   const utm_source = urlParams.get('utm_source') || utmParams.utm_source;

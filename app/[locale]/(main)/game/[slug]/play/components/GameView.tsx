@@ -4,6 +4,7 @@ import { FC, useEffect, useState, useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
 import useBalanceStore from "@/store/balance";
 import LoadingAnimation from "@/components/ui/loading-animation";
+import { GAME_IFRAME_MESSAGES } from "@/config";
 
 interface Props {
   gameSlug: string;
@@ -41,9 +42,9 @@ const GameView: FC<Props> = (props) => {
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
       // Handle backToLobby from exit page
-      if (event.data?.action === 'backToLobby') {
+      if (event.data?.action === GAME_IFRAME_MESSAGES.BackToLobby) {
         try {
-          (event.source as Window)?.postMessage({ action: 'backToLobbyAck' }, event.origin || '*');
+          (event.source as Window)?.postMessage({ action: GAME_IFRAME_MESSAGES.BackToLobbyAck }, event.origin || '*');
         } catch {
           // Ignore errors
         }

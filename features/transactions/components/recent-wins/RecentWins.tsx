@@ -6,6 +6,7 @@ import RecentWinIcon from "@/components/ui/icons/RecentWinIcon";
 import { useWebsocket } from "@/hooks/use-websocket";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { SOCKET_ACTIONS } from "@/config";
 
 interface Props {
     recentBigWins: IRecentBigWin[];
@@ -21,13 +22,13 @@ const RecentWins: FC<Props> = (props) => {
     }, [props.recentBigWins]);
 
     useEffect(() => {
-        subscribeEvent('SUBSCRIBE', 'RECENT_BIG_WINS');
+        subscribeEvent(SOCKET_ACTIONS.Subscribe, SOCKET_ACTIONS.RecentBigWins);
     }, [subscribeEvent]);
 
     useEffect(() => {
         addListener({
             id: 2,
-            action: 'RECENT_BIG_WINS',
+            action: SOCKET_ACTIONS.RecentBigWins,
             update: (data) => {
                 const newBigWin: IRecentBigWin = data.data;
                 setRecentBigWins((prevState) => {

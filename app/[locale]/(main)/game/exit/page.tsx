@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from "@/i18n/navigation";
 import { BASE_URL as PARENT_ORIGIN } from "@/config/site";
+import { GAME_IFRAME_MESSAGES } from "@/config";
 
 export default function GameExitPage() {
   const router = useRouter();
@@ -25,11 +26,11 @@ export default function GameExitPage() {
       return;
     }
 
-    const message = { action: 'backToLobby', timestamp: Date.now() };
+    const message = { action: GAME_IFRAME_MESSAGES.BackToLobby, timestamp: Date.now() };
 
     // Listen for acknowledgment from parent
     const handleMessage = (event: MessageEvent) => {
-      if (event.data?.action === 'backToLobbyAck') {
+      if (event.data?.action === GAME_IFRAME_MESSAGES.BackToLobbyAck) {
         acknowledgedRef.current = true;
         setStatus('Redirecting to lobby...');
       }

@@ -1,4 +1,5 @@
 import {IAffiliateKeys} from "@/features/affiliate/affiliate-provider/types/interfaces/affiliate-keys";
+import {COOKIE_NAMES} from "@/config";
 
 export const AFFILIATE_PARAM_KEYS: { [key: string]: IAffiliateKeys } = {
   referralCode: {
@@ -19,7 +20,7 @@ export const AFFILIATE_PARAM_KEYS: { [key: string]: IAffiliateKeys } = {
   },
   invite: {
     queryParamKey: "invite",
-    cookieKey: "invite_code",
+    cookieKey: COOKIE_NAMES.InviteCode,
   }
 };
 

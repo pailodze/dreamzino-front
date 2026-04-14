@@ -1,14 +1,15 @@
 import * as sessionReplay from '@amplitude/session-replay-browser';
+import { STORAGE_KEYS } from '@/config';
 
 let initialized = false;
 
 export const getDeviceId = (): string => {
   if (typeof window === 'undefined') return '';
 
-  let deviceId = localStorage.getItem('amplitude_device_id');
+  let deviceId = localStorage.getItem(STORAGE_KEYS.AmplitudeDeviceId);
   if (!deviceId) {
     deviceId = crypto.randomUUID();
-    localStorage.setItem('amplitude_device_id', deviceId);
+    localStorage.setItem(STORAGE_KEYS.AmplitudeDeviceId, deviceId);
   }
   return deviceId;
 };

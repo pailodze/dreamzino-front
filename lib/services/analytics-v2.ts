@@ -2,6 +2,7 @@
 
 import { baseFetch } from '@/lib/base-fetch'
 import { getDeviceId } from '@/lib/amplitude-session'
+import { STORAGE_KEYS } from '@/config'
 
 // Capture event (fire-and-forget)
 const capture = (
@@ -46,7 +47,7 @@ const identify = (
 // Reset (for logout)
 const reset = (): void => {
   if (typeof window === 'undefined') return
-  localStorage.removeItem('amplitude_device_id')
+  localStorage.removeItem(STORAGE_KEYS.AmplitudeDeviceId)
 }
 
 // Track revenue event (fire-and-forget)

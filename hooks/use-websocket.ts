@@ -4,7 +4,15 @@ import {useCallback, useEffect, useRef} from 'react';
 import {getCookie} from 'cookies-next/client';
 import {SocketObserverType} from '@/types/socket';
 import socketStore from '@/store/socket';
-import {API_CONFIG, MAX_RECONNECT_ATTEMPTS} from "@/config";
+import {
+  API_CONFIG,
+  COOKIE_NAMES,
+  MAX_RECONNECT_ATTEMPTS,
+  SOCKET_ACTIONS,
+  SOCKET_PING_INTERVAL_MS,
+  SOCKET_RECONNECT_BASE_DELAY_MS,
+} from "@/config";
+import {getCookieName} from "@/lib/get-cookie-name";
 
 export const useWebsocket = () => {
   const {
@@ -35,16 +43,15 @@ export const useWebsocket = () => {
         if (socket.readyState === WebSocket.OPEN) {
           socket.send('ping');
         }
-      }, 200000);
+      }, SOCKET_PING_INTERVAL_MS);
 
       // Send queued messages
       prevMessages.map((m) => socket.send(JSON.stringify(m)));
 
       // Auto-authenticate if user has token
-      const cookieName = API_CONFIG.isStaging ? 'staging_accessToken' : 'accessToken';
-      const token = getCookie(cookieName);
+      const token = getCookie(getCookieName(COOKIE_NAMES.AccessToken));
       if (token) {
-        socket.send(JSON.stringify({ action: 'AUTH', token }));
+        socket.send(JSON.stringify({ action: SOCKET_ACTIONS.Auth, token }));
       }
     }
   }, [prevMessages, setReconnectAttempts, socket]);
@@ -57,12 +64,12 @@ export const useWebsocket = () => {
       const type = data.type;
 
       // Handle authentication responses
-      if (type === 'AUTH_SUCCESS') {
+      if (type === SOCKET_ACTIONS.AuthSuccess) {
         setIsAuthenticated(true);
         return;
       }
 
-      if (type === 'AUTH_FAILED') {
+      if (type === SOCKET_ACTIONS.AuthFailed) {
         setIsAuthenticated(false);
         return;
       }
@@ -114,7 +121,7 @@ export const useWebsocket = () => {
     clearSubscriptions();
 
     if (reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
-      const delay = 5000 * (reconnectAttempts + 1);
+      const delay = SOCKET_RECONNECT_BASE_DELAY_MS * (reconnectAttempts + 1);
       setReconnectAttempts(socketStore.getState().reconnectAttempts + 1);
       setTimeout(() => {
         connect();
@@ -129,7 +136,7 @@ export const useWebsocket = () => {
   const authenticate = useCallback((token: string) => {
     const currentSocket = socketStore.getState().socket;
     if (currentSocket && currentSocket.readyState === WebSocket.OPEN) {
-      currentSocket.send(JSON.stringify({ action: 'AUTH', token }));
+      currentSocket.send(JSON.stringify({ action: SOCKET_ACTIONS.Auth, token }));
     }
   }, []);
 

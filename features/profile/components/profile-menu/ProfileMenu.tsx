@@ -13,6 +13,7 @@ import ProfileLogoutIcon from "@/components/ui/icons/ProfileLogoutIcon";
 import RolloverIcon from "@/components/ui/icons/RolloverIcon";
 import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
+import { PROFILE_ROUTES } from "@/config";
 
 const ProfileMenu: FC = () => {
     const pathname = usePathname();
@@ -21,11 +22,11 @@ const ProfileMenu: FC = () => {
 
     const tabs = useMemo(
         () => [
-            { href: '/profile/dashboard', title: t('profile.dashboard'), icon: <DashboardIcon /> },
-            { href: '/profile/transactions', title: t('profile.transaction'), icon: <ProfileTransactionIcon /> },
-            { href: "/profile/bet-history" , title: t('profile.betHistory'), icon: <BetHistoryIcon /> },
-            { href: '/profile/rollovers', title: t('profile.rollovers'), icon: <RolloverIcon /> },
-            { href: '/profile/security', title: t('profile.security'), icon: <SecurityIcon /> },
+            { href: PROFILE_ROUTES.Dashboard, title: t('profile.dashboard'), icon: <DashboardIcon /> },
+            { href: PROFILE_ROUTES.Transactions, title: t('profile.transaction'), icon: <ProfileTransactionIcon /> },
+            { href: PROFILE_ROUTES.BetHistory, title: t('profile.betHistory'), icon: <BetHistoryIcon /> },
+            { href: PROFILE_ROUTES.Rollovers, title: t('profile.rollovers'), icon: <RolloverIcon /> },
+            { href: PROFILE_ROUTES.Security, title: t('profile.security'), icon: <SecurityIcon /> },
             { title: t('profile.logout'), onClick: async () => { gtag.reset(); amp.reset(); await logOut(); }, icon: <ProfileLogoutIcon /> }
         ],
         [t],
@@ -33,7 +34,7 @@ const ProfileMenu: FC = () => {
 
     const selectedKey = useMemo(() => {
         const active = tabs.find((tab) => pathname.endsWith(tab.href ?? ''));
-        return active?.href ?? "/profile/dashboard";
+        return active?.href ?? PROFILE_ROUTES.Dashboard;
     }, [pathname, tabs]);
 
     return (

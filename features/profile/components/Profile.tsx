@@ -10,6 +10,7 @@ import { userService } from "@/features/profile/services/user";
 import { IActiveBonus } from "@/types/active-bonus";
 import UserIcon from "@/components/ui/icons/UserIcon";
 import { logOut } from "@/features/auth/actions";
+import { PROFILE_ROUTES } from "@/config";
 
 interface ProfileUser {
 	username: string;
@@ -228,7 +229,7 @@ const Profile: FC<ProfileProps> = ({
 			{/* Vertical menu items */}
 			<div className="mt-4 flex flex-col gap-2">
 				<Link
-					href="/profile/dashboard"
+					href={PROFILE_ROUTES.Dashboard}
 					onClick={onClose}
 					className="flex items-center gap-3 rounded-[8px] bg-[#ffffff1a] px-4 py-3 text-sm font-medium hover:bg-[#ffffff26]"
 				>
@@ -238,7 +239,7 @@ const Profile: FC<ProfileProps> = ({
 					<span>Profile</span>
 				</Link>
 				<Link
-					href="/profile/transactions"
+					href={PROFILE_ROUTES.Transactions}
 					onClick={onClose}
 					className="flex items-center gap-3 rounded-[8px] bg-[#ffffff1a] px-4 py-3 text-sm font-medium hover:bg-[#ffffff26]"
 				>
@@ -254,7 +255,7 @@ const Profile: FC<ProfileProps> = ({
 					<span>Transaction</span>
 				</Link>
 				<Link
-					href="/profile/bet-history"
+					href={PROFILE_ROUTES.BetHistory}
 					onClick={onClose}
 					className="flex items-center gap-3 rounded-[8px] bg-[#ffffff1a] px-4 py-3 text-sm font-medium hover:bg-[#ffffff26]"
 				>

@@ -8,6 +8,7 @@ import Button from "@/components/ui/button/Button";
 import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 import {useTranslations} from "next-intl";
+import {STORAGE_KEYS} from "@/config";
 
 interface Props {
     balances: IBalance[];
@@ -20,12 +21,12 @@ const BalancesList: FC<Props> = (props) => {
     const t = useTranslations();
     const [shouldHideZeroBalances, setShouldHideZeroBalances] = useState(() => {
         if (typeof window === "undefined") return false;
-        return localStorage.getItem("hide_zero_balances") === "true";
+        return localStorage.getItem(STORAGE_KEYS.HideZeroBalances) === "true";
     });
 
     const handleHideZeroBalancesChange = useCallback((value: boolean) => {
         setShouldHideZeroBalances(value);
-        localStorage.setItem("hide_zero_balances", String(value));
+        localStorage.setItem(STORAGE_KEYS.HideZeroBalances, String(value));
     }, []);
 
     const balances = useMemo(() => {

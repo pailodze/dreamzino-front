@@ -4,8 +4,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { decodeJwt } from "jose";
 import { PRIVATE_ROUTES } from "@/config/private-routes";
 import { INGRESS_HEADERS } from "@/config/vercel";
-import { API_CONFIG, MAINTENANCE_TTL } from "@/config";
+import { API_CONFIG, COOKIE_NAMES, HTTP_HEADERS, MAINTENANCE_TTL } from "@/config";
 import { detectDevice } from "@/lib/detect-device";
+import { getCookieName } from "@/lib/get-cookie-name";
 
 let cachedMaintenanceStatus: boolean = false;
 let cachedMaintenanceAt = 0;
@@ -18,7 +19,7 @@ const checkMaintenanceStatus = async (): Promise<boolean> => {
     try {
         const headers: Record<string, string> = {};
         if (process.env.WAF_BYPASS_SECRET) {
-            headers['X-WAF-Bypass'] = process.env.WAF_BYPASS_SECRET;
+            headers[HTTP_HEADERS.WafBypass] = process.env.WAF_BYPASS_SECRET;
         }
         const response = await fetch(`${API_CONFIG.apiUrl}/maintenance`, {
             cache: 'no-store',
@@ -93,25 +94,23 @@ export default async function middleware(req: NextRequest) {
         checkIfUserIsLoggedIn(req);
     }
 
-    req.headers.set("x-pathname", pathname);
-    req.headers.set("real-ip", userIpAddress);
-    req.headers.set("real-country", userCountry);
-    req.headers.set("real-user-agent", userAgent || "unknown");
+    req.headers.set(HTTP_HEADERS.Pathname, pathname);
+    req.headers.set(HTTP_HEADERS.RealIp, userIpAddress);
+    req.headers.set(HTTP_HEADERS.RealCountry, userCountry);
+    req.headers.set(HTTP_HEADERS.RealUserAgent, userAgent || "unknown");
     const response = handleI18NRouting(req);
     if (userCountry && userCountry !== "unknown") {
-        response.cookies.set("user_country", userCountry, { path: "/", maxAge: 86400 });
+        response.cookies.set(COOKIE_NAMES.UserCountry, userCountry, { path: "/", maxAge: 86400 });
     }
     const inviteParam = req.nextUrl.searchParams.get("invite");
     if (inviteParam) {
-        response.cookies.set("invite_code", inviteParam, { path: "/", maxAge: 30 * 24 * 60 * 60 });
+        response.cookies.set(COOKIE_NAMES.InviteCode, inviteParam, { path: "/", maxAge: 30 * 24 * 60 * 60 });
     }
     return response;
 }
 
 const checkIfUserIsLoggedIn = (req: NextRequest) => {
-    const isStaging = API_CONFIG.isStaging;
-    const cookieName = isStaging ? "staging_accessToken" : "accessToken";
-    const accessToken = req.cookies.get(cookieName)?.value;
+    const accessToken = req.cookies.get(getCookieName(COOKIE_NAMES.AccessToken))?.value;
 
     if (!accessToken) {
         req.nextUrl.pathname = "/";

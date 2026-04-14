@@ -1,16 +1,14 @@
 "use client";
 
 import { useCallback } from "react";
-import { API_CONFIG } from "@/config";
+import { COOKIE_NAMES } from "@/config";
 import { getCookie } from "cookies-next/client";
 import { userService } from "@/features/profile/services/user";
+import { getCookieName } from "@/lib/get-cookie-name";
 
 export const usePingUser = () => {
   const ping = useCallback(() => {
-    const cookieName = API_CONFIG.isStaging
-      ? "staging_accessToken"
-      : "accessToken";
-    if (!!getCookie(cookieName)) {
+    if (!!getCookie(getCookieName(COOKIE_NAMES.AccessToken))) {
       setInterval(() => {
         userService.ping();
       }, 30000);

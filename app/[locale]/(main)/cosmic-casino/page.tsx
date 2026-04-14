@@ -4,6 +4,7 @@ import {getCookieName} from "@/lib/get-cookie-name";
 import {baseFetch} from "@/lib/base-fetch";
 import {redirect} from "@/i18n/navigation";
 import {FC} from "react";
+import {COOKIE_NAMES} from "@/config";
 
 interface IParams {
     locale: string;
@@ -15,10 +16,10 @@ interface ISearchParams {
 
 const CosmicCasinoPage: FC<{ searchParams: Promise<ISearchParams>, params: Promise<IParams> }> = async (props) => {
     const [searchParams, cookieStore, params] = await Promise.all([props.searchParams, cookies(), props.params]);
-    const invite = searchParams.invite || cookieStore.get("invite_code")?.value;
+    const invite = searchParams.invite || cookieStore.get(COOKIE_NAMES.InviteCode)?.value;
     const { locale } = params;
 
-    const accessToken = cookieStore.get(getCookieName("accessToken"))?.value;
+    const accessToken = cookieStore.get(getCookieName(COOKIE_NAMES.AccessToken))?.value;
 
     if (accessToken) {
         // Try new Journey API first, fall back to old verification rewards

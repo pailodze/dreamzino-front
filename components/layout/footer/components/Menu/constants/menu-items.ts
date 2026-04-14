@@ -1,12 +1,13 @@
 import { IMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/menu-item";
+import { PROFILE_ROUTES } from "@/config";
 
 export const MENU_ITEMS_CONSTANT: IMenuItem[] = [
   {
     name: "Personal Details",
     subMenu: [
-      { label: "Account Settings", href: "/profile/dashboard" },
-      { label: "Verification", href: "/profile/verification" },
-      { label: "Security", href: "/profile/security" },
+      { label: "Account Settings", href: PROFILE_ROUTES.Dashboard },
+      { label: "Verification", href: PROFILE_ROUTES.Verification },
+      { label: "Security", href: PROFILE_ROUTES.Security },
     ],
   },
   {

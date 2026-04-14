@@ -19,6 +19,7 @@ import {getCookie} from "cookies-next/client";
 import useAuthStore from "@/store/auth";
 import {gtag} from "@/lib/services/analytics";
 import {amp} from "@/lib/services/analytics-v2";
+import {COOKIE_NAMES} from "@/config";
 
 interface ClaimBonusByPhoneOtpDialogProps extends IDialogProps {
     promoCode?: string;
@@ -63,7 +64,7 @@ const ClaimBonusByPhoneOtpDialog: FC<ClaimBonusByPhoneOtpDialogProps> = (props) 
     const [resendCountdown, setResendCountdown] = useState(0);
     const [selectedCountryCode, setSelectedCountryCode] = useState(() => {
         if (prefill) return prefill.countryCode;
-        const country = getCookie('user_country')?.toString().toUpperCase() || '';
+        const country = getCookie(COOKIE_NAMES.UserCountry)?.toString().toUpperCase() || '';
         return COUNTRY_DIAL_CODES.some(c => c.code === country) ? country : '';
     });
     const [phoneLengthError, setPhoneLengthError] = useState('');
