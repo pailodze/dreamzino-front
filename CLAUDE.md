@@ -27,59 +27,129 @@ bun run upload-images     # Upload to Cloudflare R2
 - **Zustand** for client state, **SWR** for data fetching
 - **next-intl** for i18n (12 locales: en, es, ae, de, fr, it, ja, pl, pt, ru, zh, da)
 
-### Key Directories
+### Top-Level Structure (no `src/` — everything at project root)
 
 ```
-src/
-├── app/[locale]/           # Next.js App Router with locale routing
-│   ├── layout.tsx          # Root layout: fonts, HeroUI, NextIntl
-│   ├── (main)/             # Authenticated shell with providers
-│   │   ├── layout.tsx      # Fetches user, categories, transactions; wraps with providers
-│   │   └── [routes]/       # Feature routes (game, profile, vip-club, wheel, etc.)
-│   └── (maintenance)/      # Maintenance mode page
-├── shared/
-│   ├── api/base/           # baseFetch wrapper with caching, auth headers
-│   ├── components/         # Reusable UI (Header, SideNav, Footer, MobileNavbar)
-│   ├── hooks/              # Custom hooks (use-websocket, use-deposit-status-toast)
-│   ├── providers/          # Context providers (Socket, Auth, Dialogs, Affiliate, PWA)
-│   ├── services/           # API service modules (user, game, categories, etc.)
-│   ├── stores/             # Zustand stores (auth, balance, dialogs, socket, etc.)
-│   └── constants/          # Private routes, headers, enums
-├── config/                 # Typed config objects (API_CONFIG, HOST_CONFIG, etc.)
-├── i18n/                   # next-intl routing & request handling
-└── lib/                    # Image loader, CDN URL helpers
+├── app/                       # Next.js App Router (routes only)
+│   ├── [locale]/
+│   │   ├── layout.tsx         # Root locale layout: fonts, HeroUI, NextIntl
+│   │   ├── (main)/            # Authenticated shell (layout fetches user/categories/notifications)
+│   │   ├── (maintenance)/maintenance/page.tsx
+│   │   └── (report)/campaign-report/page.tsx
+│   ├── api/health/route.ts
+│   ├── logout/route.ts, peka/route.ts
+│   ├── layout.tsx, page.tsx, globals.scss, manifest.ts, robots.ts, sitemap.ts
+│
+├── components/
+│   ├── ui/                    # Generic primitives (button, input, modal, drawer, etc.)
+│   ├── layout/                # Header, Footer, SideNav, MobileNavbar, Section, ScrollRestoration
+│   └── common/                # Cross-feature reusable (empty-content, error-card, faq, info, etc.)
+│
+├── features/                  # Domain modules (feature-oriented)
+│   ├── auth/                  # AuthProvider, FingerprintProvider, OAuth strategies
+│   ├── wallet/                # Deposit/Withdraw flows, fiat-deposit/withdraw services
+│   ├── game/                  # GameCard/Slider/View, game/categories/providers/tags services
+│   ├── profile/               # Profile widget, user/avatar/levels services
+│   ├── dialogs/               # DialogsProvider, all Dialog components, dialog hooks/schemas
+│   ├── promotions/            # DayPromotion, MainPromotion, Hero, JourneyBanner, WelcomePackage
+│   ├── transactions/          # Transactions, BetHistory, LatestBets, RecentWins, DepositToast
+│   ├── notifications/         # notifications service, toasts store, use-toasts hook
+│   ├── affiliate/             # AffiliateDataProvider, use-affiliate-data
+│   ├── sportsbook/            # BetbyRenderer, sports service, use-betby
+│   ├── kyc/                   # KycVerificationCard, use-praxis-gate
+│   ├── wheel/                 # LuckyWheel, randomizer service, use-open-wheel-spin
+│   ├── cashback/, cosmic-casino/, docs/, favorites/, home/, instant50/,
+│   │   onboarding/, search/, starter-pack/, tournaments/, verification/,
+│   │   vip-club/, vip-club-legacy/, jackpot/
+│   │
+│   └── Each feature may contain: components/, hooks/, services/, stores.ts,
+│       actions.ts, types/, enums/, constants/, validations/, schemas/,
+│       strategies/, providers/, provider.tsx
+│       (features/<feat>/components/ contains ONLY React component files/folders)
+│
+├── providers/                 # Global providers
+│   ├── SocketProvider.tsx     # WebSocket + real-time transactions
+│   ├── MainLayoutProvider.tsx # Layout-level state (sidenav, category detection)
+│   ├── PwaProvider.tsx        # PWA install prompt handling
+│   ├── IntlErrorHandlingProvider.tsx
+│   └── index.tsx              # Composed <Providers> wrapping all (consumed by (main)/layout.tsx)
+│
+├── hooks/                     # Global hooks (use-viewport, use-websocket, use-swipe-*, etc.)
+├── store/                     # Global Zustand stores (auth, balance, socket, side-menu, header, pwa)
+├── lib/                       # Utilities, helpers, validations, base-fetch, analytics, CDN, image loaders
+│   ├── base-fetch.ts          # HTTP client (consumes PUBLIC_PATTERNS from config/api)
+│   ├── cached-data.ts
+│   ├── services/              # Non-feature services (analytics, dictionaries, maintenance, seo, etc.)
+│   ├── validations/           # Yup schemas
+│   └── *.ts                   # detect-device, format-date, utm, image-loader, cdn-url, etc.
+├── config/                    # Typed config + consolidated hard-coded constants
+│   ├── api.ts                 # API_CONFIG, PUBLIC_PATTERNS, MAINTENANCE_TTL
+│   ├── cdn.ts                 # CDN_BASE, DEFAULT_WIDTHS, FORMAT_PREFERENCE
+│   ├── site.ts                # BASE_URL
+│   ├── websocket.ts           # MAX_RECONNECT_ATTEMPTS
+│   ├── layout.ts, pwa.ts, storage-keys.ts, category-pages.ts, external-scripts.ts
+│   ├── private-routes.ts, vercel.ts
+│   ├── fingerprint.ts, google.ts, host.ts, telegram.ts
+│   └── index.ts               # Barrel (consumers import from "@/config")
+├── i18n/                      # next-intl routing & request config
+├── styles/variables.scss
+├── types/                     # Global domain types (flat) + enums/ subfolder
+├── middleware.ts              # i18n + maintenance gate + mobile-redirect + JWT check
+└── instrumentation.ts, instrumentation-client.ts
+```
+
+### Path Aliases (tsconfig.json)
+```
+@/*              → ./*
+@/app/*          → ./app/*
+@/providers/*    → ./providers/*
+@/components/*   → ./components/*
+@/features/*     → ./features/*
+@/hooks/*        → ./hooks/*
+@/store/*        → ./store/*
+@/lib/*          → ./lib/*
+@/config/*       → ./config/*
+@/i18n/*         → ./i18n/*
+@/types/*        → ./types/*
+@/styles/*       → ./styles/*
 ```
 
 ### Provider Hierarchy (Main Layout)
-The `(main)/layout.tsx` wraps the app in this order:
-1. **SocketProvider** - WebSocket connection & real-time updates
-2. **AffiliateDataProvider** - Affiliate tracking
-3. **DialogsProvider** - Modal/dialog state management
-4. **AuthProvider** - Authentication state
-5. **PwaProvider** - PWA install prompts
+`app/[locale]/(main)/layout.tsx` imports the composed `<Providers>` from `providers/index.tsx`, which nests:
+1. **FingerprintProvider** (from `features/auth/fingerprint-provider.tsx`)
+2. **SocketProvider** (from `providers/`) — passes `transactions` prop
+3. **AffiliateDataProvider** (from `features/affiliate/affiliate-provider/`)
+4. **DialogsProvider** (from `features/dialogs/provider.tsx`)
+5. **AuthProvider** (from `features/auth/provider.tsx`) — passes `isAuthorized` prop
+6. **PwaProvider** (from `providers/`)
+
+`MainLayoutProvider` wraps `children + Footer + MobileNavbar` inside the composed providers.
 
 ### API Layer
-- `baseFetch` in `src/shared/api/base/base-fetch.ts` handles all API calls
-- Automatic caching for public endpoints (games, categories, promotions)
-- Auth token read from cookies (staging vs production cookie names)
+- `lib/base-fetch.ts` handles all API calls; imports `API_CONFIG` + `PUBLIC_PATTERNS` from `@/config`
+- Automatic skip-auth for public endpoints (games, categories, promotions, etc.) defined in `config/api.ts`
+- Auth token read from cookies (staging vs production cookie names via `lib/get-cookie-name.ts`)
 - Server-side requests include `real-ip`, `real-country`, `real-user-agent` headers
+- Feature-specific services live under `features/<feat>/services/`; cross-cutting services (analytics, maintenance, seo-configurator, etc.) live under `lib/services/`
 
 ### WebSocket System
 - Native WebSocket connection to `/ws` endpoint
-- Observer pattern via `socket.store.ts` and `use-websocket` hook
-- Auto-reconnect with exponential backoff (max 3 attempts)
-- Ping/pong keepalive every 200s
+- Observer pattern via `store/socket.ts` and `hooks/use-websocket.ts`
+- Auto-reconnect with `MAX_RECONNECT_ATTEMPTS` from `config/websocket.ts`
+- `providers/SocketProvider.tsx` wires transactions, notifications, balance, auth updates
 
-### Middleware (`src/proxy.ts`)
-- Maintenance mode detection & redirect
-- Mobile redirect for game pages to `/play` subpath
-- Private route protection with JWT validation
+### Middleware (`middleware.ts` at project root)
+- `MAINTENANCE_TTL` and `API_CONFIG` imported from `@/config`
+- `detectDevice` from `@/lib/detect-device`
+- Maintenance gate with cached status
+- Mobile-only redirect for `/game/[slug]` → `/game/[slug]/play`
+- Private-route JWT validation (routes list in `config/private-routes.ts`)
 - Header enrichment for server-side context
 
 ### Styling
-- TailwindCSS with HeroUI theme tokens
-- Global SCSS at `src/app/globals.scss`
-- Custom fonts: Montserrat, Luckiest Guy, Inter (via next/font)
+- TailwindCSS with HeroUI theme tokens (`tailwind.config.js` scans `app/`, `components/`, `features/`, etc.)
+- Global SCSS at `app/globals.scss` (imports `../tailwind.config.js`)
+- Custom fonts loaded via `next/font` (Alexandria, Montserrat)
 
 ## Environment Variables
 
@@ -88,11 +158,28 @@ Copy `.env.example` to `.env`:
 - `NEXT_PUBLIC_WEBSOCKET_URL` / `NEXT_PUBLIC_SOCKET_URL` - WebSocket endpoint
 - `NEXT_PUBLIC_IS_STAGING` - Determines cookie prefix (staging_* vs production)
 - `NEXT_PUBLIC_DOMAIN` - Site domain for SEO/metadata
+- `NEXT_PUBLIC_BUILD_ID` - Cache-busts CDN image URLs
+- `WAF_BYPASS_SECRET` - `X-WAF-Bypass` header for server-side fetches
 
 ## Code Conventions
 
-- Services in `shared/services/` call `baseFetch` and return typed responses
-- Zustand stores use the pattern: `const useXStore = create<XState>((set) => ({...}))`
-- Components use HeroUI primitives where possible
-- Route pages are in `src/app/[locale]/(main)/[feature]/page.tsx`
-- Locale dictionaries in `messages/*.json`
+### Naming
+- **Folders**: kebab-case everywhere (e.g. `user-avatar/`, `game-card/`, `auth-dialog/`)
+- **React component files**: PascalCase (e.g. `GameCard.tsx`, `AuthDialog.tsx`)
+- **Non-component files**: kebab-case (e.g. `use-websocket.ts`, `format-date.ts`)
+- **No file suffixes** — dropped `.service`, `.store`, `.interface`, `.enum`, `.type`, `.hook`, `.constant`, `.helper`, `.utils`, `.validation`, `.actions`. Kind is conveyed by the folder the file sits in.
+
+### Organization
+- `features/<feat>/components/` contains **only** React components (no types/hooks/constants mixed in)
+- Types/hooks/constants that belong to a component live under `features/<feat>/{types,hooks,constants}/<ComponentName>/`
+- Generic primitives live under `components/ui/`; layout shell under `components/layout/`; cross-feature reusable under `components/common/`
+- Global stores/hooks in top-level `store/` and `hooks/`; feature-scoped ones inside the feature
+
+### API patterns
+- Services call `baseFetch` from `@/lib/base-fetch` and return typed responses
+- Zustand stores: `const useXStore = create<XState>((set) => ({...}))`
+- HeroUI primitives preferred for UI
+- Route pages live in `app/[locale]/(main)/<route>/page.tsx` — route-local files are minimal (page/layout/loading/error); component/hook/type code lives under a matching `features/<route>/`
+
+### Hard-coded constants → `config/`
+Any hard-coded domain, URL, timeout, retry count, storage key, magic dimension, or public endpoint regex belongs in a `config/*.ts` file (infra) rather than scattered in component files.
