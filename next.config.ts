@@ -2,7 +2,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/requests.ts");
+const withNextIntl = createNextIntlPlugin("./i18n/requests.ts");
 
 const bundleAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
   images: {
     ...(isDev ? {} : {
       loader: "custom",
-      loaderFile: "./src/lib/image-loader.ts",
+      loaderFile: "./lib/image-loader.ts",
     }),
     remotePatterns: [
       {

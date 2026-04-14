@@ -3,7 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 const OUTPUT_DIR = ".optimized-images";
-const SIZES_MANIFEST_PATH = "src/lib/image-sizes.json";
+const SIZES_MANIFEST_PATH = "lib/image-sizes.json";
 
 // Images from Lighthouse report with target sizes
 const IMAGES_TO_OPTIMIZE = [

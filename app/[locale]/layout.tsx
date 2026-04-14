@@ -107,7 +107,7 @@ export default async function LocaleLayout({children, params}: Props) {
   let messages;
 
   try {
-    messages = (await import(`../../../messages/${props.locale}.json`)).default;
+    messages = (await import(`../../messages/${props.locale}.json`)).default;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (_err) {
   }

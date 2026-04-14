@@ -3,7 +3,13 @@ const { heroui } = require("@heroui/theme");
 
 module.exports = {
   content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./features/**/*.{js,ts,jsx,tsx}",
+    "./shared/**/*.{js,ts,jsx,tsx}",
+    "./hooks/**/*.{js,ts,jsx,tsx}",
+    "./store/**/*.{js,ts,jsx,tsx}",
+    "./lib/**/*.{js,ts,jsx,tsx}",
     "./node_modules/@heroui/accordion/dist/**/*.{js,mjs}",
     "./node_modules/@heroui/button/dist/**/*.{js,mjs}",
     "./node_modules/@heroui/card/dist/**/*.{js,mjs}",
