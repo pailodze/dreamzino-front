@@ -1,0 +1,134 @@
+{
+  "levels": [
+    {
+      "id": "novice",
+      "number": 1,
+      "name": "Novice",
+      "pointsRange": "0 - 50,000",
+      "character": "/images/vip/table/novice-character.png",
+      "backgroundColor": "#4a433d"
+    },
+    {
+      "id": "legend",
+      "number": 2,
+      "name": "Legend",
+      "pointsRange": "50,000 - 150,000",
+      "character": "/images/vip/table/legend-character.png",
+      "backgroundColor": "#363443"
+    },
+    {
+      "id": "grand",
+      "number": 3,
+      "name": "Grand",
+      "pointsRange": "150,000 - 500,000",
+      "character": "/images/vip/table/grand-character.png",
+      "backgroundColor": "#363443"
+    },
+    {
+      "id": "mythic",
+      "number": 4,
+      "name": "Mythic",
+      "pointsRange": "500,000 - 1,000,000",
+      "character": "/images/vip/table/mythic-character.png",
+      "backgroundColor": "#363443"
+    },
+    {
+      "id": "celestial",
+      "number": 5,
+      "name": "Celestial",
+      "pointsRange": "1,000,000 - 5,000,000",
+      "character": "/images/vip/table/celestial-character.png",
+      "backgroundColor": "#363443"
+    }
+  ],
+  "bonuses": [
+    {
+      "name": "Deposit Bonus",
+      "icon": "/images/vip/table/depositbonus.png",
+      "levels": {
+        "novice": "orb-bronze",
+        "legend": "orb-purple",
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Wheel Spin",
+      "icon": "/images/vip/table/wheelspin.png",
+      "levels": {
+        "novice": "orb-bronze",
+        "legend": "orb-purple",
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Random Bonuses",
+      "icon": "/images/vip/table/randombonuses.png",
+      "levels": {
+        "novice": null,
+        "legend": "orb-purple",
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Weekly Rakeback",
+      "icon": "/images/vip/table/weekly rakeback.png",
+      "levels": {
+        "novice": null,
+        "legend": null,
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Cash Back",
+      "icon": "/images/vip/table/cashbackta.png",
+      "levels": {
+        "novice": null,
+        "legend": null,
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Dedicated Vip Manager",
+      "icon": "/images/vip/table/dedicated.png",
+      "levels": {
+        "novice": null,
+        "legend": null,
+        "grand": "orb-amethyst",
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Increased Rakeback",
+      "icon": "/images/vip/table/increased.png",
+      "levels": {
+        "novice": null,
+        "legend": null,
+        "grand": null,
+        "mythic": "orb-orange",
+        "celestial": "orb-celestial"
+      }
+    },
+    {
+      "name": "Exclusive Promotion",
+      "icon": "/images/vip/table/exclusivepromotion.png",
+      "levels": {
+        "novice": null,
+        "legend": null,
+        "grand": null,
+        "mythic": null,
+        "celestial": "orb-celestial"
+      }
+    }
+  ]
+}

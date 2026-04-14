@@ -1,0 +1,286 @@
+@use "tailwindcss";
+@config "../../tailwind.config.js";
+
+:root {
+  --foreground: #ededed;
+}
+
+.sidenav-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, #4666FF, rgba(70, 102, 255, 0.05) 60%, #4666FF);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+*:focus-visible {
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+input,
+textarea,
+select,
+button {
+  outline: none !important;
+
+  &:focus,
+  &:focus-visible,
+  &:focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+html {
+  scrollbar-gutter: auto !important;
+}
+
+
+html,
+body {
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+  "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #fff !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+@media screen and (max-width: 768px) {
+  .lc-frame-launcher,
+  #chat-widget-minimized {
+    display: none !important;
+  }
+}
+
+.footer-section-border {
+  border-color: transparent;
+  border-image-source: linear-gradient(80deg, #141330, #25255B, #25255B, #12122C);
+  border-image-slice: 1;
+  border-style: solid;
+}
+
+
+[data-arrow=true][role=tooltip]::before {
+  background-color: #1A1A32 !important;
+  box-shadow: none !important;
+  width: 24px;
+  height: 24px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Fix HeroUI input focus rings (Chrome update issue) */
+[data-slot="input-wrapper"],
+[data-slot="inner-wrapper"],
+[data-slot="input"] {
+  outline: none !important;
+  box-shadow: none !important;
+  ring: none !important;
+
+  &:focus,
+  &:focus-visible,
+  &:focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Target HeroUI focus ring specifically */
+.group[data-focus="true"],
+.group[data-focus-visible="true"] {
+  [data-slot="input-wrapper"] {
+    outline: none !important;
+    --tw-ring-shadow: none !important;
+    box-shadow: none !important;
+  }
+}
+
+.crypto-slider-linear-gradient-left {
+  background: linear-gradient(270deg, rgba(18, 18, 44, 0) 0%, #12122C 100%);
+}
+
+.crypto-slider-linear-gradient-right {
+  background: linear-gradient(90deg, rgba(18, 18, 44, 0) 0%, #12122C 100%);
+}
+
+.bg-country-restricted {
+  background: linear-gradient(180deg, rgba(232, 54, 75, 0.1) 0%, rgba(232, 54, 75, 0.6) 100%), #1A1726;
+}
+
+/* Button glamour variant */
+.btn-glamour {
+  background: radial-gradient(50.93% 63.21% at 50% 50%, #E8364B 0%, #821E2A 100%);
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.btn-glamour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 3px;
+  background: linear-gradient(86.91deg, #BB9336 0%, #CAAB59 6%, #E6D69A 18%, #F8F1C3 26%, #FFFCD3 31%, #E0D4A4 34%, #C4AE77 39%, #AD9053 43%, #9D7A3A 46%, #936D2B 50%, #906926 53%, #956E2A 55%, #A47E38 58%, #BD994F 61%, #E0BD6F 65%, #FFDE8C 68%, #AA8C3B 100%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* BiggestWinnersItem gradient border */
+.winners-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 8px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.winners-item-place2 {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding-right: 0;
+  border-top-right-radius: 0;
+}
+
+.winners-item-place2::before {
+  padding-right: 0;
+  border-top-right-radius: 0;
+}
+
+.winners-item-place3 {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding-left: 0;
+  border-top-left-radius: 0;
+}
+
+.winners-item-place3::before {
+  padding-left: 0;
+  border-top-left-radius: 0;
+}
+
+/* LoadingAnimation */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.loading-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  line-height: 1;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.loading-line1 {
+  animation: slideFromRight 1s linear forwards;
+}
+
+.loading-line1-loop {
+  animation: slideFromRight 1s linear infinite;
+}
+
+.loading-line2 {
+  animation: slideFromLeft 1s linear forwards;
+}
+
+.loading-line2-loop {
+  animation: slideFromLeft 1s linear infinite;
+}
+
+@keyframes slideFromRight {
+  0% { opacity: 0; transform: translateX(200px); }
+  25% { opacity: 1; transform: translateX(0); }
+  40% { opacity: 1; transform: translateX(0); }
+  75% { opacity: 1; transform: translateX(-170px); }
+  82% { opacity: 0.6; transform: translateX(-185px); }
+  90% { opacity: 0.2; transform: translateX(-195px); }
+  95% { opacity: 0; transform: translateX(-200px); }
+  100% { opacity: 0; transform: translateX(-200px); }
+}
+
+@keyframes slideFromLeft {
+  0% { opacity: 0; transform: translateX(-200px); }
+  25% { opacity: 1; transform: translateX(0); }
+  40% { opacity: 1; transform: translateX(0); }
+  75% { opacity: 1; transform: translateX(170px); }
+  82% { opacity: 0.6; transform: translateX(185px); }
+  90% { opacity: 0.2; transform: translateX(195px); }
+  95% { opacity: 0; transform: translateX(200px); }
+  100% { opacity: 0; transform: translateX(200px); }
+}
+
+/* Info expand animation */
+.expand-info {
+  animation: expand 1s ease-in-out forwards;
+}
+
+@keyframes expand {
+  0% { height: 220px; }
+  100% { height: 100%; }
+}
+
+/* Jooba jackpot widget - fixed positioning for mobile visibility */
+#jooba-widget-wrapper {
+  position: fixed !important;
+  z-index: 51 !important;
+}
+
+/* Intercom launcher - lift above MobileNavbar on mobile/tablet */
+@media (max-width: 1023px) {
+  .intercom-lightweight-app-launcher,
+  .intercom-launcher,
+  .intercom-messenger-frame ~ div {
+    bottom: 90px !important;
+  }
+}

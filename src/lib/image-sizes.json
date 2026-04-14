@@ -1,0 +1,908 @@
+{
+  "/images/background-promocode.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    969
+  ],
+  "/images/copy.png": [
+    24
+  ],
+  "/images/1st.webp": [
+    256,
+    301
+  ],
+  "/images/3rd.webp": [
+    253
+  ],
+  "/images/main-wheel.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1063
+  ],
+  "/images/wager-bonuss-desktop.webp": [
+    256,
+    384,
+    480,
+    640,
+    729
+  ],
+  "/images/banner-background-2-mobile.png": [
+    256,
+    375
+  ],
+  "/images/banner-background.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1136
+  ],
+  "/images/background-winners.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1276
+  ],
+  "/images/Promocode.png": [
+    175
+  ],
+  "/images/promotion-wheel.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1594
+  ],
+  "/images/banner-background-3-mobile.png": [
+    256,
+    375
+  ],
+  "/images/banner-background-4.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1718
+  ],
+  "/images/banner-background-4-mobile.png": [
+    256,
+    383
+  ],
+  "/images/wager-backgroundss.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1276
+  ],
+  "/images/rename.png": [
+    88
+  ],
+  "/images/main-promotion-bg.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1276
+  ],
+  "/images/wager-bonuss.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    765
+  ],
+  "/images/main-promotion-wheel.webp": [
+    532,
+    624,
+    640,
+    750,
+    1080,
+    1200,
+    1594
+  ],
+  "/images/2nd.webp": [
+    252
+  ],
+  "/images/VIP.png": [
+    24
+  ],
+  "/images/banner-background-2.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1136
+  ],
+  "/images/banner-background-3.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1136
+  ],
+  "/images/banner-background-mobile.png": [
+    256,
+    375
+  ],
+  "/images/not-found.webp": [
+    216
+  ],
+  "/images/welcome-pack-wallet.png": [
+    256,
+    294
+  ],
+  "/images/Notify.png": [
+    24
+  ],
+  "/images/notifications/primary-bg.png": [
+    256,
+    384,
+    480,
+    640,
+    686
+  ],
+  "/images/notifications/secondary-bg.png": [
+    256,
+    384,
+    480,
+    640,
+    686
+  ],
+  "/images/notifications/elite-bg.png": [
+    256,
+    384,
+    480,
+    640,
+    686
+  ],
+  "/images/auth/register.webp": [
+    256,
+    296
+  ],
+  "/images/auth/register.png": [
+    256,
+    296
+  ],
+  "/images/vip/gold.png": [
+    256,
+    320
+  ],
+  "/images/vip/platinum.png": [
+    80
+  ],
+  "/images/vip/rakeback.png": [
+    256,
+    384,
+    480,
+    576
+  ],
+  "/images/vip/promotions.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    752
+  ],
+  "/images/vip/deposit.png": [
+    210
+  ],
+  "/images/vip/vipme-bg-mobile.png": [
+    256,
+    384,
+    480,
+    640,
+    656
+  ],
+  "/images/vip/vip-priorities-dedication-illustration.webp": [
+    256,
+    384,
+    480,
+    600
+  ],
+  "/images/vip/vip-priorities-no-fee-illustration.webp": [
+    256,
+    384,
+    480,
+    600
+  ],
+  "/images/vip/diamond.png": [
+    80
+  ],
+  "/images/vip/manager.png": [
+    256,
+    384,
+    480,
+    632
+  ],
+  "/images/vip/bronze.png": [
+    256,
+    320
+  ],
+  "/images/vip/increased-rakeback.png": [
+    256,
+    384,
+    480,
+    640,
+    736
+  ],
+  "/images/vip/wheel.png": [
+    210
+  ],
+  "/images/vip/silver.png": [
+    256,
+    320
+  ],
+  "/images/vip/cashback.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    752
+  ],
+  "/images/vip/random.png": [
+    256,
+    384,
+    480,
+    604
+  ],
+  "/images/vip/vip-priorities-reward-illustration.webp": [
+    256,
+    384,
+    480,
+    600
+  ],
+  "/images/vip/hero-bg-desktop.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    4096
+  ],
+  "/images/vip/vipme-bg-desktop.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1264
+  ],
+  "/images/vip/hero-bg-mobile.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    4096
+  ],
+  "/images/home-categories/roullete.png": [
+    156
+  ],
+  "/images/home-categories/sports.png": [
+    176
+  ],
+  "/images/home-categories/slots.png": [
+    164
+  ],
+  "/images/home-categories/crash-games.png": [
+    219
+  ],
+  "/images/home-categories/mini-games.png": [
+    163
+  ],
+  "/images/set-nickname/wolf.png": [
+    256,
+    384,
+    480,
+    624
+  ],
+  "/images/set-nickname/wolf.webp": [
+    256,
+    384,
+    438
+  ],
+  "/images/error/error image.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    800
+  ],
+  "/images/welcome-pack/wallet-icon.png": [
+    256,
+    334
+  ],
+  "/images/wheel-spin/crypto-wheel.webp": [
+    256,
+    275
+  ],
+  "/images/wheel-spin/wheel-spin-bg.webp": [
+    256,
+    378
+  ],
+  "/images/promotions/freespin-badge.png": [
+    143
+  ],
+  "/images/gamecard/earth-globe.png": [
+    48
+  ],
+  "/images/hero/deposit-bonus.webp": [
+    256,
+    384,
+    473
+  ],
+  "/images/hero/wheel-banner.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1228
+  ],
+  "/images/hero/crash-game.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    841
+  ],
+  "/images/hero/desktop-hero.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2732
+  ],
+  "/images/hero/telegram.webp": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/telegram.png": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/cashback.png": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/depositbonus.png": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/zeus-desktop.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2756
+  ],
+  "/images/hero/verify-bonus.webp": [
+    256,
+    384,
+    480,
+    565
+  ],
+  "/images/hero/slot-cashback.webp": [
+    256,
+    384,
+    480,
+    596
+  ],
+  "/images/hero/starter-pack-desktop.webp": [
+    256,
+    384,
+    393
+  ],
+  "/images/hero/starter-pack-mobile.webp": [
+    177
+  ],
+  "/images/hero/explore-slots-desktop.webp": [
+    256,
+    384,
+    465
+  ],
+  "/images/hero/zeus.png": [
+    256,
+    372
+  ],
+  "/images/hero/wheel.webp": [
+    256,
+    384,
+    480,
+    628
+  ],
+  "/images/hero/hero-characters.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1462
+  ],
+  "/images/hero/explor slots mobile.webp.webp": [
+    188
+  ],
+  "/images/hero/seamless-kyc.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    792
+  ],
+  "/images/hero/hero-banner.webp": [
+    256,
+    384,
+    480,
+    596
+  ],
+  "/images/hero/fastwithdrawal.png": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/find-your.png": [
+    256,
+    384,
+    480,
+    487,
+    640
+  ],
+  "/images/hero/journey.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    794
+  ],
+  "/images/hero/joruney-mobile.png": [
+    256,
+    384,
+    480,
+    640
+  ],
+  "/images/hero/journey-background-desktop.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1710
+  ],
+  "/images/hero/joruney-background-mobile.png": [
+    256,
+    384,
+    480,
+    640
+  ],
+  "/images/profile-vip-table/Rectangle 6938 (1).png": [
+    144
+  ],
+  "/images/profile-vip-table/wheel-bonus.png": [
+    36
+  ],
+  "/images/profile-vip-table/Rectangle 6938 (3).png": [
+    36
+  ],
+  "/images/profile-vip-table/Rectangle 6938 (6).png": [
+    144
+  ],
+  "/images/profile-vip-table/Rectangle 6938 (2).png": [
+    144
+  ],
+  "/images/profile-vip-table/Rectangle 6938.png": [
+    144
+  ],
+  "/images/bonus/login-promo.png": [
+    256,
+    384,
+    480,
+    632
+  ],
+  "/images/bonus/register-promo.png": [
+    256,
+    384,
+    480,
+    632
+  ],
+  "/images/country-restricted/country-restricted.png": [
+    256,
+    290
+  ],
+  "/images/maintenance/maintenance-background-desktop.webp": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2097
+  ],
+  "/images/maintenance/maintenance-background-mobile.webp": [
+    256,
+    375
+  ],
+  "/images/starter-pack/day-1.png": [
+    170,
+    340,
+    640,
+    680
+  ],
+  "/images/starter-pack/day-2.png": [
+    170,
+    340,
+    640,
+    750,
+    992
+  ],
+  "/images/starter-pack/day-3.png": [
+    171,
+    340,
+    640,
+    750,
+    992
+  ],
+  "/images/starter-pack/day-4.png": [
+    170,
+    256,
+    384,
+    480,
+    640
+  ],
+  "/images/starter-pack/day-5.png": [
+    170,
+    256,
+    384,
+    480,
+    640
+  ],
+  "/images/sidenav/wheel-large.webp": [
+    184
+  ],
+  "/images/profile/promo-code-background.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    830
+  ],
+  "/images/profile/promo-code-image.png": [
+    256,
+    350
+  ],
+  "/images/profile/profile-blur-image.png": [
+    256,
+    384,
+    480,
+    640,
+    680
+  ],
+  "/images/profile/promo-code-background-desktop.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1113
+  ],
+  "/images/vip/table/orb-celestial.png": [
+    640,
+    750,
+    1024
+  ],
+  "/images/vip/table/weekly rakeback.png": [
+    144
+  ],
+  "/images/vip/table/exclusivepromotion.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2048
+  ],
+  "/images/vip/table/wheelspin.png": [
+    144
+  ],
+  "/images/vip/table/orb-bronze.png": [
+    640,
+    750,
+    1024
+  ],
+  "/images/vip/table/celestial-character.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1536
+  ],
+  "/images/vip/table/orb-orange.png": [
+    640,
+    750,
+    1024
+  ],
+  "/images/vip/table/legend-character.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1536
+  ],
+  "/images/vip/table/dedicated.png": [
+    144
+  ],
+  "/images/vip/table/orb-amethyst.png": [
+    640,
+    750,
+    1024
+  ],
+  "/images/vip/table/cashbackta.png": [
+    144
+  ],
+  "/images/vip/table/increased.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2048
+  ],
+  "/images/vip/table/mythic-character.png": [
+    99
+  ],
+  "/images/vip/table/depositbonus.png": [
+    72
+  ],
+  "/images/vip/table/randombonuses.png": [
+    144
+  ],
+  "/images/vip/table/grand-character.png": [
+    256,
+    384,
+    480,
+    640,
+    750,
+    1080,
+    1200,
+    1536
+  ],
+  "/images/vip/table/orb-purple.png": [
+    640,
+    750,
+    1024
+  ],
+  "/images/vip/table/novice-character.png": [
+    210
+  ],
+  "/images/vip/cards/calestial-legend.png": [
+    121
+  ],
+  "/images/vip/cards/novice-active.png": [
+    130
+  ],
+  "/images/vip/cards/grand-active.png": [
+    86
+  ],
+  "/images/vip/cards/weekly-rakeback.png": [
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2048
+  ],
+  "/images/vip/cards/wheel-spin.png": [
+    210
+  ],
+  "/images/vip/cards/legend-character 17.03.55.png": [
+    105
+  ],
+  "/images/vip/cards/increased-rakeback.png": [
+    210
+  ],
+  "/images/vip/cards/supreme-legend.png": [
+    404
+  ],
+  "/images/vip/cards/cashback.png": [
+    210
+  ],
+  "/images/vip/cards/grand-character.png": [
+    84
+  ],
+  "/images/vip/cards/novice-character.png": [
+    130
+  ],
+  "/images/vip/cards/legend-active.png": [
+    105
+  ],
+  "/images/vip/cards/dedicated-vip-manager.png": [
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2048
+  ],
+  "/images/vip/cards/calestial-active.png": [
+    121
+  ],
+  "/images/vip/cards/deposit-bonus.png": [
+    210
+  ],
+  "/images/vip/cards/supreme-active.png": [
+    101
+  ],
+  "/images/vip/cards/random-bonuses.png": [
+    210
+  ],
+  "/images/vip/cards/exclusive-promotions.png": [
+    640,
+    750,
+    1080,
+    1200,
+    1920,
+    2048
+  ],
+  "/icons/copy.png": [
+    10
+  ],
+  "/icons/level.png": [
+    250
+  ],
+  "/icons/logo-icon.png": [
+    80
+  ],
+  "/icons/promotion.png": [
+    250
+  ],
+  "/icons/Providers.webp": [
+    250
+  ],
+  "/icons/categories/hot.png": [
+    176
+  ],
+  "/icons/categories/slots.png": [
+    56
+  ],
+  "/icons/categories/minigames.png": [
+    225
+  ],
+  "/icons/categories/live-casino.png": [
+    56
+  ],
+  "/icons/categories/mini-games.png": [
+    56
+  ],
+  "/icons/categories/game-shows.png": [
+    56
+  ],
+  "/icons/categories/new-releases.png": [
+    56
+  ],
+  "/icons/flags/ru.png": [
+    250
+  ],
+  "/icons/flags/es.png": [
+    250
+  ],
+  "/icons/flags/zh.png": [
+    250
+  ],
+  "/icons/flags/fr.png": [
+    250
+  ],
+  "/icons/flags/da.png": [
+    256,
+    384,
+    480,
+    500
+  ],
+  "/icons/flags/ja.png": [
+    250
+  ],
+  "/icons/flags/pl.png": [
+    250
+  ],
+  "/icons/flags/pt.png": [
+    250
+  ],
+  "/icons/flags/en.png": [
+    250
+  ],
+  "/icons/flags/de.png": [
+    250
+  ],
+  "/icons/flags/it.png": [
+    250
+  ],
+  "/icons/flags/ae.png": [
+    250
+  ]
+}

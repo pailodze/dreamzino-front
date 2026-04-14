@@ -1,0 +1,44 @@
+import {Suspense} from "react";
+import {userService} from "@/shared/services/user.service";
+import UserInfo from "../components/UserInfo/UserInfo";
+import LogoutButton from "./components/LogoutButton/LogoutButton";
+import ProfileVipSection from "./components/ProfileVipSection";
+import ProfilePromoSection from "./components/ProfilePromoSection";
+import ProfileFreespinsSection from "./components/ProfileFreespinsSection";
+
+const SectionSkeleton = () => (
+    <div className="rounded-[16px] bg-elevation p-5 animate-pulse">
+        <div className="h-24 bg-white/5 rounded-lg"/>
+    </div>
+);
+
+const ProfileDashboard = async () => {
+    const [user, balances] = await Promise.all([
+        userService.getMe(),
+        userService.getBalances(),
+    ]);
+
+    const totalBalanceAmount = (balances.data ?? []).reduce((acc, balance) => acc + balance.usdEquivalent, 0);
+
+    return (
+        <div className="flex flex-col gap-4 md:gap-2">
+            <div className="md:hidden block">
+                <UserInfo user={user.data} totalBalanceAmount={totalBalanceAmount}/>
+            </div>
+            <Suspense fallback={<SectionSkeleton/>}>
+                <ProfileVipSection/>
+            </Suspense>
+            <Suspense fallback={<SectionSkeleton/>}>
+                <ProfilePromoSection/>
+            </Suspense>
+            <Suspense fallback={<SectionSkeleton/>}>
+                <ProfileFreespinsSection/>
+            </Suspense>
+            <div className="md:hidden">
+                <LogoutButton/>
+            </div>
+        </div>
+    );
+};
+
+export default ProfileDashboard;

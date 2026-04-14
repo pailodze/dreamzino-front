@@ -1,0 +1,8 @@
+export enum NotificationTypeEnum {
+  DEPOSIT = 'DEPOSIT',
+  LEVEL_UP = 'LEVEL_UP',
+  DEFAULT = 'DEFAULT',
+  FREESPIN_REWARD = 'FREESPIN_REWARD',
+  BONUS = 'BONUS',
+  WAGER_TICKET = 'WAGER_TICKET'
+}

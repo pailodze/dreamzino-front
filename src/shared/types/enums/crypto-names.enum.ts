@@ -1,0 +1,16 @@
+export enum CryptoNamesEnum {
+  Usdt = "USDT",
+  Bitcoin = "Bitcoin",
+  Ethereum = "Ethereum",
+  Usdc = "USDC",
+  Trx = "TRX",
+  Litecoin = "Litecoin",
+  Dogecoin = "Dogecoin",
+  Ripple = "Ripple",
+  BitcoinCash = "Bitcoin Cash",
+  Pol = 'POL',
+  Solana = 'Solana',
+  BNB = 'BNB',
+  USD = 'USD',
+  EUR = 'EUR',
+}
