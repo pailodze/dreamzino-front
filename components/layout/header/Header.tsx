@@ -1,10 +1,10 @@
 import dynamic from "next/dynamic";
-import ProfileButton from "./components/ProfileButton/ProfileButton";
+import ProfileButton from "./components/ProfileButton";
 import BalanceDisplay from "./components/Balance/Balance";
-import NotificationsButton from "@/components/layout/header/components/NotificationsButton/NotificationsButton";
-import HeaderWrapper from "./components/HeaderWrapper/HeaderWrapper";
-import MenuButton from "./components/MenuButton/MenuButton";
-import NavLinks from "./components/NavLinks/NavLinks";
+import NotificationsButton from "@/components/layout/header/components/NotificationsButton";
+import HeaderWrapper from "./components/HeaderWrapper";
+import MenuButton from "./components/MenuButton";
+import NavLinks from "./components/NavLinks";
 import {Link} from "@/i18n/navigation";
 import {cookies} from "next/headers";
 import {getCookieName} from "@/lib/get-cookie-name";
@@ -12,8 +12,8 @@ import {userService} from "@/features/profile/services/user";
 import {notificationsService} from "@/features/notifications/services/notifications";
 import RewardIcon from "@/components/ui/icons/RewardIcon";
 
-const AuthButtons = dynamic(() => import("./components/AuthButtons/AuthButtons"));
-const Search = dynamic(() => import("./components/Search/Search"));
+const AuthButtons = dynamic(() => import("./components/AuthButtons"));
+const Search = dynamic(() => import("./components/Search"));
 
 const Header = async () => {
     const cookieStore = await cookies();

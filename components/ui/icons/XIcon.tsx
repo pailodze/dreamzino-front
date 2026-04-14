@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props";
 
 const XIcon: FC<IIconProps> = (props) => (
     <svg width={props.width ?? '24'} height={props.height ?? '24'} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

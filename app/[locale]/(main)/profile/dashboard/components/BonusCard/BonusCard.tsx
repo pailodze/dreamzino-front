@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import BonusHeader from './components/BonusHeader/BonusHeader';
-import BonusStats from './components/BonusStats/BonusStats';
-import BonusProgress from './components/BonusProgress/BonusProgress';
+import BonusHeader from './components/BonusHeader';
+import BonusStats from './components/BonusStats';
+import BonusProgress from './components/BonusProgress';
 
 interface BonusCardProps {
   title: string;

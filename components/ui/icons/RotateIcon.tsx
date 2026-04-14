@@ -1,5 +1,5 @@
 import {FC} from "react";
-import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props";
 
 const RotateIcon: FC<IIconProps> = (props) => (
     <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>

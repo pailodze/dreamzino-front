@@ -1,4 +1,4 @@
-import WheelPage from "./components/WheelPage";
+import WheelPage from "@/features/wheel/components/WheelPage";
 import {userService} from "@/features/profile/services/user";
 
 const WheelPageS = async () => {

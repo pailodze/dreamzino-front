@@ -1,4 +1,4 @@
-import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props";
 import { FC } from "react";
 
 const NavbarDepositIcon: FC<IIconProps> = ({ color = "#1A1726", ...props }) => {

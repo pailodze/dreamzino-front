@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import { IIconProps } from './types/interfaces/icon-props.interface'
+import { IIconProps } from './types/interfaces/icon-props'
 
 const SecurityVerifyEmailIcon: FC<IIconProps> = (props) => {
     return (

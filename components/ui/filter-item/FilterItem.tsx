@@ -1,7 +1,7 @@
 "use client";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { FC, ReactNode } from "react";
 import clsx from "clsx";
 import { Link } from "@/i18n/navigation";

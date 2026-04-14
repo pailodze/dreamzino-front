@@ -1,8 +1,8 @@
 "use client";
 import {FC} from "react";
 import Button from "@/components/ui/button/Button";
-import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
-import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 
 interface Props {
     stageNumber: number;

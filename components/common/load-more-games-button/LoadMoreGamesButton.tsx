@@ -1,10 +1,10 @@
 import { FC, useEffect, useState } from "react";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
-import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { useTranslations } from "next-intl";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { Button } from "@heroui/button";
 import { Progress } from "@heroui/progress";
 

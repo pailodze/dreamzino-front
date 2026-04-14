@@ -1,4 +1,4 @@
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 
 export const TYPOGRAPHY_TYPE_CLASSNAME_CONSTANT: {
   [key in TypographyTypeEnum]: string;

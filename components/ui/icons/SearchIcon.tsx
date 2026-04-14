@@ -1,4 +1,4 @@
-import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props";
 import { FC } from "react";
 
 const SearchIcon: FC<IIconProps> = ({ color = 'white', ...props}) => {

@@ -1,5 +1,5 @@
 import React, { FC } from 'react'
-import { IIconProps } from './types/interfaces/icon-props.interface'
+import { IIconProps } from './types/interfaces/icon-props'
 
 const IdCardIcon: FC<IIconProps> = ({ color = 'white', ...props }) => {
     return (

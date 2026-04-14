@@ -1,12 +1,12 @@
 "use client";
 import { useCallback } from "react";
-import { useToasts } from "@/features/notifications/hooks/use-toasts/use-toasts.hook";
+import { useToasts } from "@/features/notifications/hooks/use-toasts";
 import { ITransactionToast } from "@/types/transaction-toast";
 import DepositToast from "@/features/transactions/components/deposit-toast/DepositToast";
 import { TransactionStatusEnum } from "@/types/enums/transaction-status";
 import { Toast } from "@/features/notifications/stores";
 import useBalanceStore from "@/store/balance";
-import { CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY } from "@/app/providers/SocketProvider";
+import { CLOSED_PENDING_TRANSACTION_IDS_LOCAL_STORAGE_KEY } from "@/providers/SocketProvider";
 
 export const useDepositStatusToast = () => {
   const { addToast, removeToast } = useToasts();

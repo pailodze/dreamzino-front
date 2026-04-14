@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { FC, useEffect, useState } from "react";
 import Button from "@/components/ui/button/Button";
-import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
 import clsx from "clsx";
-import { WagerProgressEnum } from "./types/enums/wager-progress.enum";
+import { WagerProgressEnum } from "@/features/promotions/enums/day-promotion-card/wager-progress";
 import { formatCurrency } from "@/lib/format-currency";
 import { Progress } from "@heroui/progress";
 import { useTranslations } from "next-intl";

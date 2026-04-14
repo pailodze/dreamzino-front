@@ -1,10 +1,10 @@
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import { FC } from "react";
-import GameIframe from "@/app/[locale]/(main)/game/[slug]/components/GameDesktopView/components/GameIframe/GameIframe";
+import GameIframe from "@/app/[locale]/(main)/game/[slug]/components/GameDesktopView/components/GameIframe";
 import { Link } from "@/i18n/navigation";
 
 interface Props {

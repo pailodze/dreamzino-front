@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies.hook";
+import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies";
 import { useTranslations } from "next-intl";
 
 const CoinsSection = () => {

@@ -1,7 +1,7 @@
 'use client'
 import { IRecentBigWin } from "@/types/recent-big-win";
 import { FC, useEffect, useState } from "react";
-import RecentWinItem from "./components/RecentWinItem";
+import RecentWinItem from "./RecentWinItem";
 import RecentWinIcon from "@/components/ui/icons/RecentWinIcon";
 import { useWebsocket } from "@/hooks/use-websocket";
 import { motion, AnimatePresence } from "framer-motion";

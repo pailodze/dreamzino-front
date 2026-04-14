@@ -1,7 +1,7 @@
-import HeroSection from './components/HeroSection/HeroSection';
-import EmailVerification from './components/EmailVerification/EmailVerification';
-import HowItWorks from './components/HowItWorks/HowItWorks';
-import Rules from './components/Rules/Rules';
+import HeroSection from '@/features/instant50/components/hero-section/HeroSection';
+import EmailVerification from '@/features/instant50/components/EmailVerification';
+import HowItWorks from '@/features/instant50/components/HowItWorks';
+import Rules from '@/features/instant50/components/Rules';
 
 const Instant50Page = () => {
     return (

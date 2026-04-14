@@ -6,10 +6,10 @@ import ArrowDown from "@/components/ui/icons/ArrowDown";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import SelectedIcon from "@/components/ui/icons/SelectedIcon";
-import SelectedItem from "@/components/layout/language-switcher-footer/components/SelectedItem/SelectedItem";
+import SelectedItem from "@/components/layout/language-switcher-footer/components/SelectedItem";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import useLanguageSwitcher from "@/hooks/use-language-switcher";
 
 const LanguageSwitcherFooter = () => {

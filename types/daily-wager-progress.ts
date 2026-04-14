@@ -1,4 +1,4 @@
-import { WagerProgressEnum } from "@/features/promotions/components/day-promotion-card/types/enums/wager-progress.enum";
+import { WagerProgressEnum } from "@/features/promotions/enums/day-promotion-card/wager-progress";
 
 export interface IDailyWagerProgress {
     dayNumber: number;

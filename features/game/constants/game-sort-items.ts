@@ -1,4 +1,4 @@
-import { IMultiSelectItem } from "@/components/ui/multi-select/types/interfaces/multi-select-item.interface";
+import { IMultiSelectItem } from "@/components/ui/multi-select/types/interfaces/multi-select-item";
 
 export const GAME_SORT_ITEMS_CONSTANT: IMultiSelectItem[] = [
   {

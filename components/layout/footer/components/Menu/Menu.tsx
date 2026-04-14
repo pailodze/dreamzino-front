@@ -1,5 +1,5 @@
 import { MENU_ITEMS_CONSTANT } from "@/components/layout/footer/components/Menu/constants/menu-items";
-import MenuItem from "@/components/layout/footer/components/Menu/components/MenuItem/MenuItem";
+import MenuItem from "@/components/layout/footer/components/Menu/components/MenuItem";
 
 const Menu = () => {
   return (

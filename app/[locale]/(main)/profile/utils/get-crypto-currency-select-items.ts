@@ -1,6 +1,6 @@
 import { toKebabCase } from "@/lib/to-kebab-case";
 import { dictionariesService } from "@/lib/services/dictionaries";
-import { ISelectItem } from "@/app/[locale]/(main)/profile/types/interfaces/select-item.interface";
+import { ISelectItem } from "@/app/[locale]/(main)/profile/types/interfaces/select-item";
 import { ICryptoCurrency } from "@/types/crypto-currency";
 
 /**

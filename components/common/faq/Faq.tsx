@@ -1,11 +1,11 @@
 "use client";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 import { TYPOGRAPHY_TYPE_CLASSNAME_CONSTANT } from "@/components/ui/typography/constants/typography-map";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
 import { Button } from "@heroui/button";
 import clsx from "clsx";
-import { IFaqConstantItem } from "@/components/common/faq/types/interfaces/faq-constant-item.interface";
+import { IFaqConstantItem } from "@/components/common/faq/types/interfaces/faq-constant-item";
 import { FC } from "react";
 import DOMPurify from "dompurify";
 import {useTranslations} from "next-intl";

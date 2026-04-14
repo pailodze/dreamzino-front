@@ -1,8 +1,8 @@
 import { userService } from "@/features/profile/services/user";
 import { ReactNode } from "react";
-import UserInfo from "./components/UserInfo/UserInfo";
-import ProfileMenu from "./components/ProfileMenu/ProfileMenu";
-import ProfileMenuMobile from "./components/ProfileMenu/ProfileMenuMobile";
+import UserInfo from "@/features/profile/components/UserInfo";
+import ProfileMenu from "@/features/profile/components/profile-menu/ProfileMenu";
+import ProfileMenuMobile from "@/features/profile/components/profile-menu/ProfileMenuMobile";
 import Image from "next/image";
 
 interface ProfileLayoutProps {

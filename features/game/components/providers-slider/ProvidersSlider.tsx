@@ -8,11 +8,11 @@ import { useTranslations } from "next-intl";
 import ProviderCard from "@/features/game/components/provider-card/ProviderCard";
 import ArrowIcon from "@/components/ui/icons/types/ArrowIcon";
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import SliderNavButtons from "@/components/ui/slider-nav-buttons/SliderNavButtons";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 
 
 interface Props {

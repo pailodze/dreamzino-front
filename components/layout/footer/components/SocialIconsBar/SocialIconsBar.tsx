@@ -1,5 +1,5 @@
-import { SOCIAL_ICON_ITEMS } from "@/components/layout/footer/components/SocialIconsBar/constants/social-icon-items.constant";
-import SocialIconItem from "@/components/layout/footer/components/SocialIconsBar/components/SocialIconItem/SocialIconItem";
+import { SOCIAL_ICON_ITEMS } from "@/components/layout/footer/components/SocialIconsBar/constants/social-icon-items";
+import SocialIconItem from "@/components/layout/footer/components/SocialIconsBar/components/SocialIconItem";
 
 const SocialIconsBar = () => (
   <div className={"flex items-center justify-center gap-2"}>

@@ -1,6 +1,6 @@
 import { userService } from "@/features/profile/services/user";
 import { levelsService } from "@/features/profile/services/levels";
-import VipPage from "./components/VipPage/VipPage";
+import VipPage from "@/features/vip-club/components/VipPage";
 
 const NewWheelPageServer = async () => {
   const [user, userLevel, levels] = await Promise.all([

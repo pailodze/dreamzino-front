@@ -2,8 +2,8 @@
 import clsx from "clsx";
 import {CSSProperties, FC} from "react";
 import {Button as HeroUIButton} from '@heroui/button';
-import {ButtonVariantEnum} from "./types/enums/button-variant.enum";
-import {ButtonSizeEnum} from "./types/enums/button-size.enum";
+import {ButtonVariantEnum} from "./types/enums/button-variant";
+import {ButtonSizeEnum} from "./types/enums/button-size";
 
 const sizeStyles: Record<ButtonSizeEnum, string> = {
     [ButtonSizeEnum.Small]: "min-h-8 h-8 py-2 px-6 text-[12px] leading-[16px]",

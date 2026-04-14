@@ -9,8 +9,8 @@ import {usePathname} from "next/navigation";
 import useAuthStore from "@/store/auth";
 import {Link} from "@/i18n/navigation";
 import Button from "@/components/ui/button/Button";
-import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
-import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 
 const MenuIcon = () => (
   <svg width="21" height="14" viewBox="0 0 21 14" fill="none" xmlns="http://www.w3.org/2000/svg">

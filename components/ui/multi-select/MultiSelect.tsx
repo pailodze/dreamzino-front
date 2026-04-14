@@ -7,11 +7,11 @@ import {
 } from "@heroui/select";
 type SelectionMode = "single" | "multiple" | "none";
 
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import Typography from "@/components/ui/typography/Typography";
-import DropdownCheckbox from "@/components/ui/multi-select/components/DropdownCheckbox/DropdownCheckbox";
-import { IMultiSelectItem } from "@/components/ui/multi-select/types/interfaces/multi-select-item.interface";
+import DropdownCheckbox from "@/components/ui/multi-select/components/DropdownCheckbox";
+import { IMultiSelectItem } from "@/components/ui/multi-select/types/interfaces/multi-select-item";
 
 type MultiSelectItemsPlaceholderDisplayment = "numeric" | "label";
 

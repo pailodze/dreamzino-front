@@ -1,8 +1,8 @@
 import { useTranslations } from 'next-intl';
-import HowToGetStarted from './components/HowToGetStarted/HowToGetStarted';
-import ExampleCalculation from './components/ExampleCalculation/ExampleCalculation';
-import HeroSection from './components/HeroSection/HeroSection';
-import CashbackRules from './components/CashbackRules/CashbackRules';
+import HowToGetStarted from '@/features/cashback/components/HowToGetStarted';
+import ExampleCalculation from '@/features/cashback/components/ExampleCalculation';
+import HeroSection from '@/features/cashback/components/hero-section/HeroSection';
+import CashbackRules from '@/features/cashback/components/CashbackRules';
 
 const CashbackPage = () => {
     const t = useTranslations('cashback');

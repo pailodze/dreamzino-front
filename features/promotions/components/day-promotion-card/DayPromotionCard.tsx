@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { FC } from "react";
 import Button from "@/components/ui/button/Button";
-import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
 import clsx from "clsx";

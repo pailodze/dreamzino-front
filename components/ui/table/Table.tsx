@@ -9,14 +9,14 @@ import {
   TableRow,
 } from "@heroui/table";
 import { TYPOGRAPHY_TYPE_CLASSNAME_CONSTANT } from "@/components/ui/typography/constants/typography-map";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { HEADING_TYPE_CONFIG } from "@/components/ui/heading/constants/heading-type-classname.constants";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
-import { IColumn } from "@/components/ui/table/types/interfaces/column.interface";
-import LoadMoreButton from "@/components/ui/table/components/LoadMoreButton/LoadMoreButton";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
+import { IColumn } from "@/components/ui/table/types/interfaces/column";
+import LoadMoreButton from "@/components/ui/table/components/LoadMoreButton";
 import { generateUUID } from "@/lib/generate-uuid";
 import clsx from "clsx";
-import EmptyContent from "@/components/ui/table/components/EmptyContent/EmptyContent";
+import EmptyContent from "@/components/ui/table/components/EmptyContent";
 import {Dispatch, SetStateAction} from "react";
 import {useTranslations} from "next-intl";
 

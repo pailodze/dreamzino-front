@@ -1,7 +1,7 @@
 import { IBalance } from "@/types/balance";
 import { ICryptoNetworks } from "@/types/crypto-networks";
 import { create } from "zustand/react";
-import { WalletTabEnum } from "@/features/wallet/components/wallet/types/enums/wallet-tab.enum";
+import { WalletTabEnum } from "@/features/wallet/types/enums/wallet-tab";
 
 export type UserCryptoNetwork = { address: string; destinationTag?: string };
 export type UserCryptoNetworkMap = Map<string, UserCryptoNetwork>;

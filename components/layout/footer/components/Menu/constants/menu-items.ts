@@ -1,4 +1,4 @@
-import { IMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/menu-item.interface";
+import { IMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/menu-item";
 
 export const MENU_ITEMS_CONSTANT: IMenuItem[] = [
   {

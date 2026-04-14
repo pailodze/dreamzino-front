@@ -25,6 +25,7 @@
     "paths": {
       "@/*": ["./*"],
       "@/app/*": ["./app/*"],
+      "@/providers/*": ["./providers/*"],
       "@/components/*": ["./components/*"],
       "@/features/*": ["./features/*"],
       "@/hooks/*": ["./hooks/*"],

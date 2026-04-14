@@ -1,5 +1,5 @@
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import { FC, ReactNode } from "react";
 
 interface Props {

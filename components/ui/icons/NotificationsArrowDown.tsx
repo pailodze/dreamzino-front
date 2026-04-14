@@ -1,5 +1,5 @@
 import {FC} from "react";
-import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props";
 
 const NotificationsArrowDown: FC<IIconProps> = (props) => (
     <svg width={props.width ?? '24'} height={props.height ?? '24'} viewBox="0 0 20 20" fill="none"

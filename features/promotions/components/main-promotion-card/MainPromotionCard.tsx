@@ -2,13 +2,13 @@
 import Image from "next/image";
 import { FC } from "react";
 import Button from "@/components/ui/button/Button";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import clsx from "clsx";
 import { IUser } from "@/types/user";
 import { DialogsEnum } from "@/types/dialogs";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { useRouter } from "next/navigation";
-import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies.hook";
+import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies";
 import { useTranslations } from "next-intl";
 
 interface Props {

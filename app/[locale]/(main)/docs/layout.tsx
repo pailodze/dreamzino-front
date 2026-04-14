@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
-import DocsHeader from "./components/DocsHeader";
-import DocsMenu from "./components/DocsMenu/DocsMenu";
+import DocsHeader from "@/features/docs/components/docs-header";
+import DocsMenu from "@/features/docs/components/docs-menu/DocsMenu";
 
 interface DocsLayoutProps {
   children: ReactNode;

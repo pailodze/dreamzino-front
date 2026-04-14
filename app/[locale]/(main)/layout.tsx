@@ -1,7 +1,7 @@
 import React, { FC, ReactNode } from "react";
 import SideNav from "@/components/layout/side-nav/SideNav";
 import Footer from "@/components/layout/footer/Footer";
-import MainLayoutProvider from "@/app/providers/MainLayoutProvider";
+import MainLayoutProvider from "@/providers/MainLayoutProvider";
 import MobileNavbar from "@/components/layout/mobile-navbar/MobileNavbar";
 import { categoriesService } from "@/features/game/services/categories";
 import { transactionsService } from "@/features/transactions/services/transactions";
@@ -11,7 +11,7 @@ import { notificationsService } from "@/features/notifications/services/notifica
 import { userService } from "@/features/profile/services/user";
 import { dailyWagerProgressService } from "@/features/profile/services/daily-wager-progress";
 import Header from "@/components/layout/header/Header";
-import Providers from "@/app/providers";
+import Providers from "@/providers";
 
 import { getCachedUser } from "@/lib/cached-data";
 import { cookies } from "next/headers";

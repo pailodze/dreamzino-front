@@ -1,9 +1,9 @@
 import React, { FC, PropsWithChildren } from 'react'
 import { headers, cookies } from 'next/headers';
 import { Hero } from '@/features/promotions/components/hero/Hero';
-import Header from './components/Header/Header';
+import Header from '@/features/game/components/Header';
 import dynamic from 'next/dynamic';
-const SlotsFilters = dynamic(() => import('./components/SlotsFilters/SlotsFilters'));
+const SlotsFilters = dynamic(() => import('@/features/game/components/SlotsFilters'));
 import { providersService } from '@/features/game/services/providers';
 import { categoriesService } from '@/features/game/services/categories';
 import { userService } from '@/features/profile/services/user';

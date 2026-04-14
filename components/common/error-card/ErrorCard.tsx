@@ -1,12 +1,12 @@
 "use client";
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import Button from "@/components/ui/button/Button";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
-import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { FC, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";

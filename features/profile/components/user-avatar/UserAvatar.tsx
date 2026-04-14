@@ -1,7 +1,7 @@
 import { FC } from "react";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import clsx from "clsx";
 import Image from "next/image";
 

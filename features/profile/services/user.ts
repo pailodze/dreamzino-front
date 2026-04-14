@@ -21,7 +21,7 @@ import {IWheelSpinWin} from "@/types/wheel-spin-win";
 import {IUserWithdrawalFunds} from "@/types/user-withdrawal-funds";
 import {
   IRequestWithdrawForm
-} from "@/features/wallet/components/wallet/hooks/use-wallet-hook/use-withdraw-hook";
+} from "@/features/wallet/hooks/use-wallet-hook/use-withdraw-hook";
 import {generateUUID} from "@/lib/generate-uuid";
 import {setCookie} from "cookies-next";
 import {AFFILIATE_PARAM_KEYS} from "@/features/affiliate/affiliate-provider/constants/affiliate-keys";
@@ -30,18 +30,18 @@ import dayjs from "dayjs";
 
 import {WagerStatusEnum} from "@/types/enums/wager-status";
 import {WagerTypeEnum} from "@/types/enums/wager-type";
-import {OAuthEnum} from "@/features/auth/components/auth/BaseAuthDialog/components/OAuthProvidersList/enums/oauth.enum";
+import {OAuthEnum} from "@/features/auth/enums/base-auth-dialog/oauth";
 import {
   OAuthPayloadMap
-} from "@/features/auth/components/auth/BaseAuthDialog/components/OAuthProvidersList/types/oauth-payload-map.type";
+} from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/oauth-payload-map";
 import { IUserFreespin } from "@/types/user-freespin";
 import { IWheelFreespinHistory } from "@/types/wheel-freespin-history";
 import { DateFilterEnum } from "@/types/enums/date-filter";
 import { ISelfValidateResponse } from "@/types/self-validate-response";
-import { IKycStatus } from "@/features/dialogs/components/dialogs/KycVerificationDialog/types/interfaces/kyc-status.interface";
-import { IKycIdCardPayload } from "@/features/dialogs/components/dialogs/KycVerificationDialog/types/interfaces/kyc-id-card-payload.interface";
-import { IKycPassportPayload } from "@/features/dialogs/components/dialogs/KycVerificationDialog/types/interfaces/kyc-passport-payload.interface";
-import { ISonioSessionResponse } from "@/features/dialogs/components/dialogs/KycVerificationDialog/types/interfaces/sonio-session-response.interface";
+import { IKycStatus } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-status";
+import { IKycIdCardPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-id-card-payload";
+import { IKycPassportPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-passport-payload";
+import { ISonioSessionResponse } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/sonio-session-response";
 import { IUserGamesStatus } from "@/types/user-games-status";
 import {IChangePasswordForm} from "@/types/change-password-form";
 import {ITicketStatus} from "@/types/ticket-status";

@@ -1,6 +1,6 @@
 import { ITag } from "@/types/tag";
 import { FC } from "react";
-import GameTag from "@/app/[locale]/(main)/game/[slug]/components/GameInfo/components/GameTags/components/GameTag/GameTag";
+import GameTag from "@/app/[locale]/(main)/game/[slug]/components/GameInfo/components/GameTags/components/GameTag";
 
 interface Props {
   gameTags: ITag[];

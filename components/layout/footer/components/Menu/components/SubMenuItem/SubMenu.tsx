@@ -1,4 +1,4 @@
-import { ISubMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/sub-menu-item.interface";
+import { ISubMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/sub-menu-item";
 import { FC } from "react";
 import { Link } from "@/i18n/navigation";
 

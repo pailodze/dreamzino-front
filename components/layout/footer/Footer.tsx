@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import Menu from "@/components/layout/footer/components/Menu/Menu";
-import PaymentMethods from "@/components/layout/footer/components/PaymentMethods/PaymentMethods";
-import ProvidersCarousel from "@/components/layout/footer/components/ProvidersCarousel/ProvidersCarousel";
+import PaymentMethods from "@/components/layout/footer/components/PaymentMethods";
+import ProvidersCarousel from "@/components/layout/footer/components/ProvidersCarousel";
 import { providersService } from "@/features/game/services/providers";
 import Image from "next/image";
 import { cookies } from "next/headers";

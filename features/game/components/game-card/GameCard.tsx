@@ -3,8 +3,8 @@
 import { FC, useState, useEffect } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import CountryRestriction from "@/features/game/components/game-card/components/CountryRestriction/CountryRestriction";
-import PlayButton from "@/features/game/components/game-card/components/PlayButton/PlayButton";
+import CountryRestriction from "@/features/game/components/game-card/CountryRestriction";
+import PlayButton from "@/features/game/components/game-card/PlayButton";
 import { addToast } from "@heroui/toast";
 import PlayerAmountIcon from "@/components/ui/icons/PlayerAmountIcon";
 import clsx from "clsx";

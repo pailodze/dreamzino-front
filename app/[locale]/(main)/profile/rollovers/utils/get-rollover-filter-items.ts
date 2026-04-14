@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getCryptoCurrencySelectItems } from "@/app/[locale]/(main)/profile/utils/get-crypto-currency-select-items";
 import { getDateFilter } from "@/app/[locale]/(main)/profile/utils/get-date-filter";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item.interface";
+import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
 
 export const getRolloverFilterItems = async (): Promise<IFilterItem[]> => {
   const t = await getTranslations();

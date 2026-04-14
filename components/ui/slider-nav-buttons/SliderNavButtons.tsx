@@ -2,10 +2,10 @@
 
 import { FC, ReactNode } from "react";
 import { EmblaCarouselType } from "embla-carousel";
-import SliderNavigationButton from "@/components/ui/slider-nav-buttons/components/SliderNavigationButton/SliderNavigationButton";
+import SliderNavigationButton from "@/components/ui/slider-nav-buttons/components/SliderNavigationButton";
 import ArrowLeftIcon from "@/components/ui/icons/ArrowLeftIcon";
 import ArrowRightIcon from "@/components/ui/icons/ArrowRightIcon";
-import { useEmblaNavigation } from "@/features/game/hooks/use-embla-navigation/use-embla-navigation";
+import { useEmblaNavigation } from "@/features/game/hooks/use-embla-navigation";
 import clsx from "clsx";
 
 interface Props {

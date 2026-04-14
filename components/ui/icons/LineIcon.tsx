@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props";
 
 const LineIcon: FC<IIconProps> = (props) => (
   <svg

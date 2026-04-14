@@ -1,5 +1,5 @@
-import { BASE_HEADING_STYLES } from "@/components/ui/heading/constants/base-heading-styles.constant";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { BASE_HEADING_STYLES } from "@/components/ui/heading/constants/base-heading-styles";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 
 export const HEADING_TYPE_CONFIG: {
   [key in HeadingTypeEnum]: {

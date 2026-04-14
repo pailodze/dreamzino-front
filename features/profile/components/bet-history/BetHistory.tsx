@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FC } from "react";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item.interface";
+import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
 import { IBetHistory } from "@/types/bet-history";
 import { formatDate } from "@/lib/format-date";
 import DataTable from "@/components/ui/data-table/DataTable";
@@ -88,7 +88,7 @@ const BetHistory: FC<BetHistoryProps> = ({ betHistory, filterItems = [] }) => {
 			data={betHistory}
 			filterItems={filterItems}
 			title={t('betHistory.title')}
-			columns={[t('betHistory.type'), t('betHistory.amount'), t('betHistory.date')]}
+			columns={[t('betHistory'), t('betHistory.amount'), t('betHistory.date')]}
 			gridColumns="grid-cols-3"
 			renderDesktopRow={renderDesktopRow}
 			renderMobileCard={renderMobileCard}

@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import dayjs from "dayjs";
 import clsx from "clsx";
 import Button from "@/components/ui/button/Button";
-import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
-import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 import {Link} from "@/i18n/navigation";
 import {Progress} from "@heroui/progress";
 

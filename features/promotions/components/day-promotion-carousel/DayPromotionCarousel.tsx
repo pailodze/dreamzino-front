@@ -2,7 +2,7 @@
 
 import { IDailyWagerProgress } from "@/types/daily-wager-progress";
 import DayPromotionCardTwo from "@/features/promotions/components/day-promotion-card/DayPromotionCardTwo";
-import { WagerProgressEnum } from "@/features/promotions/components/day-promotion-card/types/enums/wager-progress.enum";
+import { WagerProgressEnum } from "@/features/promotions/enums/day-promotion-card/wager-progress";
 import { IUser } from "@/types/user";
 import DayPromotionCard from "@/features/promotions/components/day-promotion-card";
 import { useTranslations } from "next-intl";

@@ -7,37 +7,37 @@ export const DialogManager = {
   [DialogsEnum.UpdateNicknameDialog]: dynamic(
     () =>
       import(
-        "@/features/dialogs/components/dialogs/UpdateNicknameDialog/UpdateNicknameDialog"
+        "@/features/dialogs/components/UpdateNicknameDialog"
       ),
     { ssr: false },
   ),
   [DialogsEnum.ForgotPasswordDialog]: dynamic(
     () =>
       import(
-        "@/features/auth/components/auth/ForgotPasswordDialog/ForgotPasswordDialog"
+        "@/features/auth/components/forgot-password-dialog/ForgotPasswordDialog"
       ),
     { ssr: false },
   ),
   [DialogsEnum.SetTwoFactorAuthenticationDialog]: dynamic(
     () =>
       import(
-        "@/features/dialogs/components/dialogs/Enable2FADialog/Enable2FADialog"
+        "@/features/dialogs/components/enable-2fa-dialog/Enable2FADialog"
       ),
     {
       ssr: false,
     },
   ),
-  [DialogsEnum.WithdrawDialog]: dynamic(() => import("@/features/wallet/components/wallet/WithdrawDialog/WithdrawDialog"), {
+  [DialogsEnum.WithdrawDialog]: dynamic(() => import("@/features/wallet/components/withdraw-dialog/WithdrawDialog"), {
     ssr: false,
   }),
   [DialogsEnum.DepositDialog]: dynamic(
-    () => import("@/features/wallet/components/wallet/DepositDialog/DepositDialog"),
+    () => import("@/features/wallet/components/DepositDialog"),
     {
       ssr: false,
     },
   ),
   [DialogsEnum.WalletDrawer]: dynamic(
-    () => import("@/features/wallet/components/wallet/WalletDrawer/WalletDrawer"),
+    () => import("@/features/wallet/components/wallet-drawer/WalletDrawer"),
     {
       ssr: false,
     },
@@ -45,19 +45,19 @@ export const DialogManager = {
   [DialogsEnum.WalletBuyCryptoSelectDialog]: dynamic(
     () =>
       import(
-        "@/features/wallet/components/wallet/modules/BuyCrypto/BuyCryptoContent/components/BuyCryptoSelectDialog/BuyCryptoSelectDialog"
+        "@/features/wallet/modules/BuyCryptoSelectDialog"
       ),
     { ssr: false },
   ),
   [DialogsEnum.SearchDialog]: dynamic(
-    () => import("@/features/dialogs/components/dialogs/SearchDialog/SearchDialog"),
+    () => import("@/features/dialogs/components/search-dialog/SearchDialog"),
     {
       ssr: false,
     },
   ),
   [DialogsEnum.WheelSpinDialog]: dynamic(
     () =>
-      import("@/features/dialogs/components/dialogs/WheelSpinDialog/WheelSpinDialog"),
+      import("@/features/dialogs/components/wheel-spin-dialog/WheelSpinDialog"),
     {
       ssr: false,
     },
@@ -72,7 +72,7 @@ export const DialogManager = {
   [DialogsEnum.TransactionDetailsDialog]: dynamic(
     () =>
       import(
-        "@/features/dialogs/components/dialogs/TransactionDetailsDialog/TransactionDetailsDialog"
+        "@/features/dialogs/components/transaction-details-dialog/TransactionDetailsDialog"
       ),
     {
       ssr: false,
@@ -81,37 +81,37 @@ export const DialogManager = {
   [DialogsEnum.SelfExclusionWarningDialog]: dynamic(
     () =>
       import(
-        "@/features/dialogs/components/dialogs/SelfExclusionWarningDialog/SelfExclusionWarningDialog"
+        "@/features/dialogs/components/SelfExclusionWarningDialog"
       ),
     {
       ssr: false,
     },
   ),
   [DialogsEnum.AuthDialog]: dynamic(
-    () => import("@/features/dialogs/components/dialogs/AuthDialog/AuthDialog"),
+    () => import("@/features/dialogs/components/auth-dialog/AuthDialog"),
     {
       ssr: false,
     },
   ),
   [DialogsEnum.ConfirmWheelSpinDialog]: dynamic(
-    () => import("@/features/dialogs/components/dialogs/ConfirmWheelSpinDialog/ConfirmWheelSpinDialog"),
+    () => import("@/features/dialogs/components/ConfirmWheelSpinDialog"),
     {
       ssr: false,
     },
   ),
-  [DialogsEnum.ChangePasswordDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/ChangePasswordDialog/ChangePasswordDialog"), { ssr: false }),
-  [DialogsEnum.KycVerificationDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/KycVerificationDialog/KycVerificationDialog"), { ssr: false }),
-  [DialogsEnum.VipLevelDialog]: dynamic(() => import("@/app/[locale]/(main)/oldvip/components/VipLevelModal/VipLevelModal"), { ssr: false }),
-  [DialogsEnum.VipBonusDialog]: dynamic(() => import("@/app/[locale]/(main)/vip-club/components/VipBonusModal/VipBonusModal"), { ssr: false }),
-  [DialogsEnum.EmailVerificationDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/EmailVerificationDialog/EmailVerificationDialog"), { ssr: false }),
-  [DialogsEnum.PreviewWithdrawDialog]: dynamic(() => import("@/features/wallet/components/wallet/modules/Withdraw/PreviewWithdrawDialog/PreviewWithdrawDialog"), { ssr: false }),
-  [DialogsEnum.WithdrawalPendingDialog]: dynamic(() => import("@/features/wallet/components/wallet/modules/Withdraw/WithdrawalPendingDialog/WithdrawalPendingDialog"), { ssr: false }),
-  [DialogsEnum.RewardDialog]: dynamic(() => import("@/app/[locale]/(main)/wheel/components/RewardDialog"), { ssr: false }),
-  [DialogsEnum.GameCountryRestrictedDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/GameCountryRestrictedDialog/GameCountryRestrictedDialog"), { ssr: false }),
-  [DialogsEnum.TelegramPromoDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/TelegramPromoDialog/TelegramPromoDialog"), { ssr: false }),
-  [DialogsEnum.ClaimBonusByPhoneOtpDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/ClaimBonusByPhoneOtpDialog/ClaimBonusByPhoneOtpDialog"), { ssr: false }),
-  [DialogsEnum.Instant50EligibleDialog]: dynamic(() => import("@/app/[locale]/(main)/instant50/components/Instant50EligibleDialog/Instant50EligibleDialog"), { ssr: false }),
-  [DialogsEnum.VerificationFreespinsUsedDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/VerificationFreespinsUsedDialog/VerificationFreespinsUsedDialog"), { ssr: false }),
-  [DialogsEnum.FrozenAccountDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/FrozenAccountDialog/FrozenAccountDialog"), { ssr: false }),
-  [DialogsEnum.LockedFundsDialog]: dynamic(() => import("@/features/dialogs/components/dialogs/LockedFundsDialog/LockedFundsDialog"), { ssr: false }),
+  [DialogsEnum.ChangePasswordDialog]: dynamic(() => import("@/features/dialogs/components/ChangePasswordDialog"), { ssr: false }),
+  [DialogsEnum.KycVerificationDialog]: dynamic(() => import("@/features/dialogs/components/kyc-verification-dialog/KycVerificationDialog"), { ssr: false }),
+  [DialogsEnum.VipLevelDialog]: dynamic(() => import("@/features/vip-club-legacy/components/vip-level-modal"), { ssr: false }),
+  [DialogsEnum.VipBonusDialog]: dynamic(() => import("@/features/vip-club/components/vip-bonus-modal"), { ssr: false }),
+  [DialogsEnum.EmailVerificationDialog]: dynamic(() => import("@/features/dialogs/components/EmailVerificationDialog"), { ssr: false }),
+  [DialogsEnum.PreviewWithdrawDialog]: dynamic(() => import("@/features/wallet/modules/PreviewWithdrawDialog"), { ssr: false }),
+  [DialogsEnum.WithdrawalPendingDialog]: dynamic(() => import("@/features/wallet/modules/withdrawal-pending-dialog/WithdrawalPendingDialog"), { ssr: false }),
+  [DialogsEnum.RewardDialog]: dynamic(() => import("@/features/wheel/components/RewardDialog"), { ssr: false }),
+  [DialogsEnum.GameCountryRestrictedDialog]: dynamic(() => import("@/features/dialogs/components/GameCountryRestrictedDialog"), { ssr: false }),
+  [DialogsEnum.TelegramPromoDialog]: dynamic(() => import("@/features/dialogs/components/TelegramPromoDialog"), { ssr: false }),
+  [DialogsEnum.ClaimBonusByPhoneOtpDialog]: dynamic(() => import("@/features/dialogs/components/ClaimBonusByPhoneOtpDialog"), { ssr: false }),
+  [DialogsEnum.Instant50EligibleDialog]: dynamic(() => import("@/features/instant50/components/Instant50EligibleDialog"), { ssr: false }),
+  [DialogsEnum.VerificationFreespinsUsedDialog]: dynamic(() => import("@/features/dialogs/components/VerificationFreespinsUsedDialog"), { ssr: false }),
+  [DialogsEnum.FrozenAccountDialog]: dynamic(() => import("@/features/dialogs/components/FrozenAccountDialog"), { ssr: false }),
+  [DialogsEnum.LockedFundsDialog]: dynamic(() => import("@/features/dialogs/components/LockedFundsDialog"), { ssr: false }),
 };

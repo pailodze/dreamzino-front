@@ -3,10 +3,10 @@ import { getTranslations } from "next-intl/server";
 
 import DayPromotionCard from "@/features/promotions/components/day-promotion-card/DayPromotionCardTwo";
 import { userService } from "@/features/profile/services/user";
-import WelcomePackRules from "@/app/[locale]/(main)/starter-pack/components/WelcomePackRules/WelcomePackRules";
-import HowItWorks from "@/app/[locale]/(main)/starter-pack/components/HowItWorks/HowItWorks";
-import { WagerProgressEnum } from "@/features/promotions/components/day-promotion-card/types/enums/wager-progress.enum";
-import WelcomePackFaq from "@/app/[locale]/(main)/starter-pack/components/WelcomePackFaq/WelcomePackFaq";
+import WelcomePackRules from "@/features/starter-pack/components/welcome-pack-rules/WelcomePackRules";
+import HowItWorks from "@/features/starter-pack/components/HowItWorks";
+import { WagerProgressEnum } from "@/features/promotions/enums/day-promotion-card/wager-progress";
+import WelcomePackFaq from "@/features/starter-pack/components/WelcomePackFaq";
 import { dailyWagerProgressService } from "@/features/profile/services/daily-wager-progress";
 import DayPromotionCarousel from "@/features/promotions/components/day-promotion-carousel/DayPromotionCarousel";
 

@@ -1,5 +1,5 @@
 import {FC} from "react";
-import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props";
 
 const DogecoinBackgroundIcon: FC<IIconProps> = (props) => (
     <svg width="88" height="40" viewBox="0 0 88 40" className={props.className} fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -8,7 +8,7 @@ export const getTransactionFilterItems = async () => {
   const t = await getTranslations();
   return [
     {
-      label: t('transactions.type'),
+      label: t('transactions'),
       selectItems: [
         {
           value: "",

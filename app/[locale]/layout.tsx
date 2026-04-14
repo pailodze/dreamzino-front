@@ -10,7 +10,7 @@ import {serializeMetadata} from "@/lib/seralize-metadata";
 import {ToastProvider} from "@heroui/toast";
 import {Viewport} from "next";
 import {seoConfiguratorService} from "@/lib/services/seo-configurator";
-import IntlErrorHandlingProvider from "@/app/providers/IntlErrorHandlingProvider";
+import IntlErrorHandlingProvider from "@/providers/IntlErrorHandlingProvider";
 import Script from "next/script";
 import ScrollRestoration from "@/components/layout/scroll-restoration/ScrollRestoration";
 import dynamic from "next/dynamic";

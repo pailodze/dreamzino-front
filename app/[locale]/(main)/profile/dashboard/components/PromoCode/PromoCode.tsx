@@ -1,5 +1,5 @@
 import PromoCodeForm
-    from "@/app/[locale]/(main)/profile/dashboard/components/PromoCode/components/PromoCodeForm/PromoCodeForm";
+    from "@/app/[locale]/(main)/profile/dashboard/components/PromoCode/components/PromoCodeForm";
 
 const PromoCode = ({isKycVerified, kycStatus, isEmailVerified, email}: {isKycVerified: boolean; kycStatus?: string; isEmailVerified?: boolean; email?: string}) => {
     return (

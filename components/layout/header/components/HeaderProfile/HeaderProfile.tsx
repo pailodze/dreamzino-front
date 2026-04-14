@@ -4,7 +4,7 @@ import { FC, useState } from 'react';
 import { IVipLevel } from '@/types/vip-level';
 import { Popover, PopoverContent, PopoverTrigger } from '@heroui/popover';
 import Image from 'next/image';
-import LogoutButton from '@/components/layout/header/components/HeaderProfile/components/LogoutButton/LogoutButton';
+import LogoutButton from '@/components/layout/header/components/HeaderProfile/components/LogoutButton';
 import { Link } from '@/i18n/navigation';
 import { useDialog } from '@/features/dialogs/hooks/use-dialog';
 import { DialogsEnum } from '@/types/dialogs';

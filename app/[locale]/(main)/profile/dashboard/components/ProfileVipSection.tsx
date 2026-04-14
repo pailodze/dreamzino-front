@@ -1,5 +1,5 @@
 import {userService} from "@/features/profile/services/user";
-import VipMe from "@/app/[locale]/(main)/vip-club/components/VipMe/VipMe";
+import VipMe from "@/features/vip-club/components/vip-me/VipMe";
 
 const ProfileVipSection = async () => {
     const [user, userLevel] = await Promise.all([

@@ -1,7 +1,7 @@
-import BonusTable from "@/app/[locale]/(main)/oldvip/components/BonusTable";
-import VipBonuses from "@/app/[locale]/(main)/oldvip/components/VipBonuses";
+import BonusTable from "@/features/vip-club-legacy/components/bonus-table";
+import VipBonuses from "@/features/vip-club-legacy/components/vip-bonuses";
 import { userService } from "@/features/profile/services/user";
-import UserRank from "@/app/[locale]/(main)/oldvip/components/UserRank/UserRank";
+import UserRank from "@/features/vip-club-legacy/components/user-rank/UserRank";
 import clsx from "clsx";
 import { levelsService } from "@/features/profile/services/levels";
 

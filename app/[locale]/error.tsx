@@ -2,8 +2,8 @@
 import ErrorCard from "@/components/common/error-card/ErrorCard";
 import ErrorLayout from "@/components/common/error-layout/ErrorLayout";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 
 const CustomErrorPage = ({
   error,

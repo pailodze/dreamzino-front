@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FC } from "react";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item.interface";
+import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
 import { ITransaction } from "@/types/transaction";
 import { toKebabCase } from "@/lib/to-kebab-case";
 import { formatCurrency } from "@/lib/format-currency";
@@ -135,7 +135,7 @@ const Transactions: FC<TransactionsProps> = ({ transactions, filterItems }) => {
       data={transactions}
       filterItems={filterItems}
       title={t('transactions.title')}
-      columns={[t('transactions.cryptoCurrency'), t('transactions.type'), t('transactions.status'), t('transactions.amount'), t('transactions.date')]}
+      columns={[t('transactions.cryptoCurrency'), t('transactions'), t('transactions.status'), t('transactions.amount'), t('transactions.date')]}
       gridColumns="grid-cols-5"
       renderDesktopRow={renderDesktopRow}
       renderMobileCard={renderMobileCard}

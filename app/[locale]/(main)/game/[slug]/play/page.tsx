@@ -1,7 +1,7 @@
 import { userService } from "@/features/profile/services/user";
 import { gamesService } from "@/features/game/services/game";
 import { NextPage } from "next";
-import GameView from "./components/GameView/GameView";
+import GameView from "./components/GameView";
 import JoobaWidget from "@/components/common/jooba-widget/JoobaWidget";
 
 const PlayGamePage: NextPage<{

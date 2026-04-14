@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { fiatDepositService } from "@/features/wallet/services/fiat-deposit";
 import { IFiatDepositResponse } from "@/types/fiat-deposit";
 import Button from "@/components/ui/button/Button";
-import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import Link from "next/link";
 
 export default function DepositCallbackPage() {

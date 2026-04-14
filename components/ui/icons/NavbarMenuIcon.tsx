@@ -1,4 +1,4 @@
-import { IIconProps } from '@/components/ui/icons/types/interfaces/icon-props.interface'
+import { IIconProps } from '@/components/ui/icons/types/interfaces/icon-props'
 import React, { FC } from 'react'
 
 const NavbarMenuIcon: FC<IIconProps> = ({ color = 'white', ...props }) => {

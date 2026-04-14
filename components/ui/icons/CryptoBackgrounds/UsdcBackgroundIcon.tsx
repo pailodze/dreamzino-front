@@ -1,5 +1,5 @@
 import {FC} from "react";
-import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props.interface";
+import {IIconProps} from "@/components/ui/icons/types/interfaces/icon-props";
 
 const UsdcBackgroundIcon: FC<IIconProps> = (props) => (
     <svg width="88" height="40" className={props.className} viewBox="0 0 88 40" fill="none" xmlns="http://www.w3.org/2000/svg">

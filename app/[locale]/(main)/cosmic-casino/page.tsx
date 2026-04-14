@@ -1,4 +1,4 @@
-import CosmicCasinoClient from "./CosmicCasinoClient";
+import CosmicCasinoClient from "@/features/cosmic-casino/CosmicCasinoClient";
 import {cookies} from "next/headers";
 import {getCookieName} from "@/lib/get-cookie-name";
 import {baseFetch} from "@/lib/base-fetch";

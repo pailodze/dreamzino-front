@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { useSlotsStore } from "@/app/[locale]/(main)/[category]/stores/slots.store";
+import { useSlotsStore } from "@/features/game/stores";
 
 const ScrollRestoration = () => {
   const pathname = usePathname();

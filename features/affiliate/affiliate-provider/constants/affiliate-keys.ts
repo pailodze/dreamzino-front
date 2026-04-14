@@ -1,4 +1,4 @@
-import {IAffiliateKeys} from "@/features/affiliate/affiliate-provider/types/interfaces/affiliate-keys.interface";
+import {IAffiliateKeys} from "@/features/affiliate/affiliate-provider/types/interfaces/affiliate-keys";
 
 export const AFFILIATE_PARAM_KEYS: { [key: string]: IAffiliateKeys } = {
   referralCode: {

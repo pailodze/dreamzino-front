@@ -4,15 +4,15 @@ import { ReactNode, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/button/Button";
-import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
-import DescriptionItem from "@/components/common/info/components/DescriptionItem/DescriptionItem";
-import Description from "@/components/common/info/components/Description/Description";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
+import DescriptionItem from "@/components/common/info/components/DescriptionItem";
+import Description from "@/components/common/info/components/Description";
 import Typography from "@/components/ui/typography/Typography";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
-import ToggleInfoButton from "@/components/common/info/components/ToggleInfoButton/ToggleInfoButton";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
+import ToggleInfoButton from "@/components/common/info/components/ToggleInfoButton";
 import clsx from "clsx";
 
 const Info = () => {

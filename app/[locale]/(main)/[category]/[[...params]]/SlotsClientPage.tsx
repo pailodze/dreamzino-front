@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import GameView from '@/features/game/components/game-view/GameView';
-import GameViewSlots from '../components/GameView/GameView'
-import { useSlotsStore } from '../stores/slots.store';
+import GameView from '@/features/game/components/GameView';
+import GameViewSlots from '@/features/game/components/GameView'
+import { useSlotsStore } from '@/features/game/stores';
 import { IGameCategory } from '@/types/game-category';
 import GameCategorySlider from '@/features/game/components/game-category-slider/GameCategorySlider';
 import GameSlider from '@/features/game/components/game-slider/GameSlider';

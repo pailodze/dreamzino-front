@@ -1,7 +1,7 @@
 import { Popover, PopoverContent, PopoverTrigger } from '@heroui/popover';
 import React, { FC } from 'react';
 import { INotification } from '@/types/notification';
-import NotificationCard from '@/components/layout/header/components/Notifications/components/NotificationCard/NotificationCard';
+import NotificationCard from '@/components/layout/header/components/Notifications/components/NotificationCard';
 import {getTranslations} from "next-intl/server";
 
 interface Props {

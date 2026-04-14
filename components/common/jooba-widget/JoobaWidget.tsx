@@ -1,6 +1,6 @@
 "use client";
 import { FC } from "react";
-import { useJooba } from "@/features/jackpot/use-jooba/use-jooba.hook";
+import { useJooba } from "@/features/jackpot/use-jooba";
 import useAuthStore from "@/store/auth";
 
 const JoobaWidget: FC<{ gameId?: number }> = ({ gameId }) => {

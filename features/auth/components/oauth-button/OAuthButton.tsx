@@ -1,5 +1,5 @@
-import { OAuthEnum } from "@/features/auth/components/auth/BaseAuthDialog/components/OAuthProvidersList/enums/oauth.enum";
-import { useOauth } from "@/features/auth/components/auth/BaseAuthDialog/components/OAuthProvidersList/hooks/use-oauth-hook/use-oauth-hook";
+import { OAuthEnum } from "@/features/auth/enums/base-auth-dialog/oauth";
+import { useOauth } from "@/features/auth/components/base-auth-dialog/use-oauth-hook";
 import { Button } from "@heroui/button";
 import { FC, ReactNode } from "react";
 import { gtag } from "@/lib/services/analytics";

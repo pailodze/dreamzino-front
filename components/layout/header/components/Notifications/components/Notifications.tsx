@@ -2,12 +2,12 @@
 
 import { Drawer, DrawerBody, DrawerContent, DrawerHeader } from "@heroui/drawer";
 import Heading from "@/components/ui/heading/Heading";
-import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import React, { FC, useMemo, useState, useCallback, useRef } from "react";
 import { useSwipeDown } from "@/hooks/use-swipe-down";
 import { useViewport } from "@/hooks/use-viewport";
 import NotificationCard
-  from "@/components/layout/header/components/Notifications/components/NotificationCard/NotificationCard";
+  from "@/components/layout/header/components/Notifications/components/NotificationCard";
 import { IDialogProps } from "@/types/dialog-props";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import useSWR from "swr";
@@ -16,17 +16,17 @@ import { INotification } from "@/types/notification";
 import { useTranslations } from "next-intl";
 import { NotificationTypeEnum } from "@/types/enums/notification-type";
 import NotificationLevelUpCard
-  from "@/components/layout/header/components/Notifications/components/NotificationLevelUpCard/NotificationLevelUpCard";
+  from "@/components/layout/header/components/Notifications/components/NotificationLevelUpCard";
 import NotificationFreeSpinsCard
-  from "@/components/layout/header/components/Notifications/components/NotificationFreeSpinsCard/NotificationFreeSpinsCard";
+  from "@/components/layout/header/components/Notifications/components/NotificationFreeSpinsCard";
 import NotificationDeposit
   from "@/components/layout/header/components/Notifications/components/NotificationDeposit/NotificationDeposit";
 import NotificationTicket
-  from "@/components/layout/header/components/Notifications/components/NotificationTicket/NotificationTicket";
+  from "@/components/layout/header/components/Notifications/components/NotificationTicket";
 import NothingHere from "@/components/common/nothing-here/NothingHere";
 import {IVerificationRewardStep} from "@/types/verification-reward-step";
 import NotificationJourneyCard
-  from "@/components/layout/header/components/Notifications/components/NotificationJourneyCard/NotificationJourneyCard";
+  from "@/components/layout/header/components/Notifications/components/NotificationJourneyCard";
 
 
 const NotificationsDrawer: FC<IDialogProps> = (props) => {

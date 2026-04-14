@@ -1,6 +1,6 @@
 import { IFile } from "@/types/file";
 import { CryptoNamesEnum } from "@/types/enums/crypto-names";
-import { IVipLevel } from "./vip-level.interface";
+import { IVipLevel } from "./vip-level";
 
 export interface IUser {
   id: number;

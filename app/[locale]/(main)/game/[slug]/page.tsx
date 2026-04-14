@@ -5,7 +5,7 @@ import { serializeMetadata } from "@/lib/seralize-metadata";
 import { gamesService } from "@/features/game/services/game";
 import { userService } from "@/features/profile/services/user";
 import GameSlider from "@/features/game/components/game-slider/GameSlider";
-import GameIframe from "./components/GameDesktopView/components/GameIframe/GameIframe";
+import GameIframe from "./components/GameDesktopView/components/GameIframe";
 import GameCategorySlider from "@/features/game/components/game-category-slider/GameCategorySlider";
 import { randomizerService } from "@/features/wheel/services/randomizer";
 import JoobaWidget from "@/components/common/jooba-widget/JoobaWidget";

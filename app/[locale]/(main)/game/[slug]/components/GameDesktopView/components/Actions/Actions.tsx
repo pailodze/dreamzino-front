@@ -1,5 +1,5 @@
 "use client";
-import ActionItem from "@/app/[locale]/(main)/game/[slug]/components/GameDesktopView/components/Actions/components/ActionItem/ActionItem";
+import ActionItem from "@/app/[locale]/(main)/game/[slug]/components/GameDesktopView/components/Actions/components/ActionItem";
 import { FC, ReactNode } from "react";
 
 interface Props {

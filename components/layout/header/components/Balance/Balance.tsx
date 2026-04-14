@@ -7,7 +7,7 @@ import PlusIcon from "@/components/ui/icons/PlusIcon";
 import clsx from "clsx";
 import {FC, useEffect, useMemo, useRef, useState} from "react";
 import {Popover, PopoverContent, PopoverTrigger} from "@heroui/popover";
-import BalancesList from "./components/BalancesList/BalancesList";
+import BalancesList from "./components/BalancesList";
 import {updateCryptoCurrency} from "@/features/profile/actions";
 import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {DialogsEnum} from "@/types/dialogs";

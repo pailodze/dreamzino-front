@@ -1,6 +1,6 @@
 "use client";
 import { FC } from "react";
-import { useBetby } from "@/features/sportsbook/hooks/use-betby/use-betby.hook";
+import { useBetby } from "@/features/sportsbook/hooks/use-betby";
 import LoadingAnimation from "@/components/ui/loading-animation";
 import { sportService } from "@/features/sportsbook/services/sports";
 

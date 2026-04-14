@@ -2,7 +2,7 @@ import { FC } from "react";
 import { Tooltip as HUITooltip } from "@heroui/tooltip";
 import { TooltipProps } from "@heroui/tooltip";
 import { TYPOGRAPHY_TYPE_CLASSNAME_CONSTANT } from "@/components/ui/typography/constants/typography-map";
-import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 
 const Tooltip: FC<TooltipProps> = (props) => {
   return (
