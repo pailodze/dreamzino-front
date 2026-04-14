@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { IVipLevel } from "@/shared/types/interfaces/vip-level.interface";
+import { IVipLevel } from "@/types/vip-level";
 import { getTranslations } from "next-intl/server"; // Will be used later
 import BonusTableClient from "@/app/[locale]/(main)/oldvip/components/BonusTable/BonusTableClient";
 

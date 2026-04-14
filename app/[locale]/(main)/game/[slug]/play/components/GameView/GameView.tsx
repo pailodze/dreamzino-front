@@ -2,8 +2,8 @@
 import { useGame } from "@/app/[locale]/(main)/game/[slug]/hooks/use-game-hook/use-game-hook";
 import { FC, useEffect, useState, useCallback } from "react";
 import { useRouter } from "@/i18n/navigation";
-import useBalanceStore from "@/shared/stores/balance.store";
-import LoadingAnimation from "@/shared/components/LoadingAnimation";
+import useBalanceStore from "@/store/balance";
+import LoadingAnimation from "@/components/ui/loading-animation";
 
 interface Props {
   gameSlug: string;

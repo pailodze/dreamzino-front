@@ -1,4 +1,4 @@
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 import VipMe from "@/app/[locale]/(main)/vip-club/components/VipMe/VipMe";
 
 const ProfileVipSection = async () => {

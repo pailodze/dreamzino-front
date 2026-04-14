@@ -1,5 +1,5 @@
-import BetHistory from "@/shared/components/BetHistory/BetHistory";
-import {userService} from "@/shared/services/user.service";
+import BetHistory from "@/features/profile/components/bet-history/BetHistory";
+import {userService} from "@/features/profile/services/user";
 import {getBetHistoryFilters} from "@/app/[locale]/(main)/profile/bet-history/utils/get-bet-history-filters";
 
 interface SearchParams {

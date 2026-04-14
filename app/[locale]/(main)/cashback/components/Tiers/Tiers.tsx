@@ -1,9 +1,9 @@
 import { FC } from 'react';
 import { useTranslations } from 'next-intl';
 import TierCard from '../TierCard/TierCard';
-import BronzeTierIcon from '@/shared/components/Icons/BronzeTierIcon';
-import SilverTierIcon from '@/shared/components/Icons/SilverTierIcon';
-import GoldTierIcon from '@/shared/components/Icons/GoldTierIcon';
+import BronzeTierIcon from '@/components/ui/icons/BronzeTierIcon';
+import SilverTierIcon from '@/components/ui/icons/SilverTierIcon';
+import GoldTierIcon from '@/components/ui/icons/GoldTierIcon';
 
 type TiersSize = 'sm' | 'lg';
 type TierIconType = 'bronze' | 'silver' | 'gold';

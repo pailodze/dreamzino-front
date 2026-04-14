@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { Button } from "@heroui/button";
-import LiveSupportIcon from "@/shared/components/Icons/LiveSupportIcon";
+import LiveSupportIcon from "@/components/ui/icons/LiveSupportIcon";
 import { useTranslations } from "next-intl";
 
 const LiveSupportButton: FC = () => {

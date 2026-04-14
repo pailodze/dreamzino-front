@@ -1,15 +1,15 @@
 import {FC, useCallback, useEffect} from "react";
-import Dialog from "@/shared/components/Dialogs/Dialog";
-import {IDialogProps} from "@/shared/types/interfaces/dialog-props.interface";
-import Button from "@/shared/components/Button/Button";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
-import {formatCurrency} from "@/shared/helpers/format-currency";
+import Dialog from "@/features/dialogs/components/dialogs/Dialog";
+import {IDialogProps} from "@/types/dialog-props";
+import Button from "@/components/ui/button/Button";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {formatCurrency} from "@/lib/format-currency";
 import Image from "next/image";
 import {Link} from "@/i18n/navigation";
-import {useDialog} from "@/shared/hooks/use-dialog/use-dialog.hook";
+import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import { useTranslations } from "next-intl";
-import { dailyWagerProgressService } from "@/shared/services/daily-wager-progress.service";
+import { dailyWagerProgressService } from "@/features/profile/services/daily-wager-progress";
 
 interface Props extends IDialogProps {
     gameName: string;

@@ -2,9 +2,9 @@
 import Image from "next/image";
 import {FC} from "react";
 import { useTranslations } from "next-intl";
-import Button from "@/shared/components/Button/Button";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
+import Button from "@/components/ui/button/Button";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
 import {Link} from "@/i18n/navigation";
 import {Progress} from "@heroui/progress";
 

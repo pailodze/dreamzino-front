@@ -1,13 +1,13 @@
 'use client';
 
 import { FC, useCallback } from 'react';
-import { IDialogProps } from '@/shared/types/interfaces/dialog-props.interface';
-import { useDialog } from '@/shared/hooks/use-dialog/use-dialog.hook';
-import { DialogsEnum } from '@/shared/utils/dialog-manager/types/enums/dialogs-enum';
-import Dialog from '@/shared/components/Dialogs/Dialog';
-import Button from '@/shared/components/Button/Button';
-import { ButtonVariantEnum } from '@/shared/components/Button/types/enums/button-variant.enum';
-import { ButtonSizeEnum } from '@/shared/components/Button/types/enums/button-size.enum';
+import { IDialogProps } from '@/types/dialog-props';
+import { useDialog } from '@/features/dialogs/hooks/use-dialog';
+import { DialogsEnum } from '@/types/dialogs';
+import Dialog from '@/features/dialogs/components/dialogs/Dialog';
+import Button from '@/components/ui/button/Button';
+import { ButtonVariantEnum } from '@/components/ui/button/types/enums/button-variant.enum';
+import { ButtonSizeEnum } from '@/components/ui/button/types/enums/button-size.enum';
 
 const Instant50EligibleDialog: FC<IDialogProps> = (props) => {
     const { close, open } = useDialog();

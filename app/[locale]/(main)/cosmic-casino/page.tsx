@@ -1,7 +1,7 @@
 import CosmicCasinoClient from "./CosmicCasinoClient";
 import {cookies} from "next/headers";
-import {getCookieName} from "@/shared/utils/get-cookie-name/get-cookie-name";
-import {baseFetch} from "@/shared/api/base/base-fetch";
+import {getCookieName} from "@/lib/get-cookie-name";
+import {baseFetch} from "@/lib/base-fetch";
 import {redirect} from "@/i18n/navigation";
 import {FC} from "react";
 

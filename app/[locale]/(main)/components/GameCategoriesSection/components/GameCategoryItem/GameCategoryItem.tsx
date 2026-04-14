@@ -2,11 +2,11 @@
 import { FC } from "react";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 import Image from "next/image";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import Heading from "@/shared/components/Heading/Heading";
-import { HeadingTypeEnum } from "@/shared/components/Heading/types/enums/heading-type.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import Heading from "@/components/ui/heading/Heading";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
 import { Button } from "@heroui/button";
 import { Link } from "@/i18n/navigation";
 import {useTranslations} from "next-intl";

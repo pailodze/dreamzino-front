@@ -1,9 +1,9 @@
 "use client";
-import Button from "@/shared/components/Button/Button";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
+import Button from "@/components/ui/button/Button";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
 import React, {FC} from "react";
-import {cancelTransaction} from "@/shared/actions/user.actions";
+import {cancelTransaction} from "@/features/profile/actions";
 import {useTranslations} from "next-intl";
 
 interface Props {

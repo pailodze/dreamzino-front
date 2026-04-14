@@ -1,6 +1,6 @@
-import { userService } from "@/shared/services/user.service";
-import BetbyRenderer from "@/shared/components/BetbyRenderer";
-import BetbySelfValidate from "@/shared/components/BetbySelfValidate/BetbySelfValidate";
+import { userService } from "@/features/profile/services/user";
+import BetbyRenderer from "@/features/sportsbook/components/betby-renderer";
+import BetbySelfValidate from "@/features/sportsbook/components/betby-self-validate/BetbySelfValidate";
 
 const SportsbookPage = async () => {
   const user = await userService.getMe();

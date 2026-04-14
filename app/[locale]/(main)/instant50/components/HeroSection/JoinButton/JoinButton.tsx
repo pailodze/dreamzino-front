@@ -1,9 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Button from '@/shared/components/Button/Button';
-import { ButtonVariantEnum } from '@/shared/components/Button/types/enums/button-variant.enum';
-import { ButtonSizeEnum } from '@/shared/components/Button/types/enums/button-size.enum';
+import Button from '@/components/ui/button/Button';
+import { ButtonVariantEnum } from '@/components/ui/button/types/enums/button-variant.enum';
+import { ButtonSizeEnum } from '@/components/ui/button/types/enums/button-size.enum';
 
 const JoinButton = () => {
     const t = useTranslations('instant50');

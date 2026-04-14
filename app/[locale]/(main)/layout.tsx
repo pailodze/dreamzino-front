@@ -1,26 +1,21 @@
 import React, { FC, ReactNode } from "react";
-import SocketProvider from "@/shared/providers/SocketProvider";
-import AffiliateDataProvider from "@/shared/providers/AffiliateDataProvider/AffiliateDataProvider";
-import SideNav from "@/shared/components/SideNav/SideNav";
-import Footer from "@/shared/components/Footer/Footer";
-import MainLayoutProvider from "@/shared/providers/MainLayoutProvider/MainLayoutProvider";
-import DialogsProvider from "@/shared/providers/DialogsProvider/DialogsProvider";
-import MobileNavbar from "@/shared/components/MobileNavbar/MobileNavbar";
-import { categoriesService } from "@/shared/services/categories.service";
-import PwaProvider from "@/shared/providers/PwaProvider/PwaProvider";
-import { transactionsService } from "@/shared/services/transactions.service";
-import { TransactionStatusEnum } from "@/shared/types/enums/transaction-status.enum";
-import { TransactionTypeEnum } from "@/shared/types/enums/transaction-type.enum";
-import { notificationsService } from "@/shared/services/notifications.service";
-import { userService } from "@/shared/services/user.service";
-import { dailyWagerProgressService } from "@/shared/services/daily-wager-progress.service";
-import Header from "@/shared/components/Header/Header";
-import AuthProvider from "@/shared/providers/AuthProvider/AuthProvider";
-import FingerprintProvider from "@/shared/providers/FingerprintProvider/FingerprintProvider";
+import SideNav from "@/components/layout/side-nav/SideNav";
+import Footer from "@/components/layout/footer/Footer";
+import MainLayoutProvider from "@/app/providers/MainLayoutProvider";
+import MobileNavbar from "@/components/layout/mobile-navbar/MobileNavbar";
+import { categoriesService } from "@/features/game/services/categories";
+import { transactionsService } from "@/features/transactions/services/transactions";
+import { TransactionStatusEnum } from "@/types/enums/transaction-status";
+import { TransactionTypeEnum } from "@/types/enums/transaction-type";
+import { notificationsService } from "@/features/notifications/services/notifications";
+import { userService } from "@/features/profile/services/user";
+import { dailyWagerProgressService } from "@/features/profile/services/daily-wager-progress";
+import Header from "@/components/layout/header/Header";
+import Providers from "@/app/providers";
 
-import { getCachedUser } from "@/shared/api/cached-data";
+import { getCachedUser } from "@/lib/cached-data";
 import { cookies } from "next/headers";
-import { getCookieName } from "@/shared/utils/get-cookie-name/get-cookie-name";
+import { getCookieName } from "@/lib/get-cookie-name";
 
 interface Props {
   children: ReactNode;
@@ -59,33 +54,21 @@ const MainLayout: FC<Props> = async (props) => {
   const isAuthorized = !!user.data;
 
   return (
-    <>
-      <FingerprintProvider>
-      <SocketProvider transactions={transactions.data}>
-        <AffiliateDataProvider>
-          <DialogsProvider>
-            <AuthProvider isAuthorized={isAuthorized}>
-              <PwaProvider>
-                <Header />
-                <div data-layout="sidenav">
-                  <SideNav
-                    isUserSelfExcludedOrFrozen={isUserSelfExcludedOrFrozen}
-                    gameCategories={categories.data}
-                    isUserLoggedIn={isAuthorized}
-                  />
-                </div>
-                <MainLayoutProvider>
-                  {props.children}
-                  <div data-layout="footer"><Footer /></div>
-                  <div data-layout="mobile-navbar"><MobileNavbar /></div>
-                </MainLayoutProvider>
-              </PwaProvider>
-            </AuthProvider>
-          </DialogsProvider>
-        </AffiliateDataProvider>
-      </SocketProvider>
-      </FingerprintProvider>
-    </>
+    <Providers transactions={transactions.data} isAuthorized={isAuthorized}>
+      <Header />
+      <div data-layout="sidenav">
+        <SideNav
+          isUserSelfExcludedOrFrozen={isUserSelfExcludedOrFrozen}
+          gameCategories={categories.data}
+          isUserLoggedIn={isAuthorized}
+        />
+      </div>
+      <MainLayoutProvider>
+        {props.children}
+        <div data-layout="footer"><Footer /></div>
+        <div data-layout="mobile-navbar"><MobileNavbar /></div>
+      </MainLayoutProvider>
+    </Providers>
   );
 };
 

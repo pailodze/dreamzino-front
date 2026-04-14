@@ -1,13 +1,13 @@
 import {IColumn} from "@/app/[locale]/(main)/profile/components-account/Table/types/interfaces/column.interface";
-import {ITransaction} from "@/shared/types/interfaces/transaction.interface";
-import {formatDate} from "@/shared/helpers/format-date";
+import {ITransaction} from "@/types/transaction";
+import {formatDate} from "@/lib/format-date";
 import React from "react";
 import Image from "next/image";
-import {toKebabCase} from "@/shared/helpers/to-kebab-case.helper";
-import {formatNumber} from "@/shared/helpers/format-number";
+import {toKebabCase} from "@/lib/to-kebab-case";
+import {formatNumber} from "@/lib/format-number";
 import CancelButton from "@/app/[locale]/(main)/profile/transactions/components/CancelButton/CancelButton";
-import {TransactionStatusEnum} from "@/shared/types/enums/transaction-status.enum";
-import {TransactionTypeEnum} from "@/shared/types/enums/transaction-type.enum";
+import {TransactionStatusEnum} from "@/types/enums/transaction-status";
+import {TransactionTypeEnum} from "@/types/enums/transaction-type";
 import TransactionStatus
   from "@/app/[locale]/(main)/profile/transactions/components/TransactionStatus/TransactionStatus";
 

@@ -1,17 +1,17 @@
 'use client'
 
-import {IUser} from "@/shared/types/interfaces/user.interface";
-import ChevronRight from "@/shared/components/Icons/ChevronRight";
-import LvlIcon from "@/shared/components/Icons/LvlIcon";
+import {IUser} from "@/types/user";
+import ChevronRight from "@/components/ui/icons/ChevronRight";
+import LvlIcon from "@/components/ui/icons/LvlIcon";
 import {Button} from "@heroui/button";
 import Link from "next/link";
 import {FC} from "react";
 import Image from "next/image";
-import {formatCurrency} from "@/shared/helpers/format-currency";
-import {useDialog} from "@/shared/hooks/use-dialog/use-dialog.hook";
-import {DialogsEnum} from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
-import ProfileDepositIcon from "@/shared/components/Icons/ProfileDepositIcon";
-import ProfileWithdrawIcon from "@/shared/components/Icons/ProfileWithdrawIcon";
+import {formatCurrency} from "@/lib/format-currency";
+import {useDialog} from "@/features/dialogs/hooks/use-dialog";
+import {DialogsEnum} from "@/types/dialogs";
+import ProfileDepositIcon from "@/components/ui/icons/ProfileDepositIcon";
+import ProfileWithdrawIcon from "@/components/ui/icons/ProfileWithdrawIcon";
 import {useTranslations} from "next-intl";
 
 interface Props {

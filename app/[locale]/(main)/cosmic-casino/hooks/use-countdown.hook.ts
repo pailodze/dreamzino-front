@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import useAuthStore from "@/shared/stores/auth.store";
+import useAuthStore from "@/store/auth";
 
 const COUNTDOWN_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 

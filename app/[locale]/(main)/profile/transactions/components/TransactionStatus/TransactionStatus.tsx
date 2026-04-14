@@ -1,6 +1,6 @@
 "use client";
 import React, {FC} from "react";
-import {TransactionStatusEnum} from "@/shared/types/enums/transaction-status.enum";
+import {TransactionStatusEnum} from "@/types/enums/transaction-status";
 
 interface Props {
   transactionStatus: TransactionStatusEnum;

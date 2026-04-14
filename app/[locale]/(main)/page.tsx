@@ -1,20 +1,20 @@
-import {Hero} from "@/shared/components/Hero/Hero";
-import GameCategorySlider from "@/shared/components/GameCategorySlider/GameCategorySlider";
-import HomeCategoryGrid from "@/shared/components/HomeCategoryGrid";
-import {WelcomePackage} from "@/shared/components/WelcomePackage/WelcomePackage";
-import MainPromotionWheel from "@/shared/components/MainPromotionWheel/MainPromotionWheel";
-import MainPromotionCard from "@/shared/components/MainPromotionCard/MainPromotionCard";
-import Providers from "@/shared/components/ProvidersSlider/Providers";
-import {randomizerService} from "@/shared/services/randomizer.service";
-import LandingPageTracker from "@/shared/components/LandingPageTracker/LandingPageTracker";
-import {getCachedUser, getCachedDailyWagerProgress} from "@/shared/api/cached-data";
+import {Hero} from "@/features/promotions/components/hero/Hero";
+import GameCategorySlider from "@/features/game/components/game-category-slider/GameCategorySlider";
+import HomeCategoryGrid from "@/features/home/components/home-category-grid";
+import {WelcomePackage} from "@/features/promotions/components/welcome-package/WelcomePackage";
+import MainPromotionWheel from "@/features/promotions/components/main-promotion-wheel/MainPromotionWheel";
+import MainPromotionCard from "@/features/promotions/components/main-promotion-card/MainPromotionCard";
+import Providers from "@/features/game/components/providers-slider/Providers";
+import {randomizerService} from "@/features/wheel/services/randomizer";
+import LandingPageTracker from "@/components/common/landing-page-tracker/LandingPageTracker";
+import {getCachedUser, getCachedDailyWagerProgress} from "@/lib/cached-data";
 import {FC} from "react";
 import {cookies} from "next/headers";
-import {getCookieName} from "@/shared/utils/get-cookie-name/get-cookie-name";
-import {baseFetch} from "@/shared/api/base/base-fetch";
+import {getCookieName} from "@/lib/get-cookie-name";
+import {baseFetch} from "@/lib/base-fetch";
 import {redirect} from "@/i18n/navigation";
-import type {IVerificationRewardStep} from "@/shared/types/interfaces/verification-reward-step.interface";
-import type {IGameCategory} from "@/shared/types/interfaces/game-category.interface";
+import type {IVerificationRewardStep} from "@/types/verification-reward-step";
+import type {IGameCategory} from "@/types/game-category";
 
 interface IParams {
     locale: string;

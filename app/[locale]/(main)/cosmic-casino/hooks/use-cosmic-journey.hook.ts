@@ -3,12 +3,12 @@
 import { useState, useEffect, useRef, useCallback, type MutableRefObject } from "react";
 import type { Level, Prize, NodePosition, RewardPop, Bonuses, BonusStateType } from "../types/cosmic-casino.types";
 import { INITIAL_LEVELS, EVENT_TYPE_TO_ISLAND_ID, buildLevelsFromSteps, buildEventTypeToIslandId, buildIslandMapFromSteps, buildLevelsFromJourneySteps, buildStepIdToIslandId, buildIslandMapFromJourneySteps, buildActionTypeToIslandIdFromJourney, ISLAND_MAP } from "../constants/cosmic-casino.constants";
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
-import useAuthStore from "@/shared/stores/auth.store";
-import { userService } from "@/shared/services/user.service";
-import type { IVerificationRewardStep, VerificationEventType } from "@/shared/types/interfaces/verification-reward-step.interface";
-import type { IJourney, IJourneyStep } from "@/shared/types/interfaces/journey.interface";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
+import useAuthStore from "@/store/auth";
+import { userService } from "@/features/profile/services/user";
+import type { IVerificationRewardStep, VerificationEventType } from "@/types/verification-reward-step";
+import type { IJourney, IJourneyStep } from "@/types/journey";
 
 export interface CosmicJourneyState {
   levels: Level[];

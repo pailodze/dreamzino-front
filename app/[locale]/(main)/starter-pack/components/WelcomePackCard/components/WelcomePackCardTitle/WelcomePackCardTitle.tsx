@@ -1,6 +1,6 @@
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 import clsx from "clsx";
 import { FC } from "react";
 import { getTranslations } from "next-intl/server";

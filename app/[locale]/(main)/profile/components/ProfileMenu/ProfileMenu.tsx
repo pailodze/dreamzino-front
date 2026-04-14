@@ -3,16 +3,16 @@
 import { FC, useMemo } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import ProfileTransactionIcon from "@/shared/components/Icons/ProfileTransactionIcon";
+import ProfileTransactionIcon from "@/components/ui/icons/ProfileTransactionIcon";
 import ProfileMenuItem from "./ProfileMenuItem";
-import BetHistoryIcon from "@/shared/components/Icons/BetHistoryIcon";
-import SecurityIcon from "@/shared/components/Icons/SecurityIcon";
-import DashboardIcon from "@/shared/components/Icons/DashboardIcon";
-import { logOut } from "@/shared/actions/auth.actions";
-import ProfileLogoutIcon from "@/shared/components/Icons/ProfileLogoutIcon";
-import RolloverIcon from "@/shared/components/Icons/RolloverIcon";
-import { gtag } from "@/shared/services/analytics.service";
-import { amp } from "@/shared/services/analytics-v2.service";
+import BetHistoryIcon from "@/components/ui/icons/BetHistoryIcon";
+import SecurityIcon from "@/components/ui/icons/SecurityIcon";
+import DashboardIcon from "@/components/ui/icons/DashboardIcon";
+import { logOut } from "@/features/auth/actions";
+import ProfileLogoutIcon from "@/components/ui/icons/ProfileLogoutIcon";
+import RolloverIcon from "@/components/ui/icons/RolloverIcon";
+import { gtag } from "@/lib/services/analytics";
+import { amp } from "@/lib/services/analytics-v2";
 
 const ProfileMenu: FC = () => {
     const pathname = usePathname();

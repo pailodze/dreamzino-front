@@ -1,7 +1,7 @@
 "use client";
 
 import { FC } from "react";
-import HelpCenterIcon from "@/shared/components/Icons/HelpCenterIcon";
+import HelpCenterIcon from "@/components/ui/icons/HelpCenterIcon";
 import LiveSupportButton from "../LiveSupportButton";
 import { useTranslations } from "next-intl";
 

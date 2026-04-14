@@ -1,8 +1,8 @@
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 import SessionsDataTable from "./components/SessionsDataTable/SessionsDataTable";
 import SecurityOptionCards from "./components/SecurityOptionCards/SecurityOptionCards";
-import KycVerificationCard from "@/shared/components/KycVerificationCard/KycVerificationCard";
-import EmailVerificationCard from "@/shared/components/EmailVerificationCard/EmailVerificationCard";
+import KycVerificationCard from "@/features/kyc/components/kyc-verification-card/KycVerificationCard";
+import EmailVerificationCard from "@/features/verification/components/email-verification-card/EmailVerificationCard";
 import {getTranslations} from "next-intl/server";
 
 export default async function ProfileSecurityPage() {

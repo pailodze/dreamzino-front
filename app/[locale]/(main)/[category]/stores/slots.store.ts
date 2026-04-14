@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { IGame } from '@/shared/types/interfaces/game.interface';
+import { IGame } from '@/types/game';
 
 interface SlotsStore {
     games: IGame[];

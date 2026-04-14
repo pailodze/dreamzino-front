@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from "@/i18n/navigation";
-
-const PARENT_ORIGIN = 'https://mybc.game';
+import { BASE_URL as PARENT_ORIGIN } from "@/config/site";
 
 export default function GameExitPage() {
   const router = useRouter();

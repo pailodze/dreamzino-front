@@ -1,8 +1,8 @@
 "use client";
-import { ILatestBet } from "@/shared/types/interfaces/latest-bet.interface";
+import { ILatestBet } from "@/types/latest-bet";
 import { FC, useEffect, useState } from "react";
-import { useWebsocket } from "@/shared/hooks/use-websocket/use-websocket";
-import RecentWinItem from "@/shared/components/RecentWins/components/RecentWinItem";
+import { useWebsocket } from "@/hooks/use-websocket";
+import RecentWinItem from "@/features/transactions/components/recent-wins/components/RecentWinItem";
 
 interface Props {
   latestBets: ILatestBet[];

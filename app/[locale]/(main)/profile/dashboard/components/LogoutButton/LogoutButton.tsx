@@ -2,10 +2,10 @@
 import React, { useState } from 'react'
 import { Button } from '@heroui/button'
 import { useTranslations } from 'next-intl';
-import { logOut } from '@/shared/actions/auth.actions';
-import ProfileLogoutIconSecond from '@/shared/components/Icons/ProfileLogoutIconSecond';
-import { gtag } from "@/shared/services/analytics.service";
-import { amp } from "@/shared/services/analytics-v2.service";
+import { logOut } from '@/features/auth/actions';
+import ProfileLogoutIconSecond from '@/components/ui/icons/ProfileLogoutIconSecond';
+import { gtag } from "@/lib/services/analytics";
+import { amp } from "@/lib/services/analytics-v2";
 
 const LogoutButton = () => {
     const t = useTranslations();

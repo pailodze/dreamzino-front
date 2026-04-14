@@ -2,11 +2,11 @@
 import {useGame} from "@/app/[locale]/(main)/game/[slug]/hooks/use-game-hook/use-game-hook";
 import {FC, useCallback, useEffect, useMemo, useState} from "react";
 import {useRouter} from "@/i18n/navigation";
-import useBalanceStore from "@/shared/stores/balance.store";
-import FulscreenIcon from "@/shared/components/Icons/FullScreenIcon";
-import LoadingAnimation from "@/shared/components/LoadingAnimation";
-import Button from "@/shared/components/Button/Button";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
+import useBalanceStore from "@/store/balance";
+import FulscreenIcon from "@/components/ui/icons/FullScreenIcon";
+import LoadingAnimation from "@/components/ui/loading-animation";
+import Button from "@/components/ui/button/Button";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
 import clsx from "clsx";
 import Image from "next/image";
 

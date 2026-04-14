@@ -1,4 +1,4 @@
-import { formatCurrency } from "@/shared/helpers/format-currency";
+import { formatCurrency } from "@/lib/format-currency";
 import { useEffect, useRef } from "react";
 
 type Props = {

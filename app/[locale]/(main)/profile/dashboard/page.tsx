@@ -1,5 +1,5 @@
 import {Suspense} from "react";
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 import UserInfo from "../components/UserInfo/UserInfo";
 import LogoutButton from "./components/LogoutButton/LogoutButton";
 import ProfileVipSection from "./components/ProfileVipSection";

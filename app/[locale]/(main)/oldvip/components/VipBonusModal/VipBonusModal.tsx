@@ -4,14 +4,14 @@ import { FC, useEffect } from "react";
 import Image from "next/image";
 import { Modal, ModalBody, ModalContent } from "@heroui/modal";
 import { Button as HeroButton } from "@heroui/button";
-import Button from "@/shared/components/Button/Button";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/shared/components/Button/types/enums/button-variant.enum";
-import ComponentContainer from "@/shared/components/ComponentContainer";
-import CloseIcon from "@/shared/components/Icons/CloseIcon";
-import WarningIcon from "@/shared/components/Icons/WarningIcon";
-import { IDialogProps } from "@/shared/types/interfaces/dialog-props.interface";
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
+import Button from "@/components/ui/button/Button";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import ComponentContainer from "@/components/ui/component-container";
+import CloseIcon from "@/components/ui/icons/CloseIcon";
+import WarningIcon from "@/components/ui/icons/WarningIcon";
+import { IDialogProps } from "@/types/dialog-props";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 
 interface BonusDetail {
   emoji: string;

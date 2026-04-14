@@ -1,4 +1,4 @@
-import { userService } from "@/shared/services/user.service";
+import { userService } from "@/features/profile/services/user";
 import { ReactNode } from "react";
 import UserInfo from "./components/UserInfo/UserInfo";
 import ProfileMenu from "./components/ProfileMenu/ProfileMenu";

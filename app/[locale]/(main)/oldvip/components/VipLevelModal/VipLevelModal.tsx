@@ -2,8 +2,8 @@
 
 import { FC, useState } from "react";
 import Image from "next/image";
-import Dialog from "@/shared/components/Dialogs/Dialog";
-import { IDialogProps } from "@/shared/types/interfaces/dialog-props.interface";
+import Dialog from "@/features/dialogs/components/dialogs/Dialog";
+import { IDialogProps } from "@/types/dialog-props";
 
 interface VipLevel {
   level: number;

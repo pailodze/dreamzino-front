@@ -1,14 +1,14 @@
 import { NextPage } from "next";
-import { IParams } from "@/shared/types/interfaces/params.interface";
-import { seoConfiguratorService } from "@/shared/services/seo-configurator.service";
-import { serializeMetadata } from "@/shared/helpers/seralize-metadata";
-import { gamesService } from "@/shared/services/game.service";
-import { userService } from "@/shared/services/user.service";
-import GameSlider from "@/shared/components/GameSlider/GameSlider";
+import { IParams } from "@/types/params";
+import { seoConfiguratorService } from "@/lib/services/seo-configurator";
+import { serializeMetadata } from "@/lib/seralize-metadata";
+import { gamesService } from "@/features/game/services/game";
+import { userService } from "@/features/profile/services/user";
+import GameSlider from "@/features/game/components/game-slider/GameSlider";
 import GameIframe from "./components/GameDesktopView/components/GameIframe/GameIframe";
-import GameCategorySlider from "@/shared/components/GameCategorySlider/GameCategorySlider";
-import { randomizerService } from "@/shared/services/randomizer.service";
-import JoobaWidget from "@/shared/components/JoobaWidget/JoobaWidget";
+import GameCategorySlider from "@/features/game/components/game-category-slider/GameCategorySlider";
+import { randomizerService } from "@/features/wheel/services/randomizer";
+import JoobaWidget from "@/components/common/jooba-widget/JoobaWidget";
 
 export async function generateMetadata({
   params,

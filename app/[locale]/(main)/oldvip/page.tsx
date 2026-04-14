@@ -1,9 +1,9 @@
 import BonusTable from "@/app/[locale]/(main)/oldvip/components/BonusTable";
 import VipBonuses from "@/app/[locale]/(main)/oldvip/components/VipBonuses";
-import { userService } from "@/shared/services/user.service";
+import { userService } from "@/features/profile/services/user";
 import UserRank from "@/app/[locale]/(main)/oldvip/components/UserRank/UserRank";
 import clsx from "clsx";
-import { levelsService } from "@/shared/services/levels.service";
+import { levelsService } from "@/features/profile/services/levels";
 
 const Vip = async () => {
   const [user, level, levels] = await Promise.all([

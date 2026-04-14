@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import SlotsClientPage from './SlotsClientPage';
-import { categoriesService } from '@/shared/services/categories.service';
-import { userService } from '@/shared/services/user.service';
+import { categoriesService } from '@/features/game/services/categories';
+import { userService } from '@/features/profile/services/user';
 
 interface Props {
   params: Promise<{

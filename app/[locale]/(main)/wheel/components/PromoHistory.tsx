@@ -1,17 +1,17 @@
 "use client";
 
-import { userService } from "@/shared/services/user.service";
-import { DateFilterEnum } from "@/shared/types/enums/date-filter.enum";
-import LoadingAnimation from "@/shared/components/LoadingAnimation";
-import NothingHere from "@/shared/components/NothingHere/NothingHere";
+import { userService } from "@/features/profile/services/user";
+import { DateFilterEnum } from "@/types/enums/date-filter";
+import LoadingAnimation from "@/components/ui/loading-animation";
+import NothingHere from "@/components/common/nothing-here/NothingHere";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import Image from "next/image";
 import { useState } from "react";
 import useSWR from "swr";
-import Button from "@/shared/components/Button/Button";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/shared/components/Button/types/enums/button-variant.enum";
+import Button from "@/components/ui/button/Button";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
 import {Link} from "@/i18n/navigation";
 import Select from "@/app/[locale]/(main)/profile/components/Select/Select";
 import { useTranslations } from "next-intl";

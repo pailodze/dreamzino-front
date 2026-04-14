@@ -1,4 +1,4 @@
-import { IVipLevel } from "@/shared/types/interfaces/vip-level.interface";
+import { IVipLevel } from "@/types/vip-level";
 import { FC } from "react";
 import Image from "next/image";
 import LearnMoreButton from "@/app/[locale]/(main)/oldvip/components/UserRank/LearnMoreButton";

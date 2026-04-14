@@ -1,7 +1,7 @@
-import { userService } from "@/shared/services/user.service";
+import { userService } from "@/features/profile/services/user";
 import { getRolloverFilterItems } from "@/app/[locale]/(main)/profile/rollovers/utils/get-rollover-filter-items";
-import { WagerStatusEnum } from "@/shared/types/enums/wager-status.enum";
-import { WagerTypeEnum } from "@/shared/types/enums/wager-type.enum";
+import { WagerStatusEnum } from "@/types/enums/wager-status";
+import { WagerTypeEnum } from "@/types/enums/wager-type";
 import RolloverList from "./components/RolloverList";
 
 interface SearchParams {

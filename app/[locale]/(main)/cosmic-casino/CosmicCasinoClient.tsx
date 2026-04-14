@@ -7,7 +7,7 @@ import { COSMIC_ANIMATIONS } from "./styles/cosmic-animations";
 import { useCosmicJourney } from "./hooks/use-cosmic-journey.hook";
 import { useCountdown } from "./hooks/use-countdown.hook";
 import { useIntroScroll } from "./hooks/use-intro-scroll.hook";
-import { userService } from "@/shared/services/user.service";
+import { userService } from "@/features/profile/services/user";
 import SceneCanvas from "./components/SceneCanvas";
 import IslandLabel from "./components/IslandLabel";
 import DesktopHUD from "./components/DesktopHUD";

@@ -1,7 +1,7 @@
-import { toKebabCase } from "@/shared/helpers/to-kebab-case.helper";
-import { dictionariesService } from "@/shared/services/dictionaries.service";
+import { toKebabCase } from "@/lib/to-kebab-case";
+import { dictionariesService } from "@/lib/services/dictionaries";
 import { ISelectItem } from "@/app/[locale]/(main)/profile/types/interfaces/select-item.interface";
-import { ICryptoCurrency } from "@/shared/types/interfaces/crypto-currency.interface";
+import { ICryptoCurrency } from "@/types/crypto-currency";
 
 /**
  * Transforms a list of cryptocurrencies into select items for UI dropdowns.

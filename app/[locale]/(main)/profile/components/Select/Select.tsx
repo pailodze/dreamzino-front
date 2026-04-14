@@ -2,14 +2,14 @@
 import {Select as HeroUISelect, SelectItem} from "@heroui/select";
 import {Dispatch, FC, SetStateAction} from "react";
 import clsx from "clsx";
-import Heading from "@/shared/components/Heading/Heading";
-import {HeadingTypeEnum} from "@/shared/components/Heading/types/enums/heading-type.enum";
+import Heading from "@/components/ui/heading/Heading";
+import {HeadingTypeEnum} from "@/components/ui/heading/types/enums/heading-type.enum";
 import {IFilterItem} from "@/app/[locale]/(main)/profile/types/interfaces/filter-item.interface";
 import Image from "next/image";
 import {useTranslations} from "next-intl";
 import {useSelect} from "./hooks/use-select.hook";
 import SelectedItem from "./components/SelectedItem/SelectedItem";
-import SelectChevronIcon from "@/shared/components/Icons/SelectChevronIcon";
+import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
 
 type Props = IFilterItem & {
     shouldReflectChangesInQueryParams?: boolean;

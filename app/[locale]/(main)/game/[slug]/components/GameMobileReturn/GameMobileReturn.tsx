@@ -1,11 +1,11 @@
 "use client";
 import { Link, useRouter } from "@/i18n/navigation";
-import ProfileArrowLeftIcon from "@/shared/components/Icons/ProfileArrowLeftIcon";
-import Heading from "@/shared/components/Heading/Heading";
-import { HeadingTypeEnum } from "@/shared/components/Heading/types/enums/heading-type.enum";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import ProfileArrowLeftIcon from "@/components/ui/icons/ProfileArrowLeftIcon";
+import Heading from "@/components/ui/heading/Heading";
+import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 import { FC } from "react";
 
 interface Props {

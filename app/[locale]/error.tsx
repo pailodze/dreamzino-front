@@ -1,9 +1,9 @@
 "use client";
-import ErrorCard from "@/shared/components/ErrorCard/ErrorCard";
-import ErrorLayout from "@/shared/components/ErrorLayout/ErrorLayout";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import ErrorCard from "@/components/common/error-card/ErrorCard";
+import ErrorLayout from "@/components/common/error-layout/ErrorLayout";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 
 const CustomErrorPage = ({
   error,

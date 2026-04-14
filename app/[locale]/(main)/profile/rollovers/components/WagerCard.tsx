@@ -3,14 +3,14 @@
 import { FC, useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter, Link } from "@/i18n/navigation";
-import { IWager } from "@/shared/types/interfaces/wager.interface";
-import { IUserWager } from "@/shared/types/interfaces/user-wager.interface";
-import { WagerStatusEnum } from "@/shared/types/enums/wager-status.enum";
-import { WagerTypeEnum } from "@/shared/types/enums/wager-type.enum";
-import { userService } from "@/shared/services/user.service";
+import { IWager } from "@/types/wager";
+import { IUserWager } from "@/types/user-wager";
+import { WagerStatusEnum } from "@/types/enums/wager-status";
+import { WagerTypeEnum } from "@/types/enums/wager-type";
+import { userService } from "@/features/profile/services/user";
 import { mutate } from "swr";
-import { toKebabCase } from "@/shared/helpers/to-kebab-case.helper";
-import { formatCurrency } from "@/shared/helpers/format-currency";
+import { toKebabCase } from "@/lib/to-kebab-case";
+import { formatCurrency } from "@/lib/format-currency";
 import Image from "next/image";
 
 const CRYPTO_BRAND_COLORS: Record<string, string> = {

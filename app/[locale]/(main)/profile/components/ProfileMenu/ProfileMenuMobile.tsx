@@ -1,9 +1,9 @@
 'use client'
-import BetHistoryIcon from '@/shared/components/Icons/BetHistoryIcon';
-import SecurityIcon from '@/shared/components/Icons/SecurityIcon';
-import DashboardIcon from '@/shared/components/Icons/DashboardIcon';
-import ProfileTransactionIcon from '@/shared/components/Icons/ProfileTransactionIcon';
-import RolloverIcon from '@/shared/components/Icons/RolloverIcon';
+import BetHistoryIcon from '@/components/ui/icons/BetHistoryIcon';
+import SecurityIcon from '@/components/ui/icons/SecurityIcon';
+import DashboardIcon from '@/components/ui/icons/DashboardIcon';
+import ProfileTransactionIcon from '@/components/ui/icons/ProfileTransactionIcon';
+import RolloverIcon from '@/components/ui/icons/RolloverIcon';
 import { Tab, Tabs } from '@heroui/tabs';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';

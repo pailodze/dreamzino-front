@@ -2,7 +2,7 @@
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import Image from "next/image";
-import { useCryptoCurrencies } from "@/shared/hooks/use-crypto-currencies/use-crypto-currencies.hook";
+import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies.hook";
 
 const CryptoSlider = () => {
   const { cryptoIcons } = useCryptoCurrencies();

@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import GameSkeleton from '@/shared/components/GameSkeleton/GameSkeleton';
+import GameSkeleton from '@/features/game/components/game-skeleton/GameSkeleton';
 import { Skeleton } from '@heroui/skeleton';
 
 const Loading = () => {

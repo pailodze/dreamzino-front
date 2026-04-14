@@ -1,7 +1,7 @@
 import { FC } from "react";
 import Image from "next/image";
-import { formatNumber } from "@/shared/helpers/format-number";
-import { toKebabCase } from "@/shared/helpers/to-kebab-case.helper";
+import { formatNumber } from "@/lib/format-number";
+import { toKebabCase } from "@/lib/to-kebab-case";
 
 interface Props {
   currencyName: string;

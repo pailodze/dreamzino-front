@@ -2,10 +2,10 @@
 
 import { FC } from "react";
 import { useTranslations } from "next-intl";
-import { IWager } from "@/shared/types/interfaces/wager.interface";
+import { IWager } from "@/types/wager";
 import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item.interface";
 import Select from "@/app/[locale]/(main)/profile/components/Select/Select";
-import NothingHere from "@/shared/components/NothingHere/NothingHere";
+import NothingHere from "@/components/common/nothing-here/NothingHere";
 import WagerCard from "./WagerCard";
 
 interface RolloverListProps {

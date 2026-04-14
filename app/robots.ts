@@ -1,7 +1,6 @@
 import { MetadataRoute } from 'next';
 import { routing } from "@/i18n/routing";
-
-const BASE_URL = 'https://mybc.game';
+import { BASE_URL } from '@/config/site';
 const isStaging = process.env.NEXT_PUBLIC_IS_STAGING === 'true';
 
 export default function robots(): MetadataRoute.Robots {

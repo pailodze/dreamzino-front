@@ -1,4 +1,4 @@
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 import FreespinsSection from "./FreespinsSection/FreespinsSection";
 
 const ProfileFreespinsSection = async () => {

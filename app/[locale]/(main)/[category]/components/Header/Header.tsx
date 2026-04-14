@@ -1,5 +1,5 @@
 'use client'
-import SearchIcon from '@/shared/components/Icons/SearchIcon'
+import SearchIcon from '@/components/ui/icons/SearchIcon'
 import { Input } from '@heroui/input'
 import React from 'react'
 import { useTranslations } from 'next-intl'

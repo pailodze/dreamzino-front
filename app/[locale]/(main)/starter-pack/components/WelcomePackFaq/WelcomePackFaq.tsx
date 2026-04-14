@@ -3,7 +3,7 @@
 import React from "react";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 import { Button } from "@heroui/button";
-import ChevronDownIcon from "@/shared/components/Icons/ChevronDownIcon";
+import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
 import clsx from "clsx";
 
 interface FaqItem {

@@ -2,8 +2,8 @@
 import { FC } from "react";
 import VipBonusCard from "@/app/[locale]/(main)/oldvip/components/VipBonusCard";
 import { BONUS_DETAILS } from "./bonusDetailsData";
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
 // import { getTranslations } from "next-intl/server";
 
 // Temporary bonus data - will be replaced with real data from API

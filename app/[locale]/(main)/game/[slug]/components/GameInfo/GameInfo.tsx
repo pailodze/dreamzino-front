@@ -1,10 +1,10 @@
 import React, { FC } from "react";
 import GameHeadingWithImage from "@/app/[locale]/(main)/game/[slug]/components/GameInfo/components/GameHeadingWithImage/GameHeadingWithImage";
-import { ITag } from "@/shared/types/interfaces/tag.interface";
+import { ITag } from "@/types/tag";
 import GameTags from "@/app/[locale]/(main)/game/[slug]/components/GameInfo/components/GameTags/GameTags";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 
 interface Props {
   gameOriginalImageSrc: string;

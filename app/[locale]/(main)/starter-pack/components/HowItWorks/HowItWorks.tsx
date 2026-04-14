@@ -3,7 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { Accordion, AccordionItem } from "@heroui/accordion";
-import ChevronDownIcon from "@/shared/components/Icons/ChevronDownIcon";
+import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
 import clsx from "clsx";
 
 const HowItWorks = () => {

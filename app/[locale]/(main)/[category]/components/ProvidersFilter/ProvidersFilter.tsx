@@ -2,7 +2,7 @@ import { Tabs, Tab } from '@heroui/tabs'
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { IProvider } from '@/shared/types/interfaces/provider.interface';
+import { IProvider } from '@/types/provider';
 
 interface Props {
     selectedProvider: string;

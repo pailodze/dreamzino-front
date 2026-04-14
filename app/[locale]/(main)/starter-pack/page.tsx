@@ -1,14 +1,14 @@
 import React from "react";
 import { getTranslations } from "next-intl/server";
 
-import DayPromotionCard from "@/shared/components/DayPromotionCard/DayPromotionCardTwo";
-import { userService } from "@/shared/services/user.service";
+import DayPromotionCard from "@/features/promotions/components/day-promotion-card/DayPromotionCardTwo";
+import { userService } from "@/features/profile/services/user";
 import WelcomePackRules from "@/app/[locale]/(main)/starter-pack/components/WelcomePackRules/WelcomePackRules";
 import HowItWorks from "@/app/[locale]/(main)/starter-pack/components/HowItWorks/HowItWorks";
-import { WagerProgressEnum } from "@/shared/components/DayPromotionCard/types/enums/wager-progress.enum";
+import { WagerProgressEnum } from "@/features/promotions/components/day-promotion-card/types/enums/wager-progress.enum";
 import WelcomePackFaq from "@/app/[locale]/(main)/starter-pack/components/WelcomePackFaq/WelcomePackFaq";
-import { dailyWagerProgressService } from "@/shared/services/daily-wager-progress.service";
-import DayPromotionCarousel from "@/shared/components/DayPromotionCarousel/DayPromotionCarousel";
+import { dailyWagerProgressService } from "@/features/profile/services/daily-wager-progress";
+import DayPromotionCarousel from "@/features/promotions/components/day-promotion-carousel/DayPromotionCarousel";
 
 const WelcomePage = async () => {
   const [user, dailyWagerProgress, t] = await Promise.all([

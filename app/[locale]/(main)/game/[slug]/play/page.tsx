@@ -1,8 +1,8 @@
-import { userService } from "@/shared/services/user.service";
-import { gamesService } from "@/shared/services/game.service";
+import { userService } from "@/features/profile/services/user";
+import { gamesService } from "@/features/game/services/game";
 import { NextPage } from "next";
 import GameView from "./components/GameView/GameView";
-import JoobaWidget from "@/shared/components/JoobaWidget/JoobaWidget";
+import JoobaWidget from "@/components/common/jooba-widget/JoobaWidget";
 
 const PlayGamePage: NextPage<{
   params: Promise<{ slug: string }>;

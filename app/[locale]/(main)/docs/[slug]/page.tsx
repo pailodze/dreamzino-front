@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { staticPagesService } from "@/shared/services/static-pages.service";
+import { staticPagesService } from "@/features/docs/services/static-pages";
 import DocContent from "./components/DocContent/DocContent";
 
 interface SingleDocPageProps {

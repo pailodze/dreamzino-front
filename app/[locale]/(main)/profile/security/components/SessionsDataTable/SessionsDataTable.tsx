@@ -1,9 +1,9 @@
 "use client";
 
 import { FC } from "react";
-import DataTable from "@/shared/components/DataTable/DataTable";
-import { IUserSession } from "@/shared/types/interfaces/user-session.interface";
-import { formatDate } from "@/shared/helpers/format-date";
+import DataTable from "@/components/ui/data-table/DataTable";
+import { IUserSession } from "@/types/user-session";
+import { formatDate } from "@/lib/format-date";
 import { useTranslations } from "next-intl";
 
 interface SessionsDataTableProps {

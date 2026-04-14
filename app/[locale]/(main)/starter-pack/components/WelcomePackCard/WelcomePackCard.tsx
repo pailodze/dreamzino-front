@@ -7,7 +7,7 @@ import WelcomePackCardTitle
   from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardTitle/WelcomePackCardTitle";
 import WelcomePackCardButton
   from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardButton/WelcomePackCardButton";
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 
 interface Props {
   isClaimed: boolean;

@@ -5,16 +5,16 @@ import {setRequestLocale} from "next-intl/server";
 import {Locale} from "next-intl";
 import {HeroUIProvider} from "@heroui/system";
 import {headers} from "next/headers";
-import {IParams} from "@/shared/types/interfaces/params.interface";
-import {serializeMetadata} from "@/shared/helpers/seralize-metadata";
+import {IParams} from "@/types/params";
+import {serializeMetadata} from "@/lib/seralize-metadata";
 import {ToastProvider} from "@heroui/toast";
 import {Viewport} from "next";
-import {seoConfiguratorService} from "@/shared/services/seo-configurator.service";
-import IntlErrorHandlingProvider from "@/shared/providers/IntlErrorHandlingProvider";
+import {seoConfiguratorService} from "@/lib/services/seo-configurator";
+import IntlErrorHandlingProvider from "@/app/providers/IntlErrorHandlingProvider";
 import Script from "next/script";
-import ScrollRestoration from "@/shared/components/ScrollRestoration/ScrollRestoration";
+import ScrollRestoration from "@/components/layout/scroll-restoration/ScrollRestoration";
 import dynamic from "next/dynamic";
-const IntercomProvider = dynamic(() => import("@/shared/components/IntercomProvider/IntercomProvider"));
+const IntercomProvider = dynamic(() => import("@/components/common/intercom-provider/IntercomProvider"));
 
 type Props = {
   children: ReactNode;

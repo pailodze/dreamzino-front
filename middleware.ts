@@ -2,14 +2,13 @@ import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { NextRequest, NextResponse } from "next/server";
 import { decodeJwt } from "jose";
-import { PRIVATE_ROUTES } from "@/shared/constants/private.routes";
-import { INGRESS_HEADERS } from "@/shared/constants/vercel";
-import { API_CONFIG } from "@/config/config";
-import { detectDevice } from "@/shared/utils/detect-device/detect-device";
+import { PRIVATE_ROUTES } from "@/config/private-routes";
+import { INGRESS_HEADERS } from "@/config/vercel";
+import { API_CONFIG, MAINTENANCE_TTL } from "@/config";
+import { detectDevice } from "@/lib/detect-device";
 
 let cachedMaintenanceStatus: boolean = false;
 let cachedMaintenanceAt = 0;
-const MAINTENANCE_TTL = 30_000; // 30 seconds
 
 const checkMaintenanceStatus = async (): Promise<boolean> => {
     const now = Date.now();

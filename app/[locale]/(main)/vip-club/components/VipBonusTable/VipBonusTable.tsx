@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useMemo } from "react";
-import { IData } from "@/shared/types/interfaces/data.interface";
-import { IVipLevel } from "@/shared/types/interfaces/vip-level.interface";
+import { IData } from "@/types/data";
+import { IVipLevel } from "@/types/vip-level";
 import tableData from "./vipTableData.json";
 import { getCdnUrl } from "@/lib/cdn-url";
 

@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import GameView from '@/shared/components/GameView/GameView';
+import GameView from '@/features/game/components/game-view/GameView';
 import GameViewSlots from '../components/GameView/GameView'
 import { useSlotsStore } from '../stores/slots.store';
-import { IGameCategory } from '@/shared/types/interfaces/game-category.interface';
-import GameCategorySlider from '@/shared/components/GameCategorySlider/GameCategorySlider';
-import GameSlider from '@/shared/components/GameSlider/GameSlider';
-import useAuthStore from '@/shared/stores/auth.store';
+import { IGameCategory } from '@/types/game-category';
+import GameCategorySlider from '@/features/game/components/game-category-slider/GameCategorySlider';
+import GameSlider from '@/features/game/components/game-slider/GameSlider';
+import useAuthStore from '@/store/auth';
 
 interface Props {
     parentCategory: string;

@@ -1,6 +1,6 @@
 import {NextRequest, NextResponse} from "next/server";
-import {userService} from "@/shared/services/user.service";
-import {handleAuthResponse} from "@/shared/actions/auth.actions";
+import {userService} from "@/features/profile/services/user";
+import {handleAuthResponse} from "@/features/auth/actions";
 
 export async function GET(request: NextRequest) {
     const response = NextResponse.redirect(new URL('/', request.url))

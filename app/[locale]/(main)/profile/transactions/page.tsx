@@ -1,12 +1,12 @@
-import Transactions from "@/shared/components/Transactions/Transactions";
-import { transactionsService } from "@/shared/services/transactions.service";
-import { fiatWithdrawService } from "@/shared/services/fiat-withdraw.service";
-import { fiatDepositService } from "@/shared/services/fiat-deposit.service";
+import Transactions from "@/features/transactions/components/transactions/Transactions";
+import { transactionsService } from "@/features/transactions/services/transactions";
+import { fiatWithdrawService } from "@/features/wallet/services/fiat-withdraw";
+import { fiatDepositService } from "@/features/wallet/services/fiat-deposit";
 import { getDateFromBasedOnDay } from "@/app/[locale]/(main)/profile/utils/get-date-from-based-on-day";
 import { getTransactionFilterItems } from "@/app/[locale]/(main)/profile/transactions/utils/get-transaction-filter-items";
-import { TransactionTypeEnum } from "@/shared/types/enums/transaction-type.enum";
-import { TransactionStatusEnum } from "@/shared/types/enums/transaction-status.enum";
-import { ITransaction } from "@/shared/types/interfaces/transaction.interface";
+import { TransactionTypeEnum } from "@/types/enums/transaction-type";
+import { TransactionStatusEnum } from "@/types/enums/transaction-status";
+import { ITransaction } from "@/types/transaction";
 
 interface SearchParams {
 	days?: number;

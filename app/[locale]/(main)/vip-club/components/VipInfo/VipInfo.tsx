@@ -1,7 +1,7 @@
 "use client";
 
-import { IData } from "@/shared/types/interfaces/data.interface";
-import { ILevel } from "@/shared/types/interfaces/level.interface";
+import { IData } from "@/types/data";
+import { ILevel } from "@/types/level";
 import { useTranslations } from "next-intl";
 
 interface VipInfoProps {

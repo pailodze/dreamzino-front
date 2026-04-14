@@ -1,11 +1,11 @@
 "use client";
 
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import {IUser} from "@/shared/types/interfaces/user.interface";
-import {IVipLevel} from "@/shared/types/interfaces/vip-level.interface";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import {IUser} from "@/types/user";
+import {IVipLevel} from "@/types/vip-level";
 import clsx from "clsx";
-import {getActiveBonusesForLevel, RANKS} from "@/shared/constants/vip-bonuses";
-import {IData} from "@/shared/api/types/interfaces/data.interface";
+import {getActiveBonusesForLevel, RANKS} from "@/features/vip-club/constants/vip-bonuses";
+import {IData} from "@/types/api";
 import WagerMoreButton
     from "@/app/[locale]/(main)/vip-club/components/VipMe/components/WagerMoreButton/WagerMoreButton";
 import Image from "next/image";

@@ -2,16 +2,16 @@
 import { useEffect, useMemo } from "react";
 import { useSlotsStore } from "../../stores/slots.store";
 import queryString from "query-string";
-import { IGame } from "@/shared/types/interfaces/game.interface";
+import { IGame } from "@/types/game";
 import useSWR from "swr";
-import { useGamePlatform } from "@/shared/hooks/use-game-platform-hook/use-game-platform-hook";
-import { baseFetch } from "@/shared/api/base/base-fetch";
-import GameCard from "@/shared/components/GameCard/GameCard";
-import GameSkeleton from "@/shared/components/GameSkeleton/GameSkeleton";
-import LoadMoreGamesButton from "@/shared/components/LoadMoreGamesButton/LoadMoreGamesButton";
-import NothingHere from "@/shared/components/NothingHere/NothingHere";
+import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform-hook";
+import { baseFetch } from "@/lib/base-fetch";
+import GameCard from "@/features/game/components/game-card/GameCard";
+import GameSkeleton from "@/features/game/components/game-skeleton/GameSkeleton";
+import LoadMoreGamesButton from "@/components/common/load-more-games-button/LoadMoreGamesButton";
+import NothingHere from "@/components/common/nothing-here/NothingHere";
 import clsx from "clsx";
-import { IGameCategory } from "@/shared/types/interfaces/game-category.interface";
+import { IGameCategory } from "@/types/game-category";
 
 interface Props {
     categories: IGameCategory[];

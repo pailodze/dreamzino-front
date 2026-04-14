@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import {FC, useState} from 'react';
 import {motion, AnimatePresence} from 'framer-motion';
-import {useSwipeHorizontal} from '@/shared/hooks/use-swipe-horizontal/use-swipe-horizontal.hook';
+import {useSwipeHorizontal} from '@/hooks/use-swipe-horizontal';
 import {useTranslations} from 'next-intl';
 
 const TABLE_CHARACTER_IMAGES: Record<string, string> = {

@@ -1,9 +1,9 @@
-import ErrorLayout from "@/shared/components/ErrorLayout/ErrorLayout";
-import ErrorCard from "@/shared/components/ErrorCard/ErrorCard";
+import ErrorLayout from "@/components/common/error-layout/ErrorLayout";
+import ErrorCard from "@/components/common/error-card/ErrorCard";
 import Image from "next/image";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 
 const NotFoundPage = () => {
   return (

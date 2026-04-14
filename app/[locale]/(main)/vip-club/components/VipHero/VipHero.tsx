@@ -1,7 +1,7 @@
 "use client";
 
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 

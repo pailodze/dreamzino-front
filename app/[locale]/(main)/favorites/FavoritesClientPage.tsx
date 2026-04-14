@@ -3,13 +3,13 @@
 import { useEffect, useState, useCallback } from "react";
 import useSWR from "swr";
 import querystring from "query-string";
-import { baseFetch } from "@/shared/api/base/base-fetch";
-import { IGame } from "@/shared/types/interfaces/game.interface";
-import GameCard from "@/shared/components/GameCard/GameCard";
+import { baseFetch } from "@/lib/base-fetch";
+import { IGame } from "@/types/game";
+import GameCard from "@/features/game/components/game-card/GameCard";
 import clsx from "clsx";
-import LoadingAnimation from "@/shared/components/LoadingAnimation";
-import LoadMoreGamesButton from "@/shared/components/LoadMoreGamesButton/LoadMoreGamesButton";
-import HeartIcon from "@/shared/components/Icons/HeartIcon";
+import LoadingAnimation from "@/components/ui/loading-animation";
+import LoadMoreGamesButton from "@/components/common/load-more-games-button/LoadMoreGamesButton";
+import HeartIcon from "@/components/ui/icons/HeartIcon";
 
 const FavoritesClientPage = () => {
   const [page, setPage] = useState(0);

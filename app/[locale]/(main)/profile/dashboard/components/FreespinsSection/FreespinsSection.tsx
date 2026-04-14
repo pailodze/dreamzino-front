@@ -3,9 +3,9 @@ import { FC } from "react";
 import { useTranslations } from "next-intl";
 import FreespinsCard from "./FreespinsCard";
 import DepositOfferCard from "./DepositOfferCard";
-import { IUserFreespin } from "@/shared/types/interfaces/user-freespin.interface";
-import { IUserDepositOffer } from "@/shared/types/interfaces/user-deposit-offer.interface";
-import NothingHere from "@/shared/components/NothingHere/NothingHere";
+import { IUserFreespin } from "@/types/user-freespin";
+import { IUserDepositOffer } from "@/types/user-deposit-offer";
+import NothingHere from "@/components/common/nothing-here/NothingHere";
 
 interface Props {
 	userFreespins: IUserFreespin[];

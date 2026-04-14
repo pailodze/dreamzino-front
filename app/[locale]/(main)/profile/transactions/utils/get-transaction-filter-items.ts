@@ -1,5 +1,5 @@
-import { TransactionTypeEnum } from "@/shared/types/enums/transaction-type.enum";
-import { TransactionStatusEnum } from "@/shared/types/enums/transaction-status.enum";
+import { TransactionTypeEnum } from "@/types/enums/transaction-type";
+import { TransactionStatusEnum } from "@/types/enums/transaction-status";
 import { getCryptoCurrencySelectItems } from "@/app/[locale]/(main)/profile/utils/get-crypto-currency-select-items";
 import { getDateFilter } from "@/app/[locale]/(main)/profile/utils/get-date-filter";
 import { getTranslations } from "next-intl/server";

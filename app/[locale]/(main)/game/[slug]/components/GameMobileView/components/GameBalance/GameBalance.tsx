@@ -1,11 +1,11 @@
 "use client";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 import { FC } from "react";
-import { toKebabCase } from "@/shared/helpers/to-kebab-case.helper";
+import { toKebabCase } from "@/lib/to-kebab-case";
 import Image from "next/image";
-import { IBalance } from "@/shared/types/interfaces/balance.interface";
+import { IBalance } from "@/types/balance";
 import {useTranslations} from "next-intl";
 
 interface Props {

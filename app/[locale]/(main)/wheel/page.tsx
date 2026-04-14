@@ -1,5 +1,5 @@
 import WheelPage from "./components/WheelPage";
-import {userService} from "@/shared/services/user.service";
+import {userService} from "@/features/profile/services/user";
 
 const WheelPageS = async () => {
     const [user, ticketStatus] = await Promise.all([

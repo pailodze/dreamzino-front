@@ -1,7 +1,7 @@
 import {cookies} from "next/headers";
-import {getCookieName} from "@/shared/utils/get-cookie-name/get-cookie-name";
+import {getCookieName} from "@/lib/get-cookie-name";
 import {redirect} from "next/navigation";
-import {reportService, ICampaignUser} from "@/shared/services/report.service";
+import {reportService, ICampaignUser} from "@/lib/services/report";
 import Image from "next/image";
 
 const CAMPAIGN = "krzys";

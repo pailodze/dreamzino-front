@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-
-const BASE_URL = 'https://mybc.game';
+import { BASE_URL } from '@/config/site';
 
 const locales = ['en', 'es', 'ae', 'de', 'fr', 'it', 'ja', 'pl', 'pt', 'ru', 'zh', 'da'];
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from "next-intl";
-import { IVipLevel } from "@/shared/types/interfaces/vip-level.interface";
+import { IVipLevel } from "@/types/vip-level";
 import { Progress } from "@heroui/progress";
 import ProgressBar from "@/app/[locale]/(main)/oldvip/components/UserRank/ProgressBar";
 

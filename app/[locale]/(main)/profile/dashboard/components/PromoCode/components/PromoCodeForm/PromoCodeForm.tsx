@@ -3,15 +3,15 @@ import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {useState} from "react";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import Button from "@/shared/components/Button/Button";
-import Input from "@/shared/components/Input/Input";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import Button from "@/components/ui/button/Button";
+import Input from "@/components/ui/input/Input";
 import {addToast} from "@heroui/toast";
-import {redeemBonusCode} from "@/shared/actions/user.actions";
-import PromoCodeIcon from "@/shared/components/Icons/PromoCodeIcon";
-import {useDialog} from "@/shared/hooks/use-dialog/use-dialog.hook";
-import {DialogsEnum} from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
+import {redeemBonusCode} from "@/features/profile/actions";
+import PromoCodeIcon from "@/components/ui/icons/PromoCodeIcon";
+import {useDialog} from "@/features/dialogs/hooks/use-dialog";
+import {DialogsEnum} from "@/types/dialogs";
 
 const promoCodeValidation = yup.object({
     bonusCode: yup.string().trim().required().label("Promo Code"),

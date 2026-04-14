@@ -1,18 +1,18 @@
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
-import { WHEEL_SPIN_PRIZES_CONSTANT } from "@/shared/components/Dialogs/WheelSpinDialog/constants/wheel-spin-prizes-constant/wheel-spin-prizes.constant";
-import { WHEEL_SPIN_BUTTONS_CONSTANT } from "@/shared/components/Dialogs/WheelSpinDialog/constants/wheel-spin-buttons-constant/wheel-spin-buttons.constant";
-import { WHEEL_SPIN_BLOCKS_CONSTANT } from "@/shared/components/Dialogs/WheelSpinDialog/constants/wheel-spin-blocks-constant/wheel-spin-blocks.constant";
-import LuckyWheel from "@/shared/components/LuckyWheel/LuckyWheel";
-import { useWheelSpin } from "@/shared/components/Dialogs/WheelSpinDialog/hooks/use-wheel-spin-hook/use-wheel-spin.hook";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import { WHEEL_SPIN_PRIZES_CONSTANT } from "@/features/dialogs/components/dialogs/WheelSpinDialog/constants/wheel-spin-prizes-constant/wheel-spin-prizes.constant";
+import { WHEEL_SPIN_BUTTONS_CONSTANT } from "@/features/dialogs/components/dialogs/WheelSpinDialog/constants/wheel-spin-buttons-constant/wheel-spin-buttons.constant";
+import { WHEEL_SPIN_BLOCKS_CONSTANT } from "@/features/dialogs/components/dialogs/WheelSpinDialog/constants/wheel-spin-blocks-constant/wheel-spin-blocks.constant";
+import LuckyWheel from "@/features/wheel/components/lucky-wheel/LuckyWheel";
+import { useWheelSpin } from "@/features/dialogs/components/dialogs/WheelSpinDialog/hooks/use-wheel-spin-hook/use-wheel-spin.hook";
 import { useTranslations } from "next-intl";
-import Button from "@/shared/components/Button/Button";
-import { ButtonVariantEnum } from "@/shared/components/Button/types/enums/button-variant.enum";
+import Button from "@/components/ui/button/Button";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
 import { forwardRef, useImperativeHandle, useState, useEffect, useRef } from "react";
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
-import { IUser } from "@/shared/types/interfaces/user.interface";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
+import { IUser } from "@/types/user";
 
 export type WheelHandle = {
   spin: () => void;

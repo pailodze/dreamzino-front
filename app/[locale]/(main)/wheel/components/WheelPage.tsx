@@ -7,9 +7,9 @@ import Wheel, {WheelHandle} from "./Wheel";
 import PromoHistory from "./PromoHistory";
 import WheelHowItWorks from "./WheelHowItWorks";
 import WheelRules from "./WheelRules";
-import {getCountdownTime as countdownTimer} from "@/shared/utils/get-countdown-time/get-countdown-time";
-import {IUser} from "@/shared/types/interfaces/user.interface";
-import {ITicketStatus} from "@/shared/types/interfaces/ticket-status.interface";
+import {getCountdownTime as countdownTimer} from "@/lib/get-countdown-time";
+import {IUser} from "@/types/user";
+import {ITicketStatus} from "@/types/ticket-status";
 import { useTranslations } from "next-intl";
 
 interface Props {

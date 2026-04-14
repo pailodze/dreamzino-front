@@ -1,5 +1,5 @@
-import { userService } from "@/shared/services/user.service";
-import { levelsService } from "@/shared/services/levels.service";
+import { userService } from "@/features/profile/services/user";
+import { levelsService } from "@/features/profile/services/levels";
 import VipPage from "./components/VipPage/VipPage";
 
 const NewWheelPageServer = async () => {

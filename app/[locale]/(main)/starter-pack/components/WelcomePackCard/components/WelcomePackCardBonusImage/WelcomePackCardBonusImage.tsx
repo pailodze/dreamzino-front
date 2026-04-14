@@ -1,5 +1,5 @@
 import Image from "next/image";
-import WelcomePackLockIcon from "@/shared/components/Icons/WelcomePackLockIcon";
+import WelcomePackLockIcon from "@/components/ui/icons/WelcomePackLockIcon";
 import {FC} from "react";
 
 interface Props {

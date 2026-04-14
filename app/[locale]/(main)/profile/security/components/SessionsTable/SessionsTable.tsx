@@ -1,9 +1,9 @@
 'use client'
 import React from 'react'
 import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from '@heroui/table'
-import { IUserSession } from '@/shared/types/interfaces/user-session.interface'
-import { formatDate } from '@/shared/helpers/format-date'
-import NothingHere from '@/shared/components/NothingHere/NothingHere'
+import { IUserSession } from '@/types/user-session'
+import { formatDate } from '@/lib/format-date'
+import NothingHere from '@/components/common/nothing-here/NothingHere'
 import { useTranslations } from 'next-intl'
 
 interface SessionsTableProps {

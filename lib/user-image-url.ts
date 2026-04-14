@@ -1,4 +1,4 @@
-const CDN_BASE = "https://cdn.mybc.game";
+import { CDN_BASE } from "@/config/cdn";
 
 /**
  * Converts a user-uploaded image URL to optimized format (AVIF/WebP)

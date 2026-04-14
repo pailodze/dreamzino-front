@@ -1,4 +1,4 @@
-const CDN_BASE = "https://cdn.mybc.game";
+import { AVAILABLE_WIDTHS, CDN_BASE } from "@/config/cdn";
 
 /**
  * Converts a local image path to CDN URL with AVIF format
@@ -22,9 +22,8 @@ export function getCdnUrl(src: string, width: number = 640): string {
   }
 
   // Find closest available width
-  const availableWidths = [375, 383, 640, 750, 1080, 1136, 1200, 1920];
-  let closestWidth = availableWidths[availableWidths.length - 1];
-  for (const w of availableWidths) {
+  let closestWidth = AVAILABLE_WIDTHS[AVAILABLE_WIDTHS.length - 1];
+  for (const w of AVAILABLE_WIDTHS) {
     if (w >= width) {
       closestWidth = w;
       break;

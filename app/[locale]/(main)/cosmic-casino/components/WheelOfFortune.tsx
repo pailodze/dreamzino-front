@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback, type ReactElement, type Mouse
 import type { WheelOfFortuneProps, WheelPhase } from "../types/cosmic-casino.types";
 import { WHEEL_PRIZES, JACKPOT_INDEX } from "../constants/cosmic-casino.constants";
 import ConfettiCanvas from "./ConfettiCanvas";
-import useAuthStore from "@/shared/stores/auth.store";
+import useAuthStore from "@/store/auth";
 
 export default function WheelOfFortune({ onClose, onWin, prizes = WHEEL_PRIZES, title = "WHEEL OF FORTUNE", countdownStr = "23:59:59", stageNumber = 1, isMegaWheel = false, journeySteps, conditionsText }: WheelOfFortuneProps): ReactElement {
   const isAuthorized = useAuthStore(s => s.isAuthorized);

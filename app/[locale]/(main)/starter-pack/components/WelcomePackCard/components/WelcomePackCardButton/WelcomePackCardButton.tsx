@@ -1,16 +1,16 @@
 "use client";
 
-import Button from "@/shared/components/Button/Button";
-import { ButtonSizeEnum } from "@/shared/components/Button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/shared/components/Button/types/enums/button-variant.enum";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
-import WelcomePackArrowIcon from "@/shared/components/Icons/WelcomePackArrowIcon";
+import Button from "@/components/ui/button/Button";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
+import WelcomePackArrowIcon from "@/components/ui/icons/WelcomePackArrowIcon";
 import { FC } from "react";
-import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
-import { useWalletDialog } from "@/shared/components/Wallet/hooks/use-wallet-hook/use-wallet-dialog-hook";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
+import { useWalletDialog } from "@/features/wallet/components/wallet/hooks/use-wallet-hook/use-wallet-dialog-hook";
 import { useTranslations } from "next-intl";
 
 export interface Props {

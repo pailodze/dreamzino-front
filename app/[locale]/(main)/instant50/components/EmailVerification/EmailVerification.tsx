@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
-import Button from '@/shared/components/Button/Button';
-import { ButtonVariantEnum } from '@/shared/components/Button/types/enums/button-variant.enum';
-import { ButtonSizeEnum } from '@/shared/components/Button/types/enums/button-size.enum';
-import { useDialog } from '@/shared/hooks/use-dialog/use-dialog.hook';
-import { DialogsEnum } from '@/shared/utils/dialog-manager/types/enums/dialogs-enum';
+import Button from '@/components/ui/button/Button';
+import { ButtonVariantEnum } from '@/components/ui/button/types/enums/button-variant.enum';
+import { ButtonSizeEnum } from '@/components/ui/button/types/enums/button-size.enum';
+import { useDialog } from '@/features/dialogs/hooks/use-dialog';
+import { DialogsEnum } from '@/types/dialogs';
 
 type FormValues = { email: string };
 type EligibilityStatus = 'not-eligible' | 'error' | null;

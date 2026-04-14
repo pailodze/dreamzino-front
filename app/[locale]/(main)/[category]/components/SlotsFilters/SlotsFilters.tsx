@@ -2,13 +2,13 @@
 
 import React, { memo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { IProvider } from '@/shared/types/interfaces/provider.interface';
+import { IProvider } from '@/types/provider';
 import { Input } from '@heroui/input';
-import SearchIcon from '@/shared/components/Icons/SearchIcon';
+import SearchIcon from '@/components/ui/icons/SearchIcon';
 import ProvidersFilter from '../ProvidersFilter/ProvidersFilter';
 import CategoryFilter from '../CategoryFilter/CategoryFilter';
 import { usePathname } from '@/i18n/navigation';
-import { IGameCategory } from '@/shared/types/interfaces/game-category.interface';
+import { IGameCategory } from '@/types/game-category';
 import { useSlotsStore } from '../../stores/slots.store';
 
 interface Props {

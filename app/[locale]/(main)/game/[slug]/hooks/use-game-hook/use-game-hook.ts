@@ -1,12 +1,12 @@
   "use client";
   import {useCallback, useEffect, useRef, useState} from "react";
-  import { gamesService } from "@/shared/services/game.service";
-  import { useDialog } from "@/shared/hooks/use-dialog/use-dialog.hook";
-  import { DialogsEnum } from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
+  import { gamesService } from "@/features/game/services/game";
+  import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+  import { DialogsEnum } from "@/types/dialogs";
   import {useTranslations} from "next-intl";
-    import { gtag } from "@/shared/services/analytics.service";
-  import { amp } from "@/shared/services/analytics-v2.service";
-  import { useViewport } from "@/shared/hooks/use-viewport-hook";
+    import { gtag } from "@/lib/services/analytics";
+  import { amp } from "@/lib/services/analytics-v2";
+  import { useViewport } from "@/hooks/use-viewport";
 
   const ASPECT_RATIO_WIDTH = 16;
   const ASPECT_RATIO_HEIGHT = 9;

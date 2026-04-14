@@ -1,13 +1,13 @@
 import React, { FC, PropsWithChildren } from 'react'
 import { headers, cookies } from 'next/headers';
-import { Hero } from '@/shared/components/Hero/Hero';
+import { Hero } from '@/features/promotions/components/hero/Hero';
 import Header from './components/Header/Header';
 import dynamic from 'next/dynamic';
 const SlotsFilters = dynamic(() => import('./components/SlotsFilters/SlotsFilters'));
-import { providersService } from '@/shared/services/providers.service';
-import { categoriesService } from '@/shared/services/categories.service';
-import { userService } from '@/shared/services/user.service';
-import { hasUtmParamsFromCookieStore } from '@/shared/utils/utm.utils';
+import { providersService } from '@/features/game/services/providers';
+import { categoriesService } from '@/features/game/services/categories';
+import { userService } from '@/features/profile/services/user';
+import { hasUtmParamsFromCookieStore } from '@/lib/utm';
 
 const detectPlatform = (userAgent: string | null): 'DESKTOP_SUPPORT' | 'MOBILE_SUPPORT' => {
   if (!userAgent) return 'DESKTOP_SUPPORT';

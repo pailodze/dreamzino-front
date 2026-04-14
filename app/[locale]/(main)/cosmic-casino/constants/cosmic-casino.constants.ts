@@ -1,6 +1,6 @@
 import type { Level, Prize, IconType } from "../types/cosmic-casino.types";
-import type { IVerificationRewardStep, VerificationEventType } from "@/shared/types/interfaces/verification-reward-step.interface";
-import type { IJourney, IJourneyStep } from "@/shared/types/interfaces/journey.interface";
+import type { IVerificationRewardStep, VerificationEventType } from "@/types/verification-reward-step";
+import type { IJourney, IJourneyStep } from "@/types/journey";
 
 export const CHARACTER_IMG: string | null = null;
 

@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { fiatDepositService } from "@/shared/services/fiat-deposit.service";
-import { IFiatDepositResponse } from "@/shared/types/interfaces/fiat-deposit.interface";
-import Button from "@/shared/components/Button/Button";
-import { ButtonSizeEnum } from "@/shared/components/Button/types/enums/button-size.enum";
-import { ButtonVariantEnum } from "@/shared/components/Button/types/enums/button-variant.enum";
+import { fiatDepositService } from "@/features/wallet/services/fiat-deposit";
+import { IFiatDepositResponse } from "@/types/fiat-deposit";
+import Button from "@/components/ui/button/Button";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size.enum";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant.enum";
 import Link from "next/link";
 
 export default function DepositCallbackPage() {

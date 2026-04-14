@@ -4,11 +4,11 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Controller } from "react-hook-form";
-import QrCode from "@/shared/components/Dialogs/TwoFactorAuthenticationDialog/components/QrCode/QrCode";
-import { useTwoFactorAuthentication } from "@/shared/components/Dialogs/TwoFactorAuthenticationDialog/hooks/use-two-factor-authentication-hook/use-two-factor-authentication-hook";
-import { useOtpForm } from "@/shared/components/Dialogs/TwoFactorAuthenticationDialog/components/OtpForm/hooks/use-otp-form.hook";
-import ComponentContainer from "@/shared/components/ComponentContainer";
-import CopyIcon from "@/shared/components/Icons/CopyIcon";
+import QrCode from "@/features/dialogs/components/dialogs/TwoFactorAuthenticationDialog/components/QrCode/QrCode";
+import { useTwoFactorAuthentication } from "@/features/dialogs/components/dialogs/TwoFactorAuthenticationDialog/hooks/use-two-factor-authentication-hook/use-two-factor-authentication-hook";
+import { useOtpForm } from "@/features/dialogs/components/dialogs/TwoFactorAuthenticationDialog/components/OtpForm/hooks/use-otp-form.hook";
+import ComponentContainer from "@/components/ui/component-container";
+import CopyIcon from "@/components/ui/icons/CopyIcon";
 import { useTranslations } from "next-intl";
 
 const Enable2FAPage = () => {

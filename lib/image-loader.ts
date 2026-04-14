@@ -1,10 +1,7 @@
 import imageSizes from "./image-sizes.json";
+import { CDN_BASE, DEFAULT_WIDTHS, FORMAT_PREFERENCE } from "@/config/cdn";
 
-const CDN_BASE = "https://cdn.mybc.game";
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID || "";
-
-const DEFAULT_WIDTHS = [640, 750, 1080, 1200, 1920];
-const FORMAT_PREFERENCE = ["avif", "webp"] as const;
 
 type ImageEntry = Record<string, string[]>;
 type ImageManifest = Record<string, ImageEntry | number[]>;

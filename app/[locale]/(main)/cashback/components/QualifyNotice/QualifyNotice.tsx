@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import WarningIcon from '@/shared/components/Icons/WarningIcon';
+import WarningIcon from '@/components/ui/icons/WarningIcon';
 
 const QualifyNotice = () => {
   const t = useTranslations('cashback');

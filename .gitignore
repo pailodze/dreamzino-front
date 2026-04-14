@@ -50,9 +50,13 @@ next-env.d.ts
 .idea/shelf
 
 # Optimized images cache
+
 .optimized-images/
 
 # OpenNext Cloudflare build output
 .open-next/
 .wrangler/
 /scripts/translate.mjs
+.idea
+.github
+.vscode

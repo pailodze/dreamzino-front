@@ -2,12 +2,12 @@
 import GameDemoToggle from "@/app/[locale]/(main)/game/[slug]/components/GameDemoToggle/GameDemoToggle";
 import { FC, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import Typography from "@/shared/components/Typography/Typography";
-import { TypographyTypeEnum } from "@/shared/components/Typography/types/enums/typography-type.enum";
-import { TypographyHtmlTagEnum } from "@/shared/components/Typography/types/enums/typography-html-tag.enum";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type.enum";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag.enum";
 import {useTranslations} from "next-intl";
-import {useDialog} from "@/shared/hooks/use-dialog/use-dialog.hook";
-import {DialogsEnum} from "@/shared/utils/dialog-manager/types/enums/dialogs-enum";
+import {useDialog} from "@/features/dialogs/hooks/use-dialog";
+import {DialogsEnum} from "@/types/dialogs";
 
 interface Props {
   isUserAuthorized: boolean;

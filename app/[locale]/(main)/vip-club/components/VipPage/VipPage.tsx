@@ -3,10 +3,10 @@ import VipMe from "../VipMe/VipMe";
 import VipInfo from "../VipInfo/VipInfo";
 import VipCards from "../VipCards/VipCards";
 import BonusTable from "../BonusTable/BonusTable";
-import {IUser} from "@/shared/types/interfaces/user.interface";
-import {IVipLevel} from "@/shared/types/interfaces/vip-level.interface";
-import {ILevel} from "@/shared/types/interfaces/level.interface";
-import {IData} from "@/shared/api/types/interfaces/data.interface";
+import {IUser} from "@/types/user";
+import {IVipLevel} from "@/types/vip-level";
+import {ILevel} from "@/types/level";
+import {IData} from "@/types/api";
 
 interface VipPageProps {
     user: IData<IUser>;

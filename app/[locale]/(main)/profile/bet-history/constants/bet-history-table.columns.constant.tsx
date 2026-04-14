@@ -1,7 +1,7 @@
 import { IColumn } from "@/app/[locale]/(main)/profile/components-account/Table/types/interfaces/column.interface";
-import { IBetHistory } from "@/shared/types/interfaces/bet-history.interface";
+import { IBetHistory } from "@/types/bet-history";
 import CurrencyWithIcon from "@/app/[locale]/(main)/profile/bet-history/components/CurrencyWithIcon/CurrencyWithIcon";
-import { formatDate } from "@/shared/helpers/format-date";
+import { formatDate } from "@/lib/format-date";
 
 export const BET_HISTORY_TABLE_COLUMNS_CONSTANT: IColumn<IBetHistory>[] = [
   {

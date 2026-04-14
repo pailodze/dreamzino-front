@@ -1,7 +1,7 @@
 import { FC } from "react";
-import { IVipLevel } from "@/shared/types/interfaces/vip-level.interface";
+import { IVipLevel } from "@/types/vip-level";
 import { getTranslations } from "next-intl/server";
-import { BONUS_TYPES, RANKS, BONUS_AVAILABILITY } from "@/shared/constants/vip-bonuses";
+import { BONUS_TYPES, RANKS, BONUS_AVAILABILITY } from "@/features/vip-club/constants/vip-bonuses";
 import BonusTableClient from "./BonusTableClient";
 
 interface Props {

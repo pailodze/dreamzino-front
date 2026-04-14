@@ -1,8 +1,8 @@
 'use client'
 import {Link} from "@/i18n/navigation";
-import {ButtonVariantEnum} from "@/shared/components/Button/types/enums/button-variant.enum";
-import {ButtonSizeEnum} from "@/shared/components/Button/types/enums/button-size.enum";
-import Button from "@/shared/components/Button/Button";
+import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant.enum";
+import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size.enum";
+import Button from "@/components/ui/button/Button";
 import {useTranslations} from "next-intl";
 
 const WagerMoreButton = () => {

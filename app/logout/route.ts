@@ -1,5 +1,5 @@
 import {NextRequest, NextResponse} from "next/server";
-import {API_CONFIG} from "@/config/config";
+import {API_CONFIG} from "@/config";
 
 export async function GET(request: NextRequest) {
     const response = NextResponse.redirect(new URL('/', request.url))

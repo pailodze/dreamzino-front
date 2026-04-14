@@ -1,8 +1,8 @@
 import React, { memo, useMemo } from 'react'
 import CategoryFilterItem from './components/CategoryFilterItem/CategoryFilterItem'
-import { IGameCategory } from '@/shared/types/interfaces/game-category.interface';
+import { IGameCategory } from '@/types/game-category';
 import { useSlotsStore } from '../../stores/slots.store';
-import useAuthStore from '@/shared/stores/auth.store';
+import useAuthStore from '@/store/auth';
 
 interface Props {
     categories: IGameCategory[];

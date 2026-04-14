@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { cookies } from "next/headers";
-import { getCookieName } from "@/shared/utils/get-cookie-name/get-cookie-name";
+import { getCookieName } from "@/lib/get-cookie-name";
 import Link from "next/link";
 
 const KycCallbackPage: FC = async () => {
