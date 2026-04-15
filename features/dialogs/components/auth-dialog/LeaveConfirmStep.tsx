@@ -22,26 +22,24 @@ const LeaveConfirmStep: FC<Props> = ({ bonus, onContinue, onSaveAndFinish }) => 
         : null;
 
     return (
-        <div className="flex flex-col gap-[72px]">
+        <div className={`flex flex-col ${meta ? "gap-[72px]" : "gap-8"}`}>
             {meta && (
-                <div className="flex flex-col gap-[18px]">
-                    <div className="flex flex-col gap-2">
-                        <div className="flex items-center justify-between p-4 rounded-2xl bg-card-mid border-2 border-primary">
-                            <div className="flex items-center gap-3">
-                                <meta.Icon/>
-                                <div className="flex flex-col">
-                                    <span className="font-montserrat font-semibold text-[14px] text-secondary">{meta.label}</span>
-                                    <span className="font-alexandria font-semibold text-[16px] text-white">{meta.offer}</span>
-                                </div>
-                            </div>
-                            <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
-                                <CheckIcon/>
+                <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between p-4 rounded-2xl bg-card-mid border-2 border-primary">
+                        <div className="flex items-center gap-3">
+                            <meta.Icon/>
+                            <div className="flex flex-col">
+                                <span className="font-montserrat font-semibold text-[14px] text-secondary">{meta.label}</span>
+                                <span className="font-alexandria font-semibold text-[16px] text-white">{meta.offer}</span>
                             </div>
                         </div>
-                        <p className="font-montserrat font-semibold text-[12.8px] text-secondary">
-                            You&rsquo;ve picked a bonus! Let&rsquo;s make sure you don&rsquo;t lose it.
-                        </p>
+                        <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0">
+                            <CheckIcon/>
+                        </div>
                     </div>
+                    <p className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                        You&rsquo;ve picked a bonus! Let&rsquo;s make sure you don&rsquo;t lose it.
+                    </p>
                 </div>
             )}
 

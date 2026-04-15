@@ -44,7 +44,7 @@ export const useAuth = (
     };
 
     const resolver = yupResolver(resolveSchema()) as unknown as Resolver<IAuthForm, unknown, IAuthForm>;
-    const { control, handleSubmit, reset, setError, setValue, trigger, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
+    const { control, handleSubmit, reset, setError, setValue, trigger, getValues, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
         resolver,
         defaultValues: { termsAccepted: false, phoneCountryCode: "" },
         mode: "onChange",
@@ -257,6 +257,7 @@ export const useAuth = (
         reset,
         setValue,
         trigger,
+        getValues,
         errorMessage,
         setErrorMessage,
         isTotpChallenge,

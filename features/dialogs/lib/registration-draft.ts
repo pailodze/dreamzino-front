@@ -3,8 +3,7 @@ import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import type { BonusOption } from "@/features/dialogs/components/auth-dialog/WelcomeBonusStep";
 
 export interface RegistrationDraft {
-    // Password is intentionally omitted — never persist plaintext credentials.
-    values: Omit<IAuthForm, "password">;
+    values: IAuthForm;
     step: number;
     bonus: BonusOption;
     savedAt: number;

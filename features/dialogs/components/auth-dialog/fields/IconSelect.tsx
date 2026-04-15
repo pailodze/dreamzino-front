@@ -63,7 +63,7 @@ const IconSelect = <T extends FieldValues>({
                             listbox: "p-1 max-h-[240px]",
                             listboxWrapper: "max-h-[240px]",
                         }}
-                        popoverProps={{ offset: 4, classNames: { content: `min-w-[${popoverMinWidth}px]` } }}
+                        popoverProps={{ offset: 4, style: { minWidth: popoverMinWidth } }}
                     >
                         {options.map(opt => (
                             <SelectItem

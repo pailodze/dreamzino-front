@@ -9,7 +9,8 @@ export type BonusOption = "casino" | "sport" | "none";
 
 interface Props {
   onNext: (bonus: BonusOption, promoCode: string) => void;
-  onSwitchToLogin: () => void;
+  value?: BonusOption;
+  onValueChange?: (bonus: BonusOption) => void;
 }
 
 export const CheckIcon = () => (
@@ -84,8 +85,13 @@ const NoBonusIcon = () => (
   </svg>
 );
 
-const WelcomeBonusStep: FC<Props> = ({ onNext, onSwitchToLogin }) => {
-  const [selectedBonus, setSelectedBonus] = useState<BonusOption>("casino");
+const WelcomeBonusStep: FC<Props> = ({ onNext, value, onValueChange }) => {
+  const [internalBonus, setInternalBonus] = useState<BonusOption>(value ?? "casino");
+  const selectedBonus = value ?? internalBonus;
+  const setSelectedBonus = (b: BonusOption) => {
+    setInternalBonus(b);
+    onValueChange?.(b);
+  };
   const [promoCode, setPromoCode] = useState("");
 
   return (

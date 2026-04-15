@@ -22,6 +22,9 @@ import { baseFetch } from "@/lib/base-fetch";
 import type { IRegistrationSettings } from "@/types/registration-settings";
 import { loadRegistrationDraft, saveRegistrationDraft, clearRegistrationDraft } from "@/features/dialogs/lib/registration-draft";
 import ChevronLeftIcon from "@/components/ui/icons/ChevronLeftIcon";
+import ChevronSmallDownIcon from "@/components/ui/icons/ChevronSmallDownIcon";
+import CheckCircleIcon from "@/components/ui/icons/CheckCircleIcon";
+import CloseIcon from "@/components/ui/icons/CloseIcon";
 import { BONUS_OFFER } from "@/features/dialogs/constants/auth-dialog/bonuses";
 
 interface Props extends IDialogProps {
@@ -44,6 +47,7 @@ const AuthDialog: FC<Props> = (props) => {
         isLoading,
         isValid,
         reset,
+        getValues,
         errorMessage,
         setErrorMessage,
         isTotpChallenge,
@@ -86,7 +90,7 @@ const AuthDialog: FC<Props> = (props) => {
     useEffect(() => {
         const draft = selectedTab === "sign-up" ? loadRegistrationDraft() : null;
         if (draft) {
-            reset({ ...draft.values, password: "" });
+            reset(draft.values);
             setRegistrationStep(draft.step);
             setSelectedBonus(draft.bonus);
             setResumedFromDraft(true);
@@ -117,10 +121,8 @@ const AuthDialog: FC<Props> = (props) => {
     });
 
     const handleSaveAndFinish = () => {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { password, ...persistable } = control._formValues as IAuthForm;
         saveRegistrationDraft({
-            values: persistable,
+            values: getValues(),
             step: Math.max(registrationStep, 1),
             bonus: selectedBonus,
         });
@@ -151,7 +153,8 @@ const AuthDialog: FC<Props> = (props) => {
     })();
 
     const handleHeaderClose = () => {
-        if (isSignUp && !showLeaveConfirm) {
+        const skipConfirm = isWelcomeBonusStep && selectedBonus === "none";
+        if (isSignUp && !showLeaveConfirm && !skipConfirm) {
             setShowLeaveConfirm(true);
             return;
         }
@@ -231,11 +234,10 @@ const AuthDialog: FC<Props> = (props) => {
                         </div>
                         <button
                             onClick={handleHeaderClose}
-                            className="w-[30px] h-[30px] rounded-full border border-secondary-divider flex items-center justify-center cursor-pointer"
+                            aria-label="Close"
+                            className="w-[30px] h-[30px] rounded-full border border-secondary-divider flex items-center justify-center cursor-pointer text-secondary-icon"
                         >
-                            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 1L9 9M9 1L1 9" stroke="#C6D0FF" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round"/>
-                            </svg>
+                            <CloseIcon className="w-[10px] h-[10px]"/>
                         </button>
                     </div>
                 </div>
@@ -258,11 +260,12 @@ const AuthDialog: FC<Props> = (props) => {
                 />
             ) : isWelcomeBonusStep ? (
                 <WelcomeBonusStep
+                    value={selectedBonus}
+                    onValueChange={setSelectedBonus}
                     onNext={(bonus) => {
                         setSelectedBonus(bonus);
                         setRegistrationStep(1);
                     }}
-                    onSwitchToLogin={switchToLogin}
                 />
             ) : (
                 <div className="flex flex-col gap-4">
@@ -273,16 +276,10 @@ const AuthDialog: FC<Props> = (props) => {
                             className="flex items-center justify-between w-full h-[42px] px-4 rounded-xl bg-card-mid border border-primary"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="w-[18px] h-[18px] rounded-full bg-primary flex items-center justify-center">
-                                    <svg width="8" height="6" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 4L4 7L10 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                                    </svg>
-                                </div>
+                                <CheckCircleIcon className="text-primary w-[18px] h-[18px]"/>
                                 <span className="font-montserrat font-semibold text-[12.8px] text-white">{BONUS_OFFER[selectedBonus]}</span>
                             </div>
-                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 1L5 5L9 1" stroke="#C6D0FF" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
+                            <ChevronSmallDownIcon className="text-secondary-icon"/>
                         </button>
                     )}
 

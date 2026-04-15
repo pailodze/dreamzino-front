@@ -2,6 +2,7 @@ import { Key } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import { Select, SelectItem } from "@heroui/select";
 import PhoneGlyph from "@/components/ui/icons/glyphs/PhoneGlyph";
+import ChevronSmallDownIcon from "@/components/ui/icons/ChevronSmallDownIcon";
 import Flag from "@/components/ui/Flag";
 import { COUNTRY_DIAL_CODES } from "@/lib/country-dial-codes";
 
@@ -13,12 +14,6 @@ interface Props<T extends FieldValues> {
     countryCodeName: FieldPath<T>;
     placeholder?: string;
 }
-
-const ChevronDown = () => (
-    <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-);
 
 const PhoneField = <T extends FieldValues>({
     control, phoneName, countryCodeName, placeholder = "Phone",
@@ -51,7 +46,7 @@ const PhoneField = <T extends FieldValues>({
                                                 ccField.onChange(v.toString());
                                             }}
                                             selectionMode="single"
-                                            selectorIcon={<ChevronDown/>}
+                                            selectorIcon={<ChevronSmallDownIcon/>}
                                             placeholder="Code"
                                             renderValue={() => hasCode ? (
                                                 <span className="font-montserrat font-semibold text-[14px] leading-[1.5em] text-white whitespace-nowrap">
