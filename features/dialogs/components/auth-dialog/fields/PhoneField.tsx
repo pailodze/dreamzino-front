@@ -61,8 +61,8 @@ const PhoneField = <T extends FieldValues>({
                                                 value: "!font-montserrat !font-semibold !text-[14px] group-data-[has-value=true]:!text-white data-[has-value=false]:!text-text-secondary",
                                                 selectorIcon: "text-secondary-icon !static !w-[10px] !h-[6px]",
                                                 popoverContent: "bg-card-mid rounded-xl min-w-[280px]",
-                                                listbox: "p-1 max-h-[240px]",
-                                                listboxWrapper: "max-h-[240px]",
+                                                listbox: "p-1",
+                                                listboxWrapper: "max-h-[240px] overflow-y-auto overscroll-contain",
                                             }}
                                             popoverProps={{ offset: 8 }}
                                         >

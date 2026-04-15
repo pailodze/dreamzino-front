@@ -60,8 +60,8 @@ const IconSelect = <T extends FieldValues>({
                             value: "!font-montserrat !font-semibold !text-[14px] group-data-[has-value=true]:!text-white data-[has-value=false]:!text-text-secondary",
                             selectorIcon: "text-secondary-icon",
                             popoverContent: `bg-card-mid rounded-xl`,
-                            listbox: "p-1 max-h-[240px]",
-                            listboxWrapper: "max-h-[240px]",
+                            listbox: "p-1",
+                            listboxWrapper: "max-h-[240px] overflow-y-auto overscroll-contain",
                         }}
                         popoverProps={{ offset: 4, style: { minWidth: popoverMinWidth } }}
                     >

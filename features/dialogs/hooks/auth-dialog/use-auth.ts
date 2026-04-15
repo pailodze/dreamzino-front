@@ -256,6 +256,7 @@ export const useAuth = (
         isValid,
         reset,
         setValue,
+        setError,
         trigger,
         getValues,
         errorMessage,

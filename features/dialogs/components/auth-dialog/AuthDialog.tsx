@@ -19,6 +19,7 @@ import {useTranslations} from "next-intl";
 import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
 import { baseFetch } from "@/lib/base-fetch";
+import { userService } from "@/features/profile/services/user";
 import type { IRegistrationSettings } from "@/types/registration-settings";
 import { loadRegistrationDraft, saveRegistrationDraft, clearRegistrationDraft } from "@/features/dialogs/lib/registration-draft";
 import ChevronLeftIcon from "@/components/ui/icons/ChevronLeftIcon";
@@ -48,6 +49,7 @@ const AuthDialog: FC<Props> = (props) => {
         isValid,
         reset,
         getValues,
+        setError,
         errorMessage,
         setErrorMessage,
         isTotpChallenge,
@@ -106,6 +108,11 @@ const AuthDialog: FC<Props> = (props) => {
 
     const handleFormSubmit = handleSubmit(async (data: IAuthForm) => {
         if (isSignUp && registrationStep === 1) {
+            const res = await userService.validateRegistration({ email: data.email });
+            if (!res.ok) {
+                setError("email", { message: res.message || "This email is already in use." });
+                return;
+            }
             setRegistrationStep(2);
             return;
         }

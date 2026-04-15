@@ -53,15 +53,27 @@ const DateOfBirthField = <T extends FieldValues>({
                                 maxValue={maxDate}
                                 showMonthAndYearPickers
                                 classNames={{
-                                    base: "bg-card-mid shadow-none",
-                                    headerWrapper: "bg-card-mid",
-                                    gridHeader: "bg-card-mid shadow-none",
+                                    base: "!bg-card-mid !shadow-none",
+                                    header: "!bg-card-mid",
+                                    headerWrapper: "!bg-card-mid after:!bg-card-mid",
+                                    gridWrapper: "!bg-card-mid",
+                                    grid: "!bg-card-mid",
+                                    gridHeader: "!bg-card-mid !shadow-none",
+                                    gridHeaderRow: "!bg-card-mid",
                                     gridHeaderCell: "!text-text-secondary",
+                                    gridBody: "!bg-card-mid",
+                                    gridBodyRow: "!bg-card-mid",
                                     cell: "text-white",
                                     cellButton: "data-[selected=true]:bg-primary data-[hover=true]:bg-card-light text-white data-[disabled=true]:!text-text-disabled",
                                     title: "!text-white",
                                     prevButton: "text-white data-[hover=true]:bg-card-light",
                                     nextButton: "text-white data-[hover=true]:bg-card-light",
+                                    pickerWrapper: "!bg-card-mid",
+                                    pickerMonthList: "!bg-card-mid",
+                                    pickerYearList: "!bg-card-mid",
+                                    pickerItem: "!bg-transparent data-[hover=true]:!bg-card-light data-[value=true]:!text-white",
+                                    pickerHighlight: "!bg-primary/20 !border-primary",
+                                    content: "!bg-card-mid",
                                 }}
                             />
                         </PopoverContent>

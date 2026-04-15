@@ -16,9 +16,9 @@ import PhoneField from "./fields/PhoneField";
 import DateOfBirthField from "./fields/DateOfBirthField";
 
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
-import { COUNTRY_DIAL_CODES } from "@/lib/country-dial-codes";
 import { GENDER_OPTIONS } from "@/features/dialogs/constants/auth-dialog/genders";
 import { useCurrencies } from "@/features/dialogs/hooks/auth-dialog/use-currencies";
+import { useCountries } from "@/features/dialogs/hooks/auth-dialog/use-countries";
 
 interface Props {
     control: Control<IAuthForm>;
@@ -29,14 +29,15 @@ interface Props {
 
 const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMessage }) => {
     const { currencies } = useCurrencies();
+    const { countries } = useCountries();
 
     const countryOptions = useMemo<IconSelectOption[]>(
-        () => COUNTRY_DIAL_CODES.map(c => ({
-            key: c.code,
+        () => countries.map(c => ({
+            key: c.isoCode,
             label: c.name,
-            leading: <Flag code={c.code} name={c.name} size={16}/>,
+            leading: <Flag code={c.isoCode} name={c.name} size={16}/>,
         })),
-        []
+        [countries]
     );
 
     const genderOptions = useMemo<IconSelectOption[]>(
