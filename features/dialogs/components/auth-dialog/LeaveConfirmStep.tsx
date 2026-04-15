@@ -3,6 +3,7 @@ import Button from "@/components/ui/button/Button";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { CasinoIcon, SportIcon, CheckIcon, type BonusOption } from "./WelcomeBonusStep";
+import { BONUS_OFFER, BONUS_LABEL } from "@/features/dialogs/constants/auth-dialog/bonuses";
 
 interface Props {
     bonus: BonusOption;
@@ -10,13 +11,15 @@ interface Props {
     onSaveAndFinish: () => void;
 }
 
-const BONUS_META: Record<Exclude<BonusOption, "none">, { label: string; offer: string; Icon: FC }> = {
-    casino: { label: "Casino", offer: "100% up to $500 + 200 FS", Icon: CasinoIcon },
-    sport: { label: "Sport", offer: "100% up to $500", Icon: SportIcon },
+const BONUS_ICONS: Record<Exclude<BonusOption, "none">, FC> = {
+    casino: CasinoIcon,
+    sport: SportIcon,
 };
 
 const LeaveConfirmStep: FC<Props> = ({ bonus, onContinue, onSaveAndFinish }) => {
-    const meta = bonus !== "none" ? BONUS_META[bonus] : null;
+    const meta = bonus !== "none" && BONUS_OFFER[bonus] && BONUS_LABEL[bonus]
+        ? { label: BONUS_LABEL[bonus]!, offer: BONUS_OFFER[bonus]!, Icon: BONUS_ICONS[bonus] }
+        : null;
 
     return (
         <div className="flex flex-col gap-[72px]">

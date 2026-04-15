@@ -22,6 +22,7 @@ import { baseFetch } from "@/lib/base-fetch";
 import type { IRegistrationSettings } from "@/types/registration-settings";
 import { loadRegistrationDraft, saveRegistrationDraft, clearRegistrationDraft } from "@/features/dialogs/lib/registration-draft";
 import ChevronLeftIcon from "@/components/ui/icons/ChevronLeftIcon";
+import { BONUS_OFFER } from "@/features/dialogs/constants/auth-dialog/bonuses";
 
 interface Props extends IDialogProps {
     authType: AuthActionType;
@@ -266,7 +267,7 @@ const AuthDialog: FC<Props> = (props) => {
             ) : (
                 <div className="flex flex-col gap-4">
                     {/* Bonus summary pill (sign-up only) */}
-                    {isSignUp && (
+                    {isSignUp && BONUS_OFFER[selectedBonus] && (
                         <button
                             onClick={() => setRegistrationStep(0)}
                             className="flex items-center justify-between w-full h-[42px] px-4 rounded-xl bg-card-mid border border-primary"
@@ -277,7 +278,7 @@ const AuthDialog: FC<Props> = (props) => {
                                         <path d="M1 4L4 7L10 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                                     </svg>
                                 </div>
-                                <span className="font-montserrat font-semibold text-[12.8px] text-white">100% up to $500 + 200 FS</span>
+                                <span className="font-montserrat font-semibold text-[12.8px] text-white">{BONUS_OFFER[selectedBonus]}</span>
                             </div>
                             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 1L5 5L9 1" stroke="#C6D0FF" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
