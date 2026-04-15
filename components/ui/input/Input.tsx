@@ -3,8 +3,8 @@ import { Controller, Control, FieldValues, Path } from "react-hook-form";
 import { ReactNode } from "react";
 
 export interface InputProps<T extends FieldValues> {
-    name: string;
-    control: Control<T>;
+    name?: string;
+    control?: Control<T>;
     label?: string;
     placeholder?: string;
     type?: string;
@@ -18,7 +18,13 @@ export interface InputProps<T extends FieldValues> {
     className?: string;
     inputWrapperClassName?: string;
     inputId?: string;
+    id?: string;
     labelClassName?: string;
+    image?: ReactNode;
+    button?: ReactNode;
+    classNames?: Record<string, string>;
+    value?: string;
+    onValueChange?: (value: string) => void;
     onFocus?: () => void;
     onBlur?: () => void;
 }

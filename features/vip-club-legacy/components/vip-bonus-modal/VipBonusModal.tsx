@@ -13,16 +13,7 @@ import WarningIcon from "@/components/ui/icons/WarningIcon";
 import { IDialogProps } from "@/types/dialog-props";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 
-interface BonusDetail {
-  emoji: string;
-  text: string;
-}
-
-interface BonusSection {
-  title: string;
-  emoji: string;
-  items: BonusDetail[];
-}
+import type { BonusSection, BonusDetail } from "@/features/vip-club-legacy/components/vip-bonuses/bonus-details-data";
 
 interface Props extends IDialogProps {
   title: string;

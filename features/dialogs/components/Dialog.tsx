@@ -4,14 +4,17 @@ import { Modal, ModalBody, ModalContent, ModalProps } from "@heroui/modal";
 import { PropsWithChildren } from "react";
 import clsx from "clsx";
 
-type Props = PropsWithChildren & IDialogProps & ModalProps & {
-    title: string;
+type Props = PropsWithChildren & IDialogProps & Omit<ModalProps, "classNames"> & {
+    title?: string;
+    heading?: string;
     subtitle?: string;
     shouldRenderHeader?: boolean;
+    shouldDisplayHeader?: boolean;
     headerOverlay?: boolean;
     bodyClassName?: string;
     description?: string;
     onClose?: () => void;
+    classNames?: Record<string, string>;
 }
 
 const Dialog = (props: Props) => {
@@ -22,10 +25,11 @@ const Dialog = (props: Props) => {
         props.onClose?.();
     }
 
-    const shouldRenderHeader = props.shouldRenderHeader ?? true;
+    const shouldRenderHeader = (props.shouldRenderHeader ?? props.shouldDisplayHeader) ?? true;
+    const title = props.title ?? props.heading ?? "";
 
     return <Modal {...props} placement={props.placement ?? "center"} classNames={{
-        ...props?.classNames,
+        ...(props.classNames as Record<string, string> | undefined),
         backdrop: 'backdrop-blur-[4px] bg-overlay !backdrop-opacity-100',
         base: clsx(props.className, 'm-4 !bg-[#151822] p-0 border-0', props?.classNames?.base),
     }} hideCloseButton isOpen={props.isOpen} onClose={onClose}>
@@ -35,7 +39,7 @@ const Dialog = (props: Props) => {
                     <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
                             <h2 className="font-alexandria font-semibold text-[18px] text-white">
-                                {props.title}
+                                {title}
                             </h2>
                             <button
                                 onClick={onClose}

@@ -15,10 +15,10 @@ import {
 import type { HeroBackground } from "./hero-backgrounds";
 
 interface BannerConfig {
-  component: (user: IUser) => ReactNode;
+  component: (user: IUser | null) => ReactNode;
 }
 
-const renderDepositBonus = (user: IUser) => (
+const renderDepositBonus = (user: IUser | null) => (
   <DepositBonusCarouselItem user={user} />
 );
 
@@ -31,7 +31,7 @@ const BANNER_CONFIG: Partial<Record<ComponentKey, BannerConfig>> = {
 };
 
 export interface HeroClientProps {
-  user: IUser;
+  user: IUser | null;
   banners: HeroBannerPublic[];
   backgrounds: HeroBackground[];
 }

@@ -43,17 +43,17 @@ export function usePraxisGate({ enabled, containers }: UsePraxisGateOptions) {
         }
 
         // Get HPF session token from backend
-        const session = await fiatDepositService.getHpfSession();
+        const sessionRes = await fiatDepositService.getHpfSession();
         if (cancelled) return;
 
-        if (!session?.authToken) {
+        if (!sessionRes?.data?.authToken) {
           setError("Failed to get HPF session token");
           return;
         }
 
         // Initialize PraxisGate instance
         instanceRef.current = new window.PraxisGate({
-          sessionToken: session.authToken,
+          sessionToken: sessionRes.data.authToken,
           containers,
           onValid: () => setIsValid(true),
           onInvalid: () => setIsValid(false),

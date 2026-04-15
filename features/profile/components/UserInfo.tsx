@@ -15,13 +15,15 @@ import ProfileWithdrawIcon from "@/components/ui/icons/ProfileWithdrawIcon";
 import {useTranslations} from "next-intl";
 
 interface Props {
-    user: IUser;
+    user: IUser | null;
     totalBalanceAmount: number;
 }
 
 const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
     const {open} = useDialog();
     const t = useTranslations();
+
+    if (!user) return null;
 
     const onDepositClick = () => {
         open(DialogsEnum.DepositDialog, {})

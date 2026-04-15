@@ -1,6 +1,6 @@
 'use client'
 import {useCallback, useState} from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signIn, signUp } from "@/features/auth/actions";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
@@ -38,7 +38,7 @@ export const useAuth = (authType: AuthActionType, registrationSource?: string, e
     };
 
     const { control, handleSubmit, reset, setError, setValue, trigger, formState: { isValid } } = useForm<IAuthForm>({
-        resolver: yupResolver(resolveSchema()),
+        resolver: yupResolver(resolveSchema()) as Resolver<IAuthForm>,
         defaultValues: { termsAccepted: false },
         mode: "onChange",
     });

@@ -10,6 +10,8 @@ interface WalletStore {
   balances: IBalance[];
   cryptos: Omit<IBalance, "balance">[];
   cryptoNetworks: ICryptoNetworks[];
+  activeTab: WalletTabEnum;
+  setActiveTab: (tab: WalletTabEnum) => void;
   setCryptos: (cryptos: Omit<IBalance, "balance">[]) => void;
   setCryptoNetworks: (cryptoNetworks: ICryptoNetworks[]) => void;
   setBalances: (balance: IBalance[]) => void;
@@ -28,6 +30,8 @@ const useWalletStore = create<WalletStore>((set, get) => ({
   balances: [],
   cryptos: [],
   cryptoNetworks: [],
+  activeTab: WalletTabEnum.Deposit,
+  setActiveTab: (tab: WalletTabEnum) => set((prev) => ({ ...prev, activeTab: tab })),
   userNetworks: [],
   destinationTag: "",
   setCryptos: (cryptos: Omit<IBalance, "balance">[]) =>

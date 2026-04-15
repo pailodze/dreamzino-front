@@ -53,6 +53,7 @@ interface Props {
     href?: string;
     fullWidth?: boolean;
     icon?: React.ReactNode;
+    rightIcon?: React.ReactNode;
 }
 
 const Button: FC<Props> = (props) => {
@@ -65,6 +66,7 @@ const Button: FC<Props> = (props) => {
             fullWidth={props.fullWidth}
             href={props.href}
             startContent={props.icon}
+            endContent={props.rightIcon}
             type={props.type}
             onPress={() => props.onClick?.()}
             style={props.style}

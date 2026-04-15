@@ -5,7 +5,7 @@ import { BONUS_TYPES, RANKS, BONUS_AVAILABILITY } from "@/features/vip-club/cons
 import BonusTableClient from "./BonusTableClient";
 
 interface Props {
-  userLevel: IVipLevel;
+  userLevel: IVipLevel | null;
   isLoggedIn: boolean;
 }
 

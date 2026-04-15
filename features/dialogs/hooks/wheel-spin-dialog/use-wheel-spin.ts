@@ -1,8 +1,5 @@
 "use client";
 import { useRef, useState } from "react";
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import { LuckyWheel } from "@lucky-canvas/react";
 import { useSWRConfig } from "swr";
 import { userService } from "@/features/profile/services/user";
 import { WHEEL_SPIN_PRIZES_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-prizes";
@@ -15,7 +12,7 @@ import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
 import useFreespinTooltipStore from "@/features/promotions/stores";
 
-export const useWheelSpin = (availableTicketsCount: number) => {
+export const useWheelSpin = (availableTicketsCount: number = 0) => {
   const [ticketsCount, setTicketsCount] = useState(availableTicketsCount);
   const [error, setError] = useState<string | null>(null);
   const { open } = useDialog();
@@ -23,7 +20,7 @@ export const useWheelSpin = (availableTicketsCount: number) => {
   const { fetchBalances } = useBalanceStore();
   const { setSpinning } = useFreespinTooltipStore();
 
-  const myLuckyRef = useRef<LuckyWheel>(null);
+  const myLuckyRef = useRef<any>(null);
   const spinResultRef = useRef<IBonusClaimByType | null>(null);
 
   const onSpinWheel = () => {
@@ -53,7 +50,7 @@ export const useWheelSpin = (availableTicketsCount: number) => {
       spinResultRef.current = res.data;
       setTicketsCount(0);
       setTimeout(() => {
-        myLuckyRef.current.stop(getIndexWhereWheelHasToStop(res.data.label));
+        if (res.data) myLuckyRef.current.stop(getIndexWhereWheelHasToStop(res.data.label));
       }, 3000);
     });
   };

@@ -74,7 +74,7 @@ const AVAILABILITY_MATRIX: Record<string, Record<string, boolean>> = {
 };
 
 interface Props {
-  userLevel: IVipLevel;
+  userLevel: IVipLevel | null;
 }
 
 const BonusTable: FC<Props> = async (props) => {

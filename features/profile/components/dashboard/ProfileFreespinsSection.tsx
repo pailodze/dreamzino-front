@@ -9,7 +9,7 @@ const ProfileFreespinsSection = async () => {
 
     return (
         <FreespinsSection
-            userFreespins={userFreespins.data}
+            userFreespins={userFreespins.data ?? []}
             depositOffers={depositOffers.data ?? []}
         />
     );

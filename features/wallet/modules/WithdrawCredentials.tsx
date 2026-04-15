@@ -61,7 +61,7 @@ const WithdrawCredentials = <T extends FieldValues>(props: Props<T>) => {
                 amount = 0;
         }
 
-        props.setValue("amount" as any, amount, { shouldValidate: true });
+        props.setValue("amount" as any, amount as any, { shouldValidate: true });
     };
 
 

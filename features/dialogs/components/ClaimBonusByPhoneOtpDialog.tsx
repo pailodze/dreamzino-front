@@ -5,7 +5,7 @@ import {FC, Key, useState, useCallback, useEffect, useRef, useMemo} from "react"
 type SharedSelection = "all" | Set<Key>;
 import {IDialogProps} from "@/types/dialog-props";
 import Input from "@/components/ui/input/Input";
-import {useForm, Controller} from "react-hook-form";
+import {useForm, Controller, type Resolver} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import Button from "@/components/ui/button/Button";
@@ -89,7 +89,7 @@ const ClaimBonusByPhoneOtpDialog: FC<ClaimBonusByPhoneOtpDialogProps> = (props) 
 
     const {control, handleSubmit, watch, getValues, trigger, setValue, formState: {errors}} = useForm<PhoneOtpForm>({
         defaultValues: {phoneNumber: prefill?.localNumber || '', otpCode: ''},
-        resolver: yupResolver(schema),
+        resolver: yupResolver(schema) as Resolver<PhoneOtpForm>,
         context: {otpSent},
     });
 

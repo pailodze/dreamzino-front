@@ -42,7 +42,7 @@ export const baseFetch = async <T, P extends boolean = false>(
   const isPublic = isPublicEndpoint(url);
 
   const headers: Record<string, string> = {
-    ...(data?.headers ?? {}),
+    ...((data?.headers ?? {}) as Record<string, string>),
   };
 
   if (typeof window === "undefined" && process.env.WAF_BYPASS_SECRET) {

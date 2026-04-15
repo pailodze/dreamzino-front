@@ -71,7 +71,7 @@ const VipBonuses: FC = () => {
     open(DialogsEnum.VipBonusDialog, {
       title: data.title,
       imageSrc: data.imageSrc,
-      sections: details.sections,
+      sections: details.sections as any,
     });
   };
 

@@ -4,7 +4,7 @@ import { computeBackgrounds } from "./hero-backgrounds";
 import { IUser } from "@/types/user";
 
 interface Props {
-  user: IUser;
+  user: IUser | null;
   categorySlug?: string;
 }
 

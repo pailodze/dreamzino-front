@@ -6,7 +6,7 @@ import useWithdrawFormStore from "@/features/wallet/stores/withdraw-form";
 import { baseFetch } from "@/lib/base-fetch";
 import { IUserWithdrawalFunds } from "@/types/user-withdrawal-funds";
 import { useEffect, useMemo, useState, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { userService } from "@/features/profile/services/user";
@@ -48,7 +48,7 @@ export const useWithdraw = () => {
     reset,
     trigger,
   } = useForm<IRequestWithdrawForm>({
-    resolver: yupResolver(validationSchema),
+    resolver: yupResolver(validationSchema) as Resolver<IRequestWithdrawForm>,
     mode: "onChange",
     defaultValues: {
       address: withdrawFormStore.address,
@@ -130,14 +130,14 @@ export const useWithdraw = () => {
   }, [amount, network?.minWithdrawalAmount]);
 
   const isEnteredAmountLocked = useMemo(() => {
-    if (!withdrawalFunds?.data.availableFunds) return true;
+    if (!withdrawalFunds?.data?.availableFunds) return true;
     if (!withdrawalFunds.data.lockedFunds) return false;
     if (amount > withdrawalFunds.data.availableFunds) return true;
     return false;
   }, [
     amount,
-    withdrawalFunds?.data.availableFunds,
-    withdrawalFunds?.data.lockedFunds,
+    withdrawalFunds?.data?.availableFunds,
+    withdrawalFunds?.data?.lockedFunds,
   ]);
 
   const withdrawAmount = useMemo(() => {

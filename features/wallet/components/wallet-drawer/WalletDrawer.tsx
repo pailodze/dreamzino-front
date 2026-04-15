@@ -6,7 +6,7 @@ import Drawer from "@/features/dialogs/components/drawers/Drawer";
 import { IWalletProps } from "@/features/wallet/types/interfaces/wallet-props";
 
 const WalletDrawer: FC<IWalletProps> = (props) => {
-  useWallet(props.activeTab);
+  useWallet();
   return (
     <Drawer
       id={props.id}

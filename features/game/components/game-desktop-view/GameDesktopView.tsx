@@ -26,6 +26,8 @@ const GameDesktopView: FC<Props> = (props) => {
         isUserAuthorized={props.isUserAuthorized}
         isGameFavorite={props.isGameFavorite}
         isUserFrozenOrSelfExcluded={props.isUserFrozenOrSelfExcluded}
+        gameName={props.gameName}
+        gameProviderName={props.gameProviderName}
       />
   );
 };

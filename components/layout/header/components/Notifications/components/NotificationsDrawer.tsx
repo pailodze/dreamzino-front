@@ -88,7 +88,7 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
             </svg>
           </button>
         </DrawerHeader>
-        <DrawerBody ref={scrollableRef} className="flex flex-1 py-2.5 flex-col w-full sm:items-center lg:items-start gap-3 px-0 no-scrollbar">
+        <DrawerBody {...({ ref: scrollableRef } as any)} className="flex flex-1 py-2.5 flex-col w-full sm:items-center lg:items-start gap-3 px-0 no-scrollbar">
           {filteredNotifications.length ? (
             filteredNotifications.map((notification) => {
               const Component = notificationComponents[notification.type];

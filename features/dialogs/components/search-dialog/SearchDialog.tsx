@@ -112,14 +112,14 @@ const SearchDialog: FC<IDialogProps> = (props) => {
   const gameEndpoint = platformSupport ? `games?${query}` : null;
 
   const { data, isLoading } = useSWR(gameEndpoint, baseFetch<IGame[], true>);
-  const shouldShowPagination = data ? data.totalPages - 1 !== page : false;
+  const shouldShowPagination = data ? (data.totalPages ?? 0) - 1 !== page : false;
 
   useEffect(() => {
     if (!data) return;
     setGames((prevState) =>
-      page ? [...(prevState ?? []), ...(data.data ?? [])] : data.data,
+      page ? [...(prevState ?? []), ...(data.data ?? [])] : (data.data ?? []),
     );
-    setTotalElementsCount(data.totalElements);
+    setTotalElementsCount(data.totalElements ?? 0);
     setIsPaginationLoading(false);
 
     // Capture game search performed event (only on first page to avoid duplicates)

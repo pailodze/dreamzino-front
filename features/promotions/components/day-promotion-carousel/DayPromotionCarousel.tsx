@@ -10,7 +10,7 @@ import { useState, useEffect } from "react";
 
 interface Props {
     dailyWagerProgress: IDailyWagerProgress[];
-    user: IUser;
+    user: IUser | null;
 }
 
 

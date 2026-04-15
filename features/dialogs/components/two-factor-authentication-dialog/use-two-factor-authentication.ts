@@ -8,7 +8,7 @@ export const useTwoFactorAuthentication = () => {
   const [totpInfo, setTotpInfo] = useState<ITotp>();
 
   useEffect(() => {
-    userService.getTotpSecretAndUrl().then((res) => setTotpInfo(res.data));
+    userService.getTotpSecretAndUrl().then((res) => setTotpInfo(res.data ?? undefined));
   }, []);
 
   return { totpInfo }

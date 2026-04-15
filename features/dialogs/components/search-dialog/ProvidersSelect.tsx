@@ -11,7 +11,7 @@ const ProvidersSelect = () => {
 
   const items = useMemo(
     () =>
-      providers?.data.map((provider) => ({
+      providers?.data?.map((provider) => ({
         value: String(provider.id),
         label: provider.name,
       })),

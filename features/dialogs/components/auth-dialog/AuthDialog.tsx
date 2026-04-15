@@ -88,8 +88,9 @@ const AuthDialog: FC<Props> = (props) => {
         const result = await onSubmit(data);
         if (result.success) {
             close(props.id);
-            if (result.data?.redirectTo) {
-                router.push(result.data.redirectTo);
+            const redirectTo = (result.data as { redirectTo?: string } | undefined)?.redirectTo;
+            if (redirectTo) {
+                router.push(redirectTo);
             }
         }
     });

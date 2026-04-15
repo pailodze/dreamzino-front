@@ -21,7 +21,7 @@ const CryptoWithdrawContent: FC = () => {
       <div className="flex flex-col gap-4">
         <WithdrawCredentials
           control={control}
-          withdrawalFunds={withdrawalFunds?.data}
+          withdrawalFunds={withdrawalFunds?.data ?? undefined}
           setValue={setValue}
         />
         <Button

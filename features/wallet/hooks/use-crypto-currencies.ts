@@ -10,7 +10,7 @@ export interface CryptoIcon {
 
 const fetcher = async (): Promise<CryptoIcon[]> => {
   const response = await dictionariesService.getCryptoCurrencies();
-  return response.data.map((crypto) => ({
+  return (response.data ?? []).map((crypto) => ({
     name: crypto.name,
     shortName: crypto.shortName,
     iconSrc: `/icons/crypto/${toKebabCase(crypto.name)}.svg`,
