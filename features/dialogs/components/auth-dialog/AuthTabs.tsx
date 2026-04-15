@@ -1,7 +1,7 @@
 'use client'
 import { Tabs, Tab } from "@heroui/tabs";
 import { Dispatch, FC, SetStateAction } from "react";
-import { AuthActionType } from "../../types/auth-action";
+import { AuthActionType } from "@/features/dialogs/types/auth-dialog/auth-action";
 import { useTranslations } from "next-intl";
 
 interface Props {

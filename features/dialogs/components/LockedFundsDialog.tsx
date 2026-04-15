@@ -10,7 +10,7 @@ import { WagerStatusEnum } from "@/types/enums/wager-status";
 import { userService } from "@/features/profile/services/user";
 import { dictionariesService } from "@/lib/services/dictionaries";
 import { ICryptoCurrency } from "@/types/crypto-currency";
-import WagerCard from "@/app/[locale]/(main)/profile/rollovers/components/WagerCard";
+import WagerCard from "@/features/profile/components/rollovers/WagerCard";
 import NothingHere from "@/components/common/nothing-here/NothingHere";
 
 interface LockedFundsDialogProps extends IDialogProps {

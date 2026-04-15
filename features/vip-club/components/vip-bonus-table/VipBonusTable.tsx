@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useMemo } from "react";
-import { IData } from "@/types/data";
+import { IData } from "@/types/api";
 import { IVipLevel } from "@/types/vip-level";
-import tableData from "./vipTableData.json";
+import tableData from "./vip-table-data.json";
 import { getCdnUrl } from "@/lib/cdn-url";
 
 interface VipLevel {

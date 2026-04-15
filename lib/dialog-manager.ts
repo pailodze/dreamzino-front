@@ -65,7 +65,7 @@ export const DialogManager = {
   [DialogsEnum.NotificationsDrawer]: dynamic(
     () =>
       import(
-        "@/components/layout/header/components/Notifications/components/Notifications"
+        "@/components/layout/header/components/Notifications/components/NotificationsDrawer"
       ),
     { ssr: false },
   ),

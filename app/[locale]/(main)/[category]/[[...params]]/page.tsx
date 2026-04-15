@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import SlotsClientPage from './SlotsClientPage';
+import SlotsClientPage from '@/features/game/components/SlotsClientPage';
 import { categoriesService } from '@/features/game/services/categories';
 import { userService } from '@/features/profile/services/user';
 

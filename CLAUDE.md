@@ -171,7 +171,7 @@ Copy `.env.example` to `.env`:
 
 ### Organization
 - `features/<feat>/components/` contains **only** React components (no types/hooks/constants mixed in)
-- Types/hooks/constants that belong to a component live under `features/<feat>/{types,hooks,constants}/<ComponentName>/`
+- Types/hooks/constants that belong to a component live as flat files directly under `features/<feat>/{types,hooks,constants}/`, named after the owning component (e.g., `features/auth/types/base-auth-dialog.ts`).
 - Generic primitives live under `components/ui/`; layout shell under `components/layout/`; cross-feature reusable under `components/common/`
 - Global stores/hooks in top-level `store/` and `hooks/`; feature-scoped ones inside the feature
 

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { RewardPop } from "../types/cosmic-casino.types";
+import type { RewardPop } from "../types/cosmic-casino";
 
 interface Props {
   rewardPop: RewardPop;

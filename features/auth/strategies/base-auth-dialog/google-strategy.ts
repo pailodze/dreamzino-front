@@ -1,8 +1,8 @@
 import { OAuthEnum } from "@/features/auth/enums/base-auth-dialog/oauth";
-import { GoogleWindowType } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/google-window";
+import { GoogleWindowType } from "@/features/auth/types/base-auth-dialog/google-window";
 import { GOOGLE_CONFIG } from "@/config";
 import { OAUTH_SCRIPT_MAP } from "@/features/auth/components/base-auth-dialog/oauth-script-map";
-import { IGoogleAuthResponse } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/interfaces/google-auth-response";
+import { IGoogleAuthResponse } from "@/features/auth/types/base-auth-dialog/google-auth-response";
 
 export const googleStrategy = () => {
   return new Promise((resolve, reject) => {

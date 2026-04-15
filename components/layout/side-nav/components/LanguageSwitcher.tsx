@@ -4,7 +4,7 @@ import LanguageSwitcherItem from "@/components/layout/side-nav/components/Langua
 import useSideMenuStore from "@/store/side-menu";
 import clsx from "clsx";
 import { useDisclosure } from "@heroui/use-disclosure";
-import LanguageSwitcherDialog from "@/features/dialogs/components/language-switcher-dialog";
+import LanguageSwitcherDialog from "@/features/dialogs/components/language-switcher-dialog/LanguageSwitcherDialog";
 import ArrowRightIcon from "@/components/ui/icons/ArrowRightIcon";
 import useLanguageSwticherHook from "@/hooks/use-language-switcher";
 

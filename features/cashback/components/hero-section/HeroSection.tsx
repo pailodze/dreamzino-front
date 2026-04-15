@@ -5,7 +5,7 @@ import HeroBadge from '../HeroBadge';
 import Tiers from '../tiers/Tiers';
 import InfoBox from '../info-box/InfoBox';
 import StartPlayingNowButton
-    from "@/features/cashback/components/hero-section/components/StartPlayingNowButton";
+    from "@/features/cashback/components/hero-section/StartPlayingNowButton";
 
 const HeroSection = () => {
     const t = useTranslations('cashback');

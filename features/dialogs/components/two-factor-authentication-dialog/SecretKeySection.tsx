@@ -2,7 +2,7 @@
 import Heading from "@/components/ui/heading/Heading";
 import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import { FC } from "react";
-import SecretKeyInput from "@/features/dialogs/components/two-factor-authentication-dialog/SecretKeySection/components/SecretKeyInput";
+import SecretKeyInput from "@/features/dialogs/components/two-factor-authentication-dialog/SecretKeyInput";
 import { useTranslations } from "next-intl";
 
 interface Props {

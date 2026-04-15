@@ -6,7 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import Input from "@/components/ui/input/Input";
 import KycImageUploadField from "@/features/dialogs/components/kyc-verification-dialog/KycImageUploadField";
 import { kycPassportValidation } from "@/features/dialogs/validations/kyc-verification-dialog/kyc-passport";
-import { IKycPassportFormValues } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-passport-form-values";
+import { IKycPassportFormValues } from "@/features/dialogs/types/kyc-verification-dialog/kyc-passport-form-values";
 import KycWarningSection from "./KycWarningSection";
 import KycButton from "./KycButton";
 import KycGoBackButton from "./KycGoBackButton";

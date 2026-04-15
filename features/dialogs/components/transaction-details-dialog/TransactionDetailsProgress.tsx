@@ -3,7 +3,7 @@ import {ITransactionDetails} from "@/types/transaction-details";
 import {HeadingTypeEnum} from "@/components/ui/heading/types/enums/heading-type";
 import Heading from "@/components/ui/heading/Heading";
 import TransactionProgressStep
-  from "@/features/dialogs/components/transaction-details-dialog/transaction-progress-step/ProgressStep";
+  from "@/features/dialogs/components/transaction-details-dialog/TransactionProgressStep";
 import {TransactionProgressEnum} from "@/types/enums/transaction-progress";
 
 interface Props {

@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
+import { IFilterItem } from "@/features/profile/types/filter-item";
 import NothingHere from "@/components/common/nothing-here/NothingHere";
 import clsx from "clsx";
 import Select from "@/features/profile/components/select/Select";

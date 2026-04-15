@@ -9,7 +9,7 @@ import Image from "next/image";
 import {formatNumber} from "@/lib/format-number";
 import TagWithCopy from "@/features/dialogs/components/transaction-details-dialog/TagWithCopy";
 import TransactionStatus
-  from "@/app/[locale]/(main)/profile/transactions/components/TransactionStatus";
+  from "@/features/profile/components/transactions/TransactionStatus";
 import dayjs from "dayjs";
 import clsx from "clsx";
 import {TransactionTypeEnum} from "@/types/enums/transaction-type";

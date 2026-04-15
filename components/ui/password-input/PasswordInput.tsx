@@ -3,7 +3,7 @@ import AuthInput, {
   AuthInputProps,
 } from "@/features/auth/components/AuthInput";
 import { FieldValues } from "react-hook-form";
-import TogglePasswordVisibilityButton from "@/features/auth/components/toggle-passowrd-visiblity-button/TogglePasswordVisibilityButton";
+import TogglePasswordVisibilityButton from "@/features/auth/components/toggle-password-visibility-button/TogglePasswordVisibilityButton";
 
 export type InputType = "text" | "password";
 

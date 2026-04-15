@@ -33,7 +33,7 @@ const SideNavIcon = ({ src, alt }: { src: string; alt: string }) => (
   <img src={src} alt={alt} className="shrink-0" />
 );
 
-const SideBar: FC<Props> = (props) => {
+const SideNav: FC<Props> = (props) => {
   const { isOpen, close, open } = useSideMenuStore();
   const { isTablet, isMobile } = useViewport();
   const { locale, locales, onSelectChange, isPending } =
@@ -342,4 +342,4 @@ const SideBar: FC<Props> = (props) => {
   );
 };
 
-export default SideBar;
+export default SideNav;

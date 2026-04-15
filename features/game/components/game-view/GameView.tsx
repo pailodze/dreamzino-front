@@ -4,7 +4,7 @@ import Image from "next/image";
 import useSWR from "swr";
 import { useMemo } from "react";
 import querystring from "query-string";
-import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform-hook";
+import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform";
 import { baseFetch } from "@/lib/base-fetch";
 import { IGame } from "@/types/game";
 import GameSkeleton from "@/features/game/components/game-skeleton/GameSkeleton";

@@ -3,7 +3,7 @@
 
 import CryptoSelectButton from "@/features/wallet/components/CryptoSelectButton";
 import useWalletStore from "@/features/wallet/stores/wallet";
-import { useCryptosSectionHook } from "@/features/wallet/components/cryptos-section/use-cryptos-section-hook";
+import { useCryptosSectionHook } from "@/features/wallet/components/cryptos-section/use-cryptos-section";
 import { useDragScroll } from "@/features/wallet/components/cryptos-section/use-drag-scroll";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@heroui/button";

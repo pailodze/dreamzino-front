@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { Bonuses } from "../types/cosmic-casino.types";
+import type { Bonuses } from "../types/cosmic-casino";
 import ModalWrapper from "./ModalWrapper";
 
 interface Props {

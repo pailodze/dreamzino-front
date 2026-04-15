@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { useWallet } from "@/features/wallet/hooks/use-wallet-hook/use-wallet-hook";
+import { useWallet } from "@/features/wallet/hooks/use-wallet";
 import WalletTab from "@/features/wallet/components/WalletTab";
 import CryptosSection from "@/features/wallet/components/cryptos-section/CryptosSection";
 import Drawer from "@/features/dialogs/components/drawers/Drawer";

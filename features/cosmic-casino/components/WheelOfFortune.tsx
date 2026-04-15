@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, type ReactElement, type MouseEvent } from "react";
-import type { WheelOfFortuneProps, WheelPhase } from "../types/cosmic-casino.types";
+import type { WheelOfFortuneProps, WheelPhase } from "../types/cosmic-casino";
 import { WHEEL_PRIZES, JACKPOT_INDEX } from '@/features/cosmic-casino/constants';
 import ConfettiCanvas from "./ConfettiCanvas";
 import useAuthStore from "@/store/auth";

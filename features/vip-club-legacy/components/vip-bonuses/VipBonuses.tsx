@@ -1,7 +1,7 @@
 "use client";
 import { FC } from "react";
 import VipBonusCard from "@/features/vip-club-legacy/components/vip-bonus-card";
-import { BONUS_DETAILS } from "./bonusDetailsData";
+import { BONUS_DETAILS } from "./bonus-details-data";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
 // import { getTranslations } from "next-intl/server";

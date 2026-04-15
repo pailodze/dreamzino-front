@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, type MutableRefObject } from "react";
-import type { Level, Prize, NodePosition, RewardPop, Bonuses, BonusStateType } from "../types/cosmic-casino.types";
+import type { Level, Prize, NodePosition, RewardPop, Bonuses, BonusStateType } from "../types/cosmic-casino";
 import { INITIAL_LEVELS, EVENT_TYPE_TO_ISLAND_ID, buildLevelsFromSteps, buildEventTypeToIslandId, buildIslandMapFromSteps, buildLevelsFromJourneySteps, buildStepIdToIslandId, buildIslandMapFromJourneySteps, buildActionTypeToIslandIdFromJourney, ISLAND_MAP } from '@/features/cosmic-casino/constants';
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";

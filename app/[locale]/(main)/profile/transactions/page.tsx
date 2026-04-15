@@ -2,8 +2,8 @@ import Transactions from "@/features/transactions/components/transactions/Transa
 import { transactionsService } from "@/features/transactions/services/transactions";
 import { fiatWithdrawService } from "@/features/wallet/services/fiat-withdraw";
 import { fiatDepositService } from "@/features/wallet/services/fiat-deposit";
-import { getDateFromBasedOnDay } from "@/app/[locale]/(main)/profile/utils/get-date-from-based-on-day";
-import { getTransactionFilterItems } from "@/app/[locale]/(main)/profile/transactions/utils/get-transaction-filter-items";
+import { getDateFromBasedOnDay } from "@/features/profile/lib/get-date-from-based-on-day";
+import { getTransactionFilterItems } from "@/features/profile/lib/get-transaction-filter-items";
 import { TransactionTypeEnum } from "@/types/enums/transaction-type";
 import { TransactionStatusEnum } from "@/types/enums/transaction-status";
 import { ITransaction } from "@/types/transaction";

@@ -4,7 +4,7 @@ import { FC } from "react";
 import { IDialogProps } from "@/types/dialog-props";
 import ContentDrawer from "@/features/wallet/components/wallet-drawer/ContentDrawer";
 import FiatDepositContent from "@/features/wallet/modules/FiatDepositContent";
-import DepositBonuses from "@/features/wallet/components/deposit-bonuses";
+import DepositBonuses from "@/features/wallet/components/deposit-bonuses/DepositBonuses";
 
 const FiatDepositDrawer: FC<IDialogProps> = (props) => {
   return (

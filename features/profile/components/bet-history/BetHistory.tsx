@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FC } from "react";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
+import { IFilterItem } from "@/features/profile/types/filter-item";
 import { IBetHistory } from "@/types/bet-history";
 import { formatDate } from "@/lib/format-date";
 import DataTable from "@/components/ui/data-table/DataTable";

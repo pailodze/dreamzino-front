@@ -1,3 +1,3 @@
-import { ITelegramWidget } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/interfaces/telegram-widget";
+import { ITelegramWidget } from "@/features/auth/types/base-auth-dialog/telegram-widget";
 
 export type TelegramWindowType = Window & ITelegramWidget;

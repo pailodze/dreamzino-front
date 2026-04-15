@@ -6,7 +6,7 @@ import NetworkDropdown from "@/features/wallet/components/NetworkDropdown";
 import useWalletStore from "@/features/wallet/stores/wallet";
 import {
     useLazyCryptoAddressGenerationHook
-} from "@/features/wallet/hooks/use-wallet-hook/use-lazy-crypto-address-generation-hook";
+} from "@/features/wallet/hooks/use-lazy-crypto-address-generation";
 import DepositAddressInput from "@/features/wallet/modules/DepositAddressInput";
 import {copyString} from "@/lib/copy-string";
 import {CryptoNamesEnum} from "@/types/enums/crypto-names";

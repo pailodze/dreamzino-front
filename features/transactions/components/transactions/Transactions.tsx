@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FC } from "react";
-import { IFilterItem } from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
+import { IFilterItem } from "@/features/profile/types/filter-item";
 import { ITransaction } from "@/types/transaction";
 import { toKebabCase } from "@/lib/to-kebab-case";
 import { formatCurrency } from "@/lib/format-currency";

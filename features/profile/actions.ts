@@ -3,8 +3,8 @@
 import { userService } from "@/features/profile/services/user";
 import { transactionsService } from "@/features/transactions/services/transactions";
 import { tournamentsService } from "@/features/tournaments/services/tournaments";
-import { IKycIdCardPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-id-card-payload";
-import { IKycPassportPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-passport-payload";
+import { IKycIdCardPayload } from "@/features/dialogs/types/kyc-verification-dialog/kyc-id-card-payload";
+import { IKycPassportPayload } from "@/features/dialogs/types/kyc-verification-dialog/kyc-passport-payload";
 
 export const redeemBonusCode = async (bonusCode: string) => {
   const res = await userService.redeemBonusCode(bonusCode);

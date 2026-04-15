@@ -6,7 +6,7 @@ import { cookies } from "next/headers";
 import { redirect, RedirectType } from "next/navigation";
 import { getCookieName } from "@/lib/get-cookie-name";
 import { OAuthEnum } from "@/features/auth/enums/base-auth-dialog/oauth";
-import { OAuthPayloadMap } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/oauth-payload-map";
+import { OAuthPayloadMap } from "@/features/auth/types/base-auth-dialog/oauth-payload-map";
 
 export const signIn = async (data: {
   username: string;

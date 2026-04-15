@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Controller } from "react-hook-form";
 import QrCode from "@/features/dialogs/components/two-factor-authentication-dialog/QrCode";
-import { useTwoFactorAuthentication } from "@/features/dialogs/components/two-factor-authentication-dialog/use-two-factor-authentication-hook";
+import { useTwoFactorAuthentication } from "@/features/dialogs/components/two-factor-authentication-dialog/use-two-factor-authentication";
 import { useOtpForm } from "@/features/dialogs/hooks/two-factor-authentication-dialog/use-otp-form";
 import ComponentContainer from "@/components/ui/component-container";
 import CopyIcon from "@/components/ui/icons/CopyIcon";

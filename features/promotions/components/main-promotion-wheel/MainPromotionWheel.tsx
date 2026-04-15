@@ -8,7 +8,7 @@ import { IUser } from "@/types/user";
 import { DialogsEnum } from "@/types/dialogs";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { useRouter } from "next/navigation";
-import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies/use-crypto-currencies";
+import { useCryptoCurrencies } from "@/features/wallet/hooks/use-crypto-currencies";
 import { useTranslations } from "next-intl";
 
 interface Props {

@@ -7,12 +7,12 @@ import Image from "next/image";
 import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
-import { WHEEL_SPIN_PRIZES_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-prizes-constant/wheel-spin-prizes";
-import { WHEEL_SPIN_BLOCKS_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-blocks-constant/wheel-spin-blocks";
-import { useWheelSpin } from "@/features/dialogs/hooks/wheel-spin-dialog/use-wheel-spin-hook/use-wheel-spin";
+import { WHEEL_SPIN_PRIZES_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-prizes";
+import { WHEEL_SPIN_BLOCKS_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-blocks";
+import { useWheelSpin } from "@/features/dialogs/hooks/wheel-spin-dialog/use-wheel-spin";
 import Button from "@/components/ui/button/Button";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
-import { WHEEL_SPIN_BUTTONS_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-buttons-constant/wheel-spin-buttons";
+import { WHEEL_SPIN_BUTTONS_CONSTANT } from "@/features/dialogs/constants/wheel-spin-dialog/wheel-spin-buttons";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import {useTranslations} from "next-intl";
 

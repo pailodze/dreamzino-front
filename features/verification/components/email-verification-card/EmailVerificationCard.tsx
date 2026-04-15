@@ -3,7 +3,7 @@
 import { FC } from "react";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
-import SecurityOptionCard from "@/app/[locale]/(main)/profile/security/components/SecurityOptionCard";
+import SecurityOptionCard from "@/features/profile/components/security/SecurityOptionCard";
 import SecurityVerifyEmailIcon from "@/components/ui/icons/SecurityVerifyEmailIcon";
 import VerificationSuccessfulIcon from "@/components/ui/icons/VerificationSuccessfulIcon";
 import { useTranslations } from "next-intl";

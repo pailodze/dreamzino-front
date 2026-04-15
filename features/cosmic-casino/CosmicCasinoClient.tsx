@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback, type ReactElement } from "react";
-import type { Level, Dimensions } from "./types/cosmic-casino.types";
+import type { Level, Dimensions } from "./types/cosmic-casino";
 import { NODE_GAP, PAD_TOP, WHEEL_PRIZES, MEGA_WHEEL_PRIZES, JACKPOT_INDEX } from "./constants";
 import { COSMIC_ANIMATIONS } from "./styles/cosmic-animations";
 import { useCosmicJourney } from "./hooks/use-cosmic-journey";

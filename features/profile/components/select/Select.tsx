@@ -4,11 +4,11 @@ import {Dispatch, FC, SetStateAction} from "react";
 import clsx from "clsx";
 import Heading from "@/components/ui/heading/Heading";
 import {HeadingTypeEnum} from "@/components/ui/heading/types/enums/heading-type";
-import {IFilterItem} from "@/app/[locale]/(main)/profile/types/interfaces/filter-item";
+import {IFilterItem} from "@/features/profile/types/filter-item";
 import Image from "next/image";
 import {useTranslations} from "next-intl";
 import {useSelect} from "@/features/profile/hooks/select/use-select";
-import SelectedItem from "./components/SelectedItem";
+import SelectedItem from "./SelectedItem";
 import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
 
 type Props = IFilterItem & {

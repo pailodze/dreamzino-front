@@ -7,7 +7,7 @@ import clsx from "clsx";
 import {getActiveBonusesForLevel, RANKS} from "@/features/vip-club/constants/vip-bonuses";
 import {IData} from "@/types/api";
 import WagerMoreButton
-    from "@/features/vip-club/components/vip-me/components/WagerMoreButton";
+    from "@/features/vip-club/components/vip-me/WagerMoreButton";
 import Image from "next/image";
 import {useTranslations} from "next-intl";
 

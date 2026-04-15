@@ -1,6 +1,6 @@
-import BuyCryptoInfoItem from "@/features/wallet/modules/buy-crypto/BuyCryptoContent/components/BuyCryptoInfo/components/BuyCryptoInfoItem";
+import BuyCryptoInfoItem from "@/features/wallet/modules/BuyCryptoInfoItem";
 import BuyCryptoCardPaymentInfo
-  from "@/features/wallet/modules/buy-crypto/BuyCryptoContent/components/BuyCryptoInfo/components/BuyCryptoCardPaymentInfo";
+  from "@/features/wallet/modules/BuyCryptoCardPaymentInfo";
 import {useTranslations} from "next-intl";
 
 

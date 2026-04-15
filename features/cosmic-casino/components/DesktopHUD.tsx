@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { Level } from "../types/cosmic-casino.types";
+import type { Level } from "../types/cosmic-casino";
 
 interface Props {
   sortedLevels: Level[];

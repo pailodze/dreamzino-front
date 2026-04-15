@@ -21,7 +21,7 @@ import {IWheelSpinWin} from "@/types/wheel-spin-win";
 import {IUserWithdrawalFunds} from "@/types/user-withdrawal-funds";
 import {
   IRequestWithdrawForm
-} from "@/features/wallet/hooks/use-wallet-hook/use-withdraw-hook";
+} from "@/features/wallet/hooks/use-withdraw";
 import {generateUUID} from "@/lib/generate-uuid";
 import {setCookie} from "cookies-next";
 import {AFFILIATE_PARAM_KEYS} from "@/features/affiliate/affiliate-provider/constants/affiliate-keys";
@@ -33,15 +33,15 @@ import {WagerTypeEnum} from "@/types/enums/wager-type";
 import {OAuthEnum} from "@/features/auth/enums/base-auth-dialog/oauth";
 import {
   OAuthPayloadMap
-} from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/oauth-payload-map";
+} from "@/features/auth/types/base-auth-dialog/oauth-payload-map";
 import { IUserFreespin } from "@/types/user-freespin";
 import { IWheelFreespinHistory } from "@/types/wheel-freespin-history";
 import { DateFilterEnum } from "@/types/enums/date-filter";
 import { ISelfValidateResponse } from "@/types/self-validate-response";
-import { IKycStatus } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-status";
-import { IKycIdCardPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-id-card-payload";
-import { IKycPassportPayload } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-passport-payload";
-import { ISonioSessionResponse } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/sonio-session-response";
+import { IKycStatus } from "@/features/dialogs/types/kyc-verification-dialog/kyc-status";
+import { IKycIdCardPayload } from "@/features/dialogs/types/kyc-verification-dialog/kyc-id-card-payload";
+import { IKycPassportPayload } from "@/features/dialogs/types/kyc-verification-dialog/kyc-passport-payload";
+import { ISonioSessionResponse } from "@/features/dialogs/types/kyc-verification-dialog/sonio-session-response";
 import { IUserGamesStatus } from "@/types/user-games-status";
 import {IChangePasswordForm} from "@/types/change-password-form";
 import {ITicketStatus} from "@/types/ticket-status";

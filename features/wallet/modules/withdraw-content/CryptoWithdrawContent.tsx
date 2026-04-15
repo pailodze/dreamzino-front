@@ -1,6 +1,6 @@
 "use client";
 import { FC } from "react";
-import { useWithdraw } from "@/features/wallet/hooks/use-wallet-hook/use-withdraw-hook";
+import { useWithdraw } from "@/features/wallet/hooks/use-withdraw";
 import Button from "@/components/ui/button/Button";
 import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import WithdrawCredentials from "@/features/wallet/modules/WithdrawCredentials";

@@ -3,7 +3,7 @@
 import VipCard from "./VipCard";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
-import { BONUS_DETAILS } from "./bonusDetailsData";
+import { BONUS_DETAILS } from "./bonus-details-data";
 import { useTranslations } from "next-intl";
 
 const vipCardsData = [

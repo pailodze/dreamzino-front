@@ -1,10 +1,10 @@
 import {Suspense} from "react";
 import {userService} from "@/features/profile/services/user";
 import UserInfo from "@/features/profile/components/UserInfo";
-import LogoutButton from "./components/LogoutButton";
-import ProfileVipSection from "./components/ProfileVipSection";
-import ProfilePromoSection from "./components/ProfilePromoSection";
-import ProfileFreespinsSection from "./components/ProfileFreespinsSection";
+import LogoutButton from "@/features/profile/components/dashboard/LogoutButton";
+import ProfileVipSection from "@/features/profile/components/dashboard/ProfileVipSection";
+import ProfilePromoSection from "@/features/profile/components/dashboard/ProfilePromoSection";
+import ProfileFreespinsSection from "@/features/profile/components/dashboard/ProfileFreespinsSection";
 
 const SectionSkeleton = () => (
     <div className="rounded-[16px] bg-elevation p-5 animate-pulse">

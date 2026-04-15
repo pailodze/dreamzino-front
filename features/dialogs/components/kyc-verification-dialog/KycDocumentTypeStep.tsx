@@ -1,7 +1,7 @@
 "use client";
 
 import { FC, useState } from "react";
-import { KycDocumentType } from "@/features/dialogs/types/kyc-verification-dialog/types/kyc-document-type";
+import { KycDocumentType } from "@/features/dialogs/types/kyc-verification-dialog/kyc-document-type";
 import { Button } from "@heroui/button";
 import PassportIcon from "@/components/ui/icons/PassportIcon";
 import IdCardIcon from "@/components/ui/icons/IdCardIcon";

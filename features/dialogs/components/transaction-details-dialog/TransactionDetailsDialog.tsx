@@ -4,7 +4,7 @@ import { FC } from "react";
 import Dialog from "@/features/dialogs/components/Dialog";
 import {
   useTransactionDetails
-} from "@/features/dialogs/hooks/transaction-details-dialog/user-transaction-details-hook/use-transaction-details-hook";
+} from "@/features/dialogs/hooks/transaction-details-dialog/use-transaction-details";
 import TransactionDetailsHeader
   from "@/features/dialogs/components/transaction-details-dialog/TransactionDetailsHeader";
 import TransactionDetailsProgress

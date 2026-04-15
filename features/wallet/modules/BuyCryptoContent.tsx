@@ -5,8 +5,8 @@ import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typog
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import Button from "@/components/ui/button/Button";
 import ChangellyIcon from "@/components/ui/icons/ChangellyIcon";
-import BuyCryptoInfo from "@/features/wallet/modules/buy-crypto/BuyCryptoContent/components/BuyCryptoInfo";
-import { useBuyCrypto } from "@/features/wallet/modules/buy-crypto/BuyCryptoContent/hooks/use-buy-crypto-hook/use-buy-crypto";
+import BuyCryptoInfo from "@/features/wallet/modules/BuyCryptoInfo";
+import { useBuyCrypto } from "@/features/wallet/modules/use-buy-crypto/use-buy-crypto";
 import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
 import { useViewport } from "@/hooks/use-viewport";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";

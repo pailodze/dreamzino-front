@@ -1,6 +1,6 @@
 import { FC, ReactNode } from "react";
 import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
-import { HEADING_TYPE_CONFIG } from "@/components/ui/heading/constants/heading-type-classname.constants";
+import { HEADING_TYPE_CONFIG } from "@/components/ui/heading/constants/heading-type-classname";
 import { HeadingType } from "@/components/ui/heading/types/heading-type";
 
 interface Props {

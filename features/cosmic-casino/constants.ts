@@ -1,4 +1,4 @@
-import type { Level, Prize, IconType } from "../types/cosmic-casino.types";
+import type { Level, Prize, IconType } from "./types/cosmic-casino";
 import type { IVerificationRewardStep, VerificationEventType } from "@/types/verification-reward-step";
 import type { IJourney, IJourneyStep } from "@/types/journey";
 

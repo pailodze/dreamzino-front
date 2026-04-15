@@ -4,7 +4,7 @@ import { FC, PropsWithChildren } from "react";
 import {
   OAuthContext,
   useOauthProviderValue,
-} from "@/features/auth/components/base-auth-dialog/use-oauth-provider-value-hook";
+} from "@/features/auth/components/base-auth-dialog/use-oauth-provider-value";
 
 const OAuthProvider: FC<PropsWithChildren> = (props) => {
   const value = useOauthProviderValue();

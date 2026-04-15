@@ -1,7 +1,7 @@
 "use client";
 import { FC, useEffect, useRef } from "react";
 import CryptosSection from "@/features/wallet/components/cryptos-section/CryptosSection";
-import { useWallet } from "@/features/wallet/hooks/use-wallet-hook/use-wallet-hook";
+import { useWallet } from "@/features/wallet/hooks/use-wallet";
 import Dialog from "@/features/dialogs/components/Dialog";
 import Drawer from "@/features/dialogs/components/drawers/Drawer";
 import { IDialogProps } from "@/types/dialog-props";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement, MutableRefObject } from "react";
-import type { Level, IconType } from "../types/cosmic-casino.types";
+import type { Level, IconType } from "../types/cosmic-casino";
 import { getSides, PAD_TOP, NODE_GAP } from '@/features/cosmic-casino/constants';
 import CosmicIcon from "./CosmicIcon";
 

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { staticPagesService } from "@/features/docs/services/static-pages";
-import DocContent from "./components/DocContent";
+import DocContent from "@/features/docs/components/DocContent";
 
 interface SingleDocPageProps {
   params: Promise<{

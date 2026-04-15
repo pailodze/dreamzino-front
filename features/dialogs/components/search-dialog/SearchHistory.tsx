@@ -1,6 +1,6 @@
 "use client";
 import SearchDropdownSection from "@/features/dialogs/components/search-dialog/SearchDropdownSection";
-import { useSearchHistory } from "@/features/dialogs/components/search-dialog/use-search-history-hook";
+import { useSearchHistory } from "@/features/dialogs/components/search-dialog/use-search-history";
 import SearchHistoryItem from "@/features/dialogs/components/search-dialog/SearchHistoryItem";
 import ClearSearch from "@/features/dialogs/components/search-dialog/ClearSearch";
 import useSearchStore from "@/features/search/stores";

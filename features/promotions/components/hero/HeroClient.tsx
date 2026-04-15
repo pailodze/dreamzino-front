@@ -14,7 +14,7 @@ import SlotCashbackCarouselItem from "./SlotCashbackCarouselItem";
 import VerificationBonusCarouselItem from "./VerificationBonusCarouselItem";
 import ImageBanner from "./ImageBanner";
 import JourneyBanner from "@/features/promotions/components/journey-banner/JourneyBanner";
-import DotButton from "@/components/ui/do-button-props/DoButtonProps";
+import DotButton from "@/components/ui/dot-button/DotButton";
 import { Skeleton } from "@heroui/skeleton";
 import MainPromotionSliderItem from "./MainPromotionSliderItem";
 import CashbackPromotionCard from "./CashbackPromotionCard";

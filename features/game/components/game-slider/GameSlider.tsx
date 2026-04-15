@@ -11,7 +11,7 @@ import GameSkeleton from "@/features/game/components/game-skeleton/GameSkeleton"
 import useSWR from "swr";
 import { baseFetch } from "@/lib/base-fetch";
 import queryString from "query-string";
-import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform-hook";
+import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform";
 import { Link } from "@/i18n/navigation";
 
 
@@ -35,7 +35,7 @@ interface Props {
     onFavoriteToggle?: (slug: string, isFavorite: boolean) => void;
 }
 
-const GamesSlider: FC<Props> = (props) => {
+const GameSlider: FC<Props> = (props) => {
     const shouldFetch = props.shouldFetch ?? true;
     const { platformSupport } = useGamePlatform();
     const [isInView, setIsInView] = useState(!props.withObserver);
@@ -178,4 +178,4 @@ const GamesSlider: FC<Props> = (props) => {
     );
 };
 
-export default GamesSlider;
+export default GameSlider;

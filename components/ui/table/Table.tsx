@@ -10,32 +10,23 @@ import {
 } from "@heroui/table";
 import { TYPOGRAPHY_TYPE_CLASSNAME_CONSTANT } from "@/components/ui/typography/constants/typography-map";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
-import { HEADING_TYPE_CONFIG } from "@/components/ui/heading/constants/heading-type-classname.constants";
+import { HEADING_TYPE_CONFIG } from "@/components/ui/heading/constants/heading-type-classname";
 import { HeadingTypeEnum } from "@/components/ui/heading/types/enums/heading-type";
 import { IColumn } from "@/components/ui/table/types/interfaces/column";
-import LoadMoreButton from "@/components/ui/table/components/LoadMoreButton";
 import { generateUUID } from "@/lib/generate-uuid";
 import clsx from "clsx";
 import EmptyContent from "@/components/ui/table/components/EmptyContent";
-import {Dispatch, SetStateAction} from "react";
 import {useTranslations} from "next-intl";
 
 interface Props<T extends Record<string, any>> {
   columns: IColumn<T>[];
   rows: T[];
-  shouldHavePagination?: boolean;
-  hasNextPage?: boolean;
   onRowClick?: (item: T) => void;
   rowClassName?: string;
   className?: string;
-  shouldReflectSizeChangeInQueryParams?: boolean;
-  filters?: { [key: string]: string };
-  setFilters?: Dispatch<SetStateAction<{ [key: string]: string }>>;
 }
 
 const Table = <T extends Record<string, any>>(props: Props<T>) => {
-  const shouldReflectSizeChangeInQueryParams =
-    props.shouldReflectSizeChangeInQueryParams ?? true;
   const onRowClick = (item: T) => {
     props.onRowClick?.(item);
   };
@@ -83,15 +74,6 @@ const Table = <T extends Record<string, any>>(props: Props<T>) => {
           )}
         </TableBody>
       </HeroUITable>
-      {props.shouldHavePagination && props.hasNextPage && (
-        <LoadMoreButton
-          shouldReflectChangesInQueryParams={
-            shouldReflectSizeChangeInQueryParams
-          }
-          filters={props.filters}
-          setFilters={props.setFilters}
-        />
-      )}
     </div>
   );
 };

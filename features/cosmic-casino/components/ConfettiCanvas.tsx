@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, type ReactElement } from "react";
-import type { ConfettiParticle } from "../types/cosmic-casino.types";
+import type { ConfettiParticle } from "../types/cosmic-casino";
 
 export default function ConfettiCanvas(): ReactElement {
   const ref = useRef<HTMLCanvasElement | null>(null);

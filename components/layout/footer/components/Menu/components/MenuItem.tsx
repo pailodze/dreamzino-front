@@ -1,6 +1,6 @@
 import { IMenuItem } from "@/components/layout/footer/components/Menu/types/interfaces/menu-item";
 import { FC } from "react";
-import SubMenu from "@/components/layout/footer/components/Menu/components/SubMenuItem/SubMenu";
+import SubMenu from "@/components/layout/footer/components/Menu/components/SubMenu/SubMenu";
 
 interface Props {
   item: IMenuItem;

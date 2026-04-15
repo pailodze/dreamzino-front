@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { CharacterPlaceholderProps } from "../types/cosmic-casino.types";
+import type { CharacterPlaceholderProps } from "../types/cosmic-casino";
 import { CHARACTER_IMG } from '@/features/cosmic-casino/constants';
 
 export default function CharacterPlaceholder({ size = 120, style = {} }: CharacterPlaceholderProps): ReactElement {

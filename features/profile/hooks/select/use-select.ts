@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { SelectItemProps } from "@heroui/select";
-import { ISelectItem } from "@/app/[locale]/(main)/profile/types/interfaces/select-item";
+import { ISelectItem } from "@/features/profile/types/select-item";
 import { Dispatch, SetStateAction } from "react";
 
 export const useSelect = (

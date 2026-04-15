@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { Level, Bonuses } from "../types/cosmic-casino.types";
+import type { Level, Bonuses } from "../types/cosmic-casino";
 import ConfettiCanvas from "./ConfettiCanvas";
 
 interface Props {

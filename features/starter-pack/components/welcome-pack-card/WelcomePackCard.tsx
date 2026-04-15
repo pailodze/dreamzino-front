@@ -1,12 +1,12 @@
 import React, {FC} from "react";
 import WelcomePackCardImage
-  from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardImage";
+  from "@/features/starter-pack/components/welcome-pack-card/WelcomePackCardImage";
 import WelcomePackCardBonusImage
-  from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardBonusImage";
+  from "@/features/starter-pack/components/welcome-pack-card/WelcomePackCardBonusImage";
 import WelcomePackCardTitle
-  from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardTitle";
+  from "@/features/starter-pack/components/welcome-pack-card/WelcomePackCardTitle";
 import WelcomePackCardButton
-  from "@/app/[locale]/(main)/welcome-pack/components/WelcomePackCard/components/WelcomePackCardButton";
+  from "@/features/starter-pack/components/welcome-pack-card/WelcomePackCardButton";
 import {userService} from "@/features/profile/services/user";
 
 interface Props {

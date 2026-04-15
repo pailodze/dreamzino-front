@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { Level, Bonuses, BonusDisplay } from "../types/cosmic-casino.types";
+import type { Level, Bonuses, BonusDisplay } from "../types/cosmic-casino";
 
 interface Props {
   freeSpins: number;

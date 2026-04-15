@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ITotpForm } from "@/features/dialogs/components/two-factor-authentication-dialog/OtpForm/types/interfaces/totp-form";
+import { ITotpForm } from "@/features/dialogs/types/two-factor-authentication-dialog/totp-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { otpFormValidationSchema } from "@/features/dialogs/validations/two-factor-authentication-dialog/otp-form";
 import { setTotp } from "@/features/auth/actions";

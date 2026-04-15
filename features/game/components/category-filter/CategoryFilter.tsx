@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react'
-import CategoryFilterItem from './components/CategoryFilterItem'
+import CategoryFilterItem from './CategoryFilterItem'
 import { IGameCategory } from '@/types/game-category';
 import { useSlotsStore } from '@/features/game/stores';
 import useAuthStore from '@/store/auth';

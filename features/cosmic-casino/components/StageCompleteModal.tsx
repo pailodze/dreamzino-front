@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import Link from "next/link";
-import type { Level, StageCompleteModalProps } from "../types/cosmic-casino.types";
+import type { Level, StageCompleteModalProps } from "../types/cosmic-casino";
 
 export default function StageCompleteModal({ levelId, levels, freespinGameSlug, freespinsUsed, onClose }: StageCompleteModalProps): ReactElement {
   const currentLevel = levels.find((l: Level) => l.id === levelId);

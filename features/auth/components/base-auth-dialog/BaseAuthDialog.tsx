@@ -1,6 +1,6 @@
 import { FC, ReactNode } from "react";
 import { Modal, ModalBody, ModalContent } from "@heroui/modal";
-import Header from "@/features/auth/components/base-auth-dialog/Header";
+import BaseAuthDialogHeader from "@/features/auth/components/base-auth-dialog/BaseAuthDialogHeader";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { useTranslations } from "next-intl";
 
@@ -35,7 +35,7 @@ const BaseAuthDialog: FC<Props> = (props) => {
             </div>
             <div className="p-4 md:p-5 h-full w-full flex justify-between flex-col md:gap-0 gap-6">
               <div className="flex flex-col w-full items-center justify-center gap-5 md:gap-6">
-                <Header
+                <BaseAuthDialogHeader
                   title={t(props.title)}
                   dialogId={props.id}
                 />

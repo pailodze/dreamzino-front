@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { NavItem } from "../types/cosmic-casino.types";
+import type { NavItem } from "../types/cosmic-casino";
 
 export default function MobileBottomNav(): ReactElement {
   return (

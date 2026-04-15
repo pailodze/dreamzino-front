@@ -1,7 +1,7 @@
 import { FC, useState } from "react";
 import { IDialogProps } from "@/types/dialog-props";
 import { useForm } from "react-hook-form";
-import { IForgotPasswordForm } from "@/features/auth/components/forgot-password-dialog/types/interfaces/forgot-password-form";
+import { IForgotPasswordForm } from "@/features/auth/types/forgot-password-dialog/forgot-password-form";
 import { userService } from "@/features/profile/services/user";
 import { addToast } from "@heroui/toast";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";

@@ -3,8 +3,8 @@
 import { FC } from "react";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
-import { IKycStatus } from "@/features/dialogs/types/kyc-verification-dialog/interfaces/kyc-status";
-import SecurityOptionCard from "@/app/[locale]/(main)/profile/security/components/SecurityOptionCard";
+import { IKycStatus } from "@/features/dialogs/types/kyc-verification-dialog/kyc-status";
+import SecurityOptionCard from "@/features/profile/components/security/SecurityOptionCard";
 import ProfileIcon from "@/components/ui/icons/ProfileIcon";
 import VerificationPendingIcon from "@/components/ui/icons/VerificationPendingIcon";
 import VerificationSuccessfulIcon from "@/components/ui/icons/VerificationSuccessfulIcon";

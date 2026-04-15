@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement, MouseEvent } from "react";
-import type { Level } from "../types/cosmic-casino.types";
+import type { Level } from "../types/cosmic-casino";
 import CosmicIcon from "./CosmicIcon";
 
 interface Props {

@@ -1,5 +1,5 @@
 import { OAuthEnum } from "@/features/auth/enums/base-auth-dialog/oauth";
-import { ITelegramAuthResponse } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/interfaces/telegram-auth-response";
+import { ITelegramAuthResponse } from "@/features/auth/types/base-auth-dialog/telegram-auth-response";
 
 export type OAuthPayloadMap = {
   [OAuthEnum.Telegram]: ITelegramAuthResponse;

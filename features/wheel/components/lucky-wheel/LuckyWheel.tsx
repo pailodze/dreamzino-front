@@ -6,7 +6,7 @@ import { Skeleton } from "@heroui/skeleton";
 // Dynamically import the heavy @lucky-canvas/react library
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error - @lucky-canvas/react lacks proper TypeScript definitions
-const LuckyWheelComponent = dynamic(
+const LuckyWheel = dynamic(
   () => import("@lucky-canvas/react").then((mod) => mod.LuckyWheel),
   {
     ssr: false,
@@ -18,4 +18,4 @@ const LuckyWheelComponent = dynamic(
   }
 );
 
-export default LuckyWheelComponent;
+export default LuckyWheel;

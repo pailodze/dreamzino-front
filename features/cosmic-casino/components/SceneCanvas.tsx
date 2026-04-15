@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect, type ReactElement } from "react";
-import type { SceneCanvasProps, SceneState, AnimColor, Star, DustParticle, NodePosition } from "../types/cosmic-casino.types";
+import type { SceneCanvasProps, SceneState, AnimColor, Star, DustParticle, NodePosition } from "../types/cosmic-casino";
 import { getSides, NODE_GAP, PAD_TOP, islandImages, allIslandsReady, ISLAND_MAP as DEFAULT_ISLAND_MAP } from '@/features/cosmic-casino/constants';
 
 export default function SceneCanvas({ scrollElRef, width, height, onNodePositions, levels, islandElsRef, completingId, completingStartRef, allComplete, islandMap, backgroundGradient }: SceneCanvasProps): ReactElement {

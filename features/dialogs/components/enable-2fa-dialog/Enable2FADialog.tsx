@@ -5,8 +5,8 @@ import {Button} from '@heroui/button';
 import {useDialog} from '@/features/dialogs/hooks/use-dialog';
 import {
     useTwoFactorAuthentication
-} from '@/features/dialogs/components/two-factor-authentication-dialog/use-two-factor-authentication-hook';
-import ComponentContainer from '../../ComponentContainer';
+} from '@/features/dialogs/components/two-factor-authentication-dialog/use-two-factor-authentication';
+import ComponentContainer from '@/components/ui/component-container/ComponentContainer';
 import QrCodeSection from './QrCodeSection';
 import SecretCodeDisplay from './SecretCodeDisplay';
 import TotpCodeForm from './TotpCodeForm';

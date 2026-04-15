@@ -1,0 +1,43 @@
+import React, { FC } from "react";
+import GameHeadingWithImage from "@/features/game/components/game-info/GameHeadingWithImage";
+import { ITag } from "@/types/tag";
+import GameTags from "@/features/game/components/game-info/GameTags";
+import Typography from "@/components/ui/typography/Typography";
+import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
+import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
+
+interface Props {
+  gameOriginalImageSrc: string;
+  gameImageSrc: string;
+  gameName: string;
+  gameProviderName: string;
+  gameTags: ITag[];
+  gameDescription: string;
+  gameProviderSlug: string;
+}
+
+const GameInfo: FC<Props> = (props) => {
+  return (
+    <div className="bg-surface-contrast-black-40 rounded-2xl px-4 p-6 lg:px-6 flex flex-col gap-4 md:gap-6 lg:gap-4">
+      <div className="flex justify-between flex-col lg:flex-row lg:pb-5 lg:border-b border-stroke-light">
+        <GameHeadingWithImage
+          gameProviderName={props.gameProviderName}
+          gameName={props.gameName}
+          gameOriginalImageSrc={props.gameOriginalImageSrc}
+          gameImageSrc={props.gameImageSrc}
+          gameProviderSlug={props.gameProviderSlug}
+        />
+        <GameTags gameTags={props.gameTags} />
+      </div>
+      <Typography
+        className="!text-text-secondary"
+        type={TypographyTypeEnum.BodyThreeRegular}
+        htmlTag={TypographyHtmlTagEnum.Paragraph}
+      >
+        {props.gameDescription}
+      </Typography>
+    </div>
+  );
+};
+
+export default GameInfo;

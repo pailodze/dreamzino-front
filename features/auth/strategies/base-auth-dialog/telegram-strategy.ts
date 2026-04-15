@@ -1,8 +1,8 @@
 import { OAUTH_SCRIPT_MAP } from "@/features/auth/components/base-auth-dialog/oauth-script-map";
 import { OAuthEnum } from "@/features/auth/enums/base-auth-dialog/oauth";
-import { TelegramWindowType } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/telegram-window";
+import { TelegramWindowType } from "@/features/auth/types/base-auth-dialog/telegram-window";
 import { TELEGRAM_CONFIG } from "@/config";
-import { ITelegramAuthResponse } from "@/features/auth/components/base-auth-dialog/OAuthProvidersList/types/interfaces/telegram-auth-response";
+import { ITelegramAuthResponse } from "@/features/auth/types/base-auth-dialog/telegram-auth-response";
 
 export const telegramStrategy = () => {
   return new Promise((resolve, reject) => {

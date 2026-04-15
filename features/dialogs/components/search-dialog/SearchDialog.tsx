@@ -2,17 +2,17 @@
 import { FC, useEffect, useMemo, useState } from "react";
 import { IDialogProps } from "@/types/dialog-props";
 import { Modal, ModalContent } from "@heroui/modal";
-import Header from "@/features/dialogs/components/search-dialog/Header";
+import SearchDialogHeader from "@/features/dialogs/components/search-dialog/SearchDialogHeader";
 import SearchInput from "@/features/dialogs/components/search-dialog/SearchInput";
 import useSWR from "swr";
 import { baseFetch } from "@/lib/base-fetch";
 import { IGame } from "@/types/game";
 import GameCard from "@/features/game/components/game-card/GameCard";
-import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform-hook";
+import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform";
 import clsx from "clsx";
 import { AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { useSearchHistory } from "@/features/dialogs/components/search-dialog/use-search-history-hook";
+import { useSearchHistory } from "@/features/dialogs/components/search-dialog/use-search-history";
 import useSearchStore from "@/features/search/stores";
 import LoadMoreGamesButton from "@/components/common/load-more-games-button/LoadMoreGamesButton";
 import querystring from "query-string";
@@ -177,7 +177,7 @@ const SearchDialog: FC<IDialogProps> = (props) => {
           <div className="max-w-content w-full flex flex-col items-center gap-6">
             <div className="flex flex-col gap-3 md:gap-4 w-full">
               <div className="flex flex-col gap-4">
-                <Header dialogId={props.id} />
+                <SearchDialogHeader dialogId={props.id} />
                 <div className="relative">
                   <SearchInput />
                   <AnimatePresence>

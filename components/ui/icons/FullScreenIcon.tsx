@@ -1,7 +1,7 @@
 import { IIconProps } from "@/components/ui/icons/types/interfaces/icon-props";
 import { FC } from "react";
 
-const FullscrenIcon: FC<IIconProps> = (props) => {
+const FullScreenIcon: FC<IIconProps> = (props) => {
     return (
         <svg width="24" height="24" {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M17 3H21V7" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -15,4 +15,4 @@ const FullscrenIcon: FC<IIconProps> = (props) => {
     )
 }
 
-export default FullscrenIcon;
+export default FullScreenIcon;

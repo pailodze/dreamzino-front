@@ -1,6 +1,6 @@
 "use client";
 
-import { IData } from "@/types/data";
+import { IData } from "@/types/api";
 import { ILevel } from "@/types/level";
 import { useTranslations } from "next-intl";
 

@@ -4,7 +4,7 @@ import { useSlotsStore } from '@/features/game/stores';
 import queryString from "query-string";
 import { IGame } from "@/types/game";
 import useSWR from "swr";
-import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform-hook";
+import { useGamePlatform } from "@/features/game/hooks/use-game-platform/use-game-platform";
 import { baseFetch } from "@/lib/base-fetch";
 import GameCard from "@/features/game/components/game-card/GameCard";
 import GameSkeleton from "@/features/game/components/game-skeleton/GameSkeleton";

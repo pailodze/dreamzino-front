@@ -1,4 +1,4 @@
-import {IAffiliateKeys} from "@/features/affiliate/affiliate-provider/types/interfaces/affiliate-keys";
+import {IAffiliateKeys} from "@/features/affiliate/affiliate-provider/types/affiliate-keys";
 import {COOKIE_NAMES} from "@/config";
 
 export const AFFILIATE_PARAM_KEYS: { [key: string]: IAffiliateKeys } = {
