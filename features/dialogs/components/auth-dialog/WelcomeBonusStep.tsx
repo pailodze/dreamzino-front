@@ -5,20 +5,20 @@ import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 
-type BonusOption = "casino" | "sport" | "none";
+export type BonusOption = "casino" | "sport" | "none";
 
 interface Props {
   onNext: (bonus: BonusOption, promoCode: string) => void;
   onSwitchToLogin: () => void;
 }
 
-const CheckIcon = () => (
+export const CheckIcon = () => (
   <svg width="11" height="8" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M1 4L4 7L10 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 );
 
-const CasinoIcon = () => (
+export const CasinoIcon = () => (
   <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M7.13772 23.2484C11.0798 23.2484 14.2754 20.3896 14.2754 16.863C14.2754 13.3364 11.0798 10.4775 7.13772 10.4775C3.19567 10.4775 0 13.3364 0 16.863C0 20.3896 3.19567 23.2484 7.13772 23.2484Z" fill="#E6113C"/>
     <path d="M14.2754 16.863C14.2754 20.3901 11.0785 23.2485 7.13772 23.2485C3.19695 23.2485 0 20.3901 0 16.863C0.00315755 15.6626 0.3742 14.4919 1.06314 13.5088C1.04436 15.8601 1.63416 20.9948 7.13772 20.9948C12.1191 20.9948 13.4415 16.9682 13.7833 14.5342C14.1087 15.2675 14.2763 16.0609 14.2754 16.863Z" fill="black" fillOpacity="0.12549"/>
@@ -37,7 +37,7 @@ const CasinoIcon = () => (
   </svg>
 );
 
-const SportIcon = () => (
+export const SportIcon = () => (
   <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M10.6062 19.11C15.883 19.11 20.1607 14.8321 20.1607 9.55502C20.1607 4.27793 15.883 0 10.6062 0C5.32944 0 1.05176 4.27793 1.05176 9.55502C1.05176 14.8321 5.32944 19.11 10.6062 19.11Z" fill="#FF8D5C"/>
     <path d="M13.6976 0.511719C14.2744 2.20297 14.3658 4.02204 13.9613 5.76259C13.5569 7.50314 12.6728 9.09551 11.4093 10.3591C10.1458 11.6226 8.55352 12.5068 6.81307 12.9113C5.07262 13.3157 3.25365 13.2244 1.5625 12.6475C2.08779 14.1826 2.99526 15.5587 4.19941 16.6461C5.40355 17.7335 6.86471 18.4964 8.4452 18.8629C10.0257 19.2293 11.6735 19.1874 13.2333 18.7409C14.793 18.2944 16.2135 17.4581 17.3607 16.3108C18.5079 15.1635 19.3442 13.743 19.7906 12.1831C20.2371 10.6233 20.279 8.9754 19.9126 7.39482C19.5461 5.81424 18.7833 4.35299 17.6959 3.14878C16.6086 1.94457 15.2326 1.03704 13.6976 0.511719Z" fill="#FF774D"/>
