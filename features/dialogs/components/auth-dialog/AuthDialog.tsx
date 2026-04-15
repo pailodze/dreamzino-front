@@ -110,7 +110,7 @@ const AuthDialog: FC<Props> = (props) => {
         if (isSignUp && registrationStep === 1) {
             const res = await userService.validateRegistration({ email: data.email });
             if (!res.ok) {
-                setError("email", { message: res.message || "This email is already in use." });
+                setError("email", { message: res.message || t('emailAlreadyInUse') });
                 return;
             }
             setRegistrationStep(2);
@@ -222,6 +222,7 @@ const AuthDialog: FC<Props> = (props) => {
             shouldRenderHeader={!isSignUp}
             isDismissable={!isSignUp}
             isKeyboardDismissDisabled={isSignUp}
+            scrollBehavior="inside"
         >
             {isSignUp && (
                 <div className="flex flex-col gap-2">

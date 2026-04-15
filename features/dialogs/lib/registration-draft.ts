@@ -2,6 +2,14 @@ import { STORAGE_KEYS } from "@/config/storage-keys";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import type { BonusOption } from "@/features/dialogs/components/auth-dialog/WelcomeBonusStep";
 
+/**
+ * Shape of a persisted sign-up draft in localStorage.
+ *
+ * `values` includes the entire form state — including `password`. The product
+ * requirement is that a user can leave mid-flow and resume with nothing to
+ * retype. Any threat model assumes the origin isn't compromised by XSS; if
+ * that changes, this should move to a server-side keyed draft.
+ */
 export interface RegistrationDraft {
     values: IAuthForm;
     step: number;
@@ -10,7 +18,8 @@ export interface RegistrationDraft {
 }
 
 const KEY = STORAGE_KEYS.RegistrationDraft;
-const MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+/** Drafts older than this are evicted on load. */
+const MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7;
 
 export const saveRegistrationDraft = (draft: Omit<RegistrationDraft, "savedAt">) => {
     if (typeof window === "undefined") return;
