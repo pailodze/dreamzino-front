@@ -78,11 +78,13 @@ export const useAuth = (
                 const fullPhone = data.phone
                     ? `${data.phoneCountryCode ? (COUNTRY_DIAL_CODES.find(c => c.code === data.phoneCountryCode)?.dialCode ?? "") : ""}${data.phone}`
                     : undefined;
+                const gaClientId = gtag.getClientId();
                 res = await signUp({
                     email: data.email,
                     password: data.password,
                     nickname: data.nickname,
                     ...utmData,
+                    ...(gaClientId ? { gaClientId } : {}),
                     ...(referralCode ? { referralCode } : {}),
                     ...(promoCode ? { campaignToken: promoCode } : {}),
                     ...(inviteCode ? { inviteCode } : {}),
@@ -97,7 +99,7 @@ export const useAuth = (
                     ...(data.zipCode ? { zipCode: data.zipCode } : {}),
                     ...(data.gender ? { gender: data.gender } : {}),
                     ...(data.country ? { country: data.country } : {}),
-                    ...(data.currencyId ? { currencyId: data.currencyId } : {}),
+                    ...(data.currencyId ? { preferredCurrencyId: data.currencyId } : {}),
                 });
             }
 

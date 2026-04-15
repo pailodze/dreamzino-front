@@ -84,7 +84,7 @@ const AuthForm: FC<Props> = ({
                             onBlur={onBlur}
                             isInvalid={fieldState.invalid}
                             classNames={{
-                                base: "!p-0 w-full !m-0 !items-start",
+                                base: "!p-0 w-full !m-0 !items-center",
                                 wrapper: [
                                     "rounded-[4px] bg-card-mid",
                                     "before:border-1 before:border-secondary-stroke before:rounded-[4px]",
@@ -92,7 +92,6 @@ const AuthForm: FC<Props> = ({
                                     "w-[16px] h-[16px]",
                                     "group-data-[hover=true]:before:bg-card-light",
                                     "!text-white",
-                                    'mt-0.5'
                                 ],
                                 icon: "",
                             }}
