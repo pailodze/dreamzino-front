@@ -141,15 +141,13 @@ const AuthDialog: FC<Props> = (props) => {
     const isWelcomeBonusStep = isSignUp && registrationStep === 0;
     const isRegistrationStep2 = isSignUp && registrationStep === 2;
 
-    const dialogTitle = showLeaveConfirm
-        ? "Are you sure you want to leave?"
-        : isWelcomeBonusStep
-            ? "Choose Your Welcome Bonus"
-            : isSignUp
-                ? (isRegistrationStep2
-                    ? (resumedFromDraft ? "Finish Registering to Continue" : "Registration 2/2")
-                    : "Registration 1/2")
-                : t('signIn');
+    const dialogTitle = (() => {
+        if (showLeaveConfirm) return "Are you sure you want to leave?";
+        if (isWelcomeBonusStep) return "Choose Your Welcome Bonus";
+        if (!isSignUp) return t('signIn');
+        if (isRegistrationStep2) return resumedFromDraft ? "Finish Registering to Continue" : "Registration 2/2";
+        return "Registration 1/2";
+    })();
 
     const handleHeaderClose = () => {
         if (isSignUp && !showLeaveConfirm) {
@@ -215,7 +213,7 @@ const AuthDialog: FC<Props> = (props) => {
             isKeyboardDismissDisabled={isSignUp}
         >
             {isSignUp && (
-                <div className="flex flex-col gap-2 -mt-2">
+                <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             {showBackButton && (
