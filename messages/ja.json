@@ -395,7 +395,9 @@
     "win": "勝つ",
     "profit": "利益",
     "pay": "支払う",
-    "noBetsYet": "まだ賭けはありません"
+    "noBetsYet": "まだ賭けはありません",
+    "newSlots": "New Slots",
+    "miniGames": "Mini Games"
   },
   "casino": {
     "epicBitcoinEthereum": "ビットコインとイーサリアムの壮大なカジノの楽しみ！",
@@ -533,7 +535,11 @@
     "wheelFreespinsCaption": "100,000フリースピン！",
     "wheelSlotDescription": "スロットをプレイしてマルチプライヤーを上げよう。毎日大量の賭け条件なしFS",
     "spinNow": "今すぐ回す",
-    "signUp": "登録"
+    "signUp": "登録",
+    "todayOnly": "Today Only",
+    "newDepositTitle": "100% UP TO $1500",
+    "newDepositSubtitle": "Casino reload bonus +200 FS",
+    "play": "Play"
   },
   "footer": {
     "licenseText": "活気あふれる暗号通貨コミュニティが集う、ユニークな自動プラットフォームを体験してください。スロット、ライブカジノ、クラッシュゲーム、スポーツベッティングなど、幅広いゲームを取り揃えています。究極のゲームアドベンチャーがあなたを待っています！",
@@ -962,5 +968,35 @@
     "amlPolicy": "AMLポリシー",
     "termsAndConditions": "利用規約",
     "kycPolicy": "KYCポリシー"
+  },
+  "home": {
+    "popular": "Popular",
+    "newSlots": "New Slots",
+    "liveCasino": "Live Casino",
+    "miniGames": "Mini Games",
+    "bigWins": "Big Wins",
+    "tournaments": "Tournaments",
+    "viewAll": "View All",
+    "gamification": "Gamification",
+    "rewardsClub": "Rewards Club / Activities",
+    "gearUp": "Gear Up in the Store",
+    "shopNow": "Shop Now",
+    "hotPromo": "Hot Promo",
+    "sportsPromotions": "Sports Promotions",
+    "topMatches": "Top Matches",
+    "getBonus": "Get Bonus",
+    "more": "More",
+    "play": "Play",
+    "tabs": {
+      "providers": "Providers",
+      "popular": "Popular",
+      "favorite": "Favorite",
+      "bonusBuy": "Bonus Buy",
+      "jackpot": "Jackpot",
+      "liveRoulette": "Live Roulette",
+      "dropsAndWins": "Drops & Wins",
+      "megaways": "Megaways",
+      "liveBlackjack": "Live Blackjack"
+    }
   }
 }

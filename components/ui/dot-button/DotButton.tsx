@@ -12,14 +12,14 @@ const DotButton: FC<DotButtonProps> = (props) => {
             type="button"
             onClick={props.onClick}
             style={{
-                width: props.selected ? 16 : 8,
-                height: 8,
-                borderRadius: props.selected ? 10 : 9999,
-                backgroundColor: props.selected ? "#FBCE04" : "var(--icon-secondary)",
-                opacity: props.selected ? 1 : 0.4,
+                width: props.selected ? 10 : 8,
+                height: props.selected ? 10 : 8,
+                borderRadius: 9999,
+                backgroundColor: props.selected ? "#4666FF" : "#FFFFFF",
+                opacity: props.selected ? 1 : 0.3,
                 transition: "all 300ms ease",
                 transform: "translateZ(0)",
-                willChange: "width, opacity, background-color",
+                willChange: "width, height, opacity, background-color",
                 WebkitBackfaceVisibility: "hidden",
                 backfaceVisibility: "hidden",
             }}

@@ -395,7 +395,9 @@
     "win": "يفوز",
     "profit": "ربح",
     "pay": "يدفع",
-    "noBetsYet": "لم يتم وضع أي رهانات حتى الآن"
+    "noBetsYet": "لم يتم وضع أي رهانات حتى الآن",
+    "newSlots": "New Slots",
+    "miniGames": "Mini Games"
   },
   "casino": {
     "epicBitcoinEthereum": "متعة كازينو بيتكوين وإيثيريوم لا تُضاهى!",
@@ -533,7 +535,11 @@
     "wheelFreespinsCaption": "100,000 لفة مجانية!",
     "wheelSlotDescription": "العب السلوتات وارفع المضاعف. لفات مجانية بدون رهان كل يوم",
     "spinNow": "أدر الآن",
-    "signUp": "سجّل"
+    "signUp": "سجّل",
+    "todayOnly": "Today Only",
+    "newDepositTitle": "100% UP TO $1500",
+    "newDepositSubtitle": "Casino reload bonus +200 FS",
+    "play": "Play"
   },
   "footer": {
     "licenseText": "استمتع بتجربة منصة آلية فريدة من نوعها مع مجتمع نابض بالحياة من عشاق العملات الرقمية، تقدم تشكيلة واسعة من ألعاب السلوتس، والكازينو المباشر، وألعاب الإثارة، والمراهنات الرياضية. مغامرة الألعاب المثالية بانتظارك!",
@@ -962,5 +968,35 @@
     "amlPolicy": "سياسة مكافحة غسيل الأموال",
     "termsAndConditions": "الشروط والأحكام",
     "kycPolicy": "سياسة اعرف عميلك"
+  },
+  "home": {
+    "popular": "Popular",
+    "newSlots": "New Slots",
+    "liveCasino": "Live Casino",
+    "miniGames": "Mini Games",
+    "bigWins": "Big Wins",
+    "tournaments": "Tournaments",
+    "viewAll": "View All",
+    "gamification": "Gamification",
+    "rewardsClub": "Rewards Club / Activities",
+    "gearUp": "Gear Up in the Store",
+    "shopNow": "Shop Now",
+    "hotPromo": "Hot Promo",
+    "sportsPromotions": "Sports Promotions",
+    "topMatches": "Top Matches",
+    "getBonus": "Get Bonus",
+    "more": "More",
+    "play": "Play",
+    "tabs": {
+      "providers": "Providers",
+      "popular": "Popular",
+      "favorite": "Favorite",
+      "bonusBuy": "Bonus Buy",
+      "jackpot": "Jackpot",
+      "liveRoulette": "Live Roulette",
+      "dropsAndWins": "Drops & Wins",
+      "megaways": "Megaways",
+      "liveBlackjack": "Live Blackjack"
+    }
   }
 }

@@ -395,7 +395,9 @@
     "win": "赢",
     "profit": "利润",
     "pay": "支付",
-    "noBetsYet": "目前还没有人下注。"
+    "noBetsYet": "目前还没有人下注。",
+    "newSlots": "New Slots",
+    "miniGames": "Mini Games"
   },
   "casino": {
     "epicBitcoinEthereum": "超棒的比特币和以太坊赌场体验！",
@@ -533,7 +535,11 @@
     "wheelFreespinsCaption": "100,000次免费旋转！",
     "wheelSlotDescription": "玩老虎机并提高倍数。每天获得大量无流水免费旋转",
     "spinNow": "立即旋转",
-    "signUp": "注册"
+    "signUp": "注册",
+    "todayOnly": "Today Only",
+    "newDepositTitle": "100% UP TO $1500",
+    "newDepositSubtitle": "Casino reload bonus +200 FS",
+    "play": "Play"
   },
   "footer": {
     "licenseText": "体验独一无二的自动化平台，这里汇聚了活跃的加密货币社区，提供丰富的游戏选择，包括老虎机、真人娱乐场、趣味游戏和体育博彩。您的终极游戏冒险之旅即将开启！",
@@ -962,5 +968,35 @@
     "amlPolicy": "反洗钱政策",
     "termsAndConditions": "条款和条件",
     "kycPolicy": "KYC政策"
+  },
+  "home": {
+    "popular": "Popular",
+    "newSlots": "New Slots",
+    "liveCasino": "Live Casino",
+    "miniGames": "Mini Games",
+    "bigWins": "Big Wins",
+    "tournaments": "Tournaments",
+    "viewAll": "View All",
+    "gamification": "Gamification",
+    "rewardsClub": "Rewards Club / Activities",
+    "gearUp": "Gear Up in the Store",
+    "shopNow": "Shop Now",
+    "hotPromo": "Hot Promo",
+    "sportsPromotions": "Sports Promotions",
+    "topMatches": "Top Matches",
+    "getBonus": "Get Bonus",
+    "more": "More",
+    "play": "Play",
+    "tabs": {
+      "providers": "Providers",
+      "popular": "Popular",
+      "favorite": "Favorite",
+      "bonusBuy": "Bonus Buy",
+      "jackpot": "Jackpot",
+      "liveRoulette": "Live Roulette",
+      "dropsAndWins": "Drops & Wins",
+      "megaways": "Megaways",
+      "liveBlackjack": "Live Blackjack"
+    }
   }
 }
