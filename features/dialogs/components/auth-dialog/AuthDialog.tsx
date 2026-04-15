@@ -5,6 +5,7 @@ import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {useRouter} from "@/i18n/navigation";
 import Dialog from "../Dialog";
 import AuthForm from "./AuthForm";
+import RegistrationStep2 from "./RegistrationStep2";
 import Divider from "./Divider";
 import OAuthProviders from "./OAuthProviders";
 import TotpForm from "./TotpForm";
@@ -43,7 +44,7 @@ const AuthDialog: FC<Props> = (props) => {
         isTotpChallenge,
         onTotpSubmit,
         resetTotpChallenge,
-    } = useAuth(selectedTab, props.registrationSource, extendedRegistration);
+    } = useAuth(selectedTab, props.registrationSource, extendedRegistration, registrationStep);
     const {close, open} = useDialog();
     const router = useRouter();
     const t = useTranslations('auth');
@@ -85,11 +86,16 @@ const AuthDialog: FC<Props> = (props) => {
     }, [selectedTab, reset, setErrorMessage, resetTotpChallenge]);
 
     const handleFormSubmit = handleSubmit(async (data: IAuthForm) => {
+        if (isSignUp && registrationStep === 1) {
+            setRegistrationStep(2);
+            return;
+        }
         const result = await onSubmit(data);
         if (result.success) {
             close(props.id);
-            if (result.data?.redirectTo) {
-                router.push(result.data.redirectTo);
+            const redirectTo = (result.data as { redirectTo?: string } | undefined)?.redirectTo;
+            if (redirectTo) {
+                router.push(redirectTo);
             }
         }
     });
@@ -107,11 +113,12 @@ const AuthDialog: FC<Props> = (props) => {
 
     const isSignUp = selectedTab === "sign-up";
     const isWelcomeBonusStep = isSignUp && registrationStep === 0;
+    const isRegistrationStep2 = isSignUp && registrationStep === 2;
 
     const dialogTitle = isWelcomeBonusStep
         ? "Choose Your Welcome Bonus"
         : isSignUp
-            ? "Registration 1/2"
+            ? (isRegistrationStep2 ? "Registration 2/2" : "Registration 1/2")
             : t('signIn');
 
     const switchText = isWelcomeBonusStep ? (
@@ -176,21 +183,31 @@ const AuthDialog: FC<Props> = (props) => {
                     )}
 
                     <form onSubmit={handleFormSubmit}>
-                        <AuthForm
-                            control={control}
-                            setValue={setValue}
-                            trigger={trigger}
-                            selectedTab={selectedTab}
-                            isLoading={isLoading}
-                            isFormValid={isValid}
-                            buttonText="Next"
-                            errorMessage={errorMessage}
-                            onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
-                            extendedRegistration={extendedRegistration}
-                            registrationStep={registrationStep}
-                            onContinue={() => setRegistrationStep(2)}
-                            onBack={() => setRegistrationStep(1)}
-                        />
+                        {isRegistrationStep2 ? (
+                            <RegistrationStep2
+                                control={control}
+                                trigger={trigger}
+                                isLoading={isLoading}
+                                isFormValid={isValid}
+                                errorMessage={errorMessage}
+                            />
+                        ) : (
+                            <AuthForm
+                                control={control}
+                                setValue={setValue}
+                                trigger={trigger}
+                                selectedTab={selectedTab}
+                                isLoading={isLoading}
+                                isFormValid={isValid}
+                                buttonText={isSignUp ? "Next" : t('signIn')}
+                                errorMessage={errorMessage}
+                                onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
+                                extendedRegistration={extendedRegistration}
+                                registrationStep={registrationStep}
+                                onContinue={() => setRegistrationStep(2)}
+                                onBack={() => setRegistrationStep(1)}
+                            />
+                        )}
                     </form>
                     {!isSignUp && (
                         <>

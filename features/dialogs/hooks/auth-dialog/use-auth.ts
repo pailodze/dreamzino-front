@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signIn, signUp } from "@/features/auth/actions";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
-import { authSchema, signUpSchema, extendedSignUpSchema } from "@/features/dialogs/schemas/auth-dialog/auth";
+import { authSchema, signUpStep1Schema, signUpStep2Schema } from "@/features/dialogs/schemas/auth-dialog/auth";
 import { AuthActionType } from "@/features/dialogs/types/auth-dialog/auth-action";
 import { useWebsocket } from "@/hooks/use-websocket";
 import { getCookie } from "cookies-next/client";
@@ -16,13 +16,19 @@ import { useAffiliateData } from "@/features/affiliate/hooks/use-affiliate-data"
 import { useFingerprint } from "@/features/auth/hooks/use-fingerprint";
 import { userService } from "@/features/profile/services/user";
 import { useTranslations } from "next-intl";
+import { COUNTRY_DIAL_CODES } from "@/lib/country-dial-codes";
 
 interface StoredCredentials {
     email: string;
     password: string;
 }
 
-export const useAuth = (authType: AuthActionType, registrationSource?: string, extendedRegistration = false) => {
+export const useAuth = (
+    authType: AuthActionType,
+    registrationSource?: string,
+    extendedRegistration = false,
+    registrationStep: number = 1,
+) => {
     const [isLoading, setIsLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string>("");
     const [isTotpChallenge, setIsTotpChallenge] = useState(false);
@@ -34,12 +40,13 @@ export const useAuth = (authType: AuthActionType, registrationSource?: string, e
 
     const resolveSchema = () => {
         if (authType !== "sign-up") return authSchema;
-        return extendedRegistration ? extendedSignUpSchema : signUpSchema;
+        return registrationStep >= 2 ? signUpStep2Schema : signUpStep1Schema;
     };
 
-    const { control, handleSubmit, reset, setError, setValue, trigger, formState: { isValid } } = useForm<IAuthForm>({
-        resolver: yupResolver(resolveSchema()),
-        defaultValues: { termsAccepted: false },
+    const { control, handleSubmit, reset, setError, setValue, trigger, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        resolver: yupResolver(resolveSchema()) as any,
+        defaultValues: { termsAccepted: false, phoneCountryCode: "" },
         mode: "onChange",
     });
 
@@ -68,6 +75,9 @@ export const useAuth = (authType: AuthActionType, registrationSource?: string, e
                 const referralCode = getReferralCode();
                 const promoCode = getPromoCode();
                 const inviteCode = getInviteCode();
+                const fullPhone = data.phone
+                    ? `${data.phoneCountryCode ? (COUNTRY_DIAL_CODES.find(c => c.code === data.phoneCountryCode)?.dialCode ?? "") : ""}${data.phone}`
+                    : undefined;
                 res = await signUp({
                     email: data.email,
                     password: data.password,
@@ -80,11 +90,14 @@ export const useAuth = (authType: AuthActionType, registrationSource?: string, e
                     ...(visitorId ? { visitorId } : {}),
                     ...(data.firstName ? { firstName: data.firstName } : {}),
                     ...(data.lastName ? { lastName: data.lastName } : {}),
-                    ...(data.phone ? { phone: data.phone } : {}),
+                    ...(fullPhone ? { phone: fullPhone } : {}),
                     ...(data.dateOfBirth ? { dateOfBirth: data.dateOfBirth } : {}),
                     ...(data.address ? { address: data.address } : {}),
                     ...(data.city ? { city: data.city } : {}),
                     ...(data.zipCode ? { zipCode: data.zipCode } : {}),
+                    ...(data.gender ? { gender: data.gender } : {}),
+                    ...(data.country ? { country: data.country } : {}),
+                    ...(data.currencyId ? { currencyId: data.currencyId } : {}),
                 });
             }
 
