@@ -23,17 +23,12 @@ const MainLayoutProvider: FC<Props> = (props) => {
     <div className={clsx("relative min-h-screen", { "overflow-hidden": !isSportsbook })}>
       <div
         className={clsx(
-          "transition-all lg:pb-0 bg-background",
+          "transition-all lg:pb-0 bg-background pt-[60px]",
           {
             "lg:ml-[256px]": isOpen,
             "lg:ml-[58px]": !isOpen,
           },
-          isCosmicCasino ? "pt-[76px] pb-0" : isSportsbook ? "pt-[76px] pb-[70px] lg:pb-0" : {
-            "pt-[76px]": true,
-            "pb-[183px] lg:pb-0": isCategoryPage,
-            "pb-[70px] lg:pb-0": !isCategoryPage,
-          }
-        )}
+       )}
       >
         <div className="relative">
           {props.children}

@@ -395,7 +395,9 @@
     "win": "Vinde",
     "profit": "Profit",
     "pay": "Betale",
-    "noBetsYet": "Ingen væddemål endnu"
+    "noBetsYet": "Ingen væddemål endnu",
+    "newSlots": "New Slots",
+    "miniGames": "Mini Games"
   },
   "casino": {
     "epicBitcoinEthereum": "Episk Bitcoin & Ethereum Casino-sjov!",
@@ -533,7 +535,11 @@
     "wheelFreespinsCaption": "100.000 Gratis Spins!",
     "wheelSlotDescription": "Spil slots og byg din multiplikator. Masser af indsatsfrie FS hver dag",
     "spinNow": "Drej Nu",
-    "signUp": "Tilmeld"
+    "signUp": "Tilmeld",
+    "todayOnly": "Today Only",
+    "newDepositTitle": "100% UP TO $1500",
+    "newDepositSubtitle": "Casino reload bonus +200 FS",
+    "play": "Play"
   },
   "footer": {
     "licenseText": "Oplev en unik automatiseret platform med et levende kryptofællesskab, der tilbyder et bredt udvalg af spilleautomater, live casino, crash-spil og sportsvæddemål. Dit ultimative spilleeventyr venter!",
@@ -962,5 +968,35 @@
     "amlPolicy": "AML-politik",
     "termsAndConditions": "Vilkår og Betingelser",
     "kycPolicy": "KYC-politik"
+  },
+  "home": {
+    "popular": "Popular",
+    "newSlots": "New Slots",
+    "liveCasino": "Live Casino",
+    "miniGames": "Mini Games",
+    "bigWins": "Big Wins",
+    "tournaments": "Tournaments",
+    "viewAll": "View All",
+    "gamification": "Gamification",
+    "rewardsClub": "Rewards Club / Activities",
+    "gearUp": "Gear Up in the Store",
+    "shopNow": "Shop Now",
+    "hotPromo": "Hot Promo",
+    "sportsPromotions": "Sports Promotions",
+    "topMatches": "Top Matches",
+    "getBonus": "Get Bonus",
+    "more": "More",
+    "play": "Play",
+    "tabs": {
+      "providers": "Providers",
+      "popular": "Popular",
+      "favorite": "Favorite",
+      "bonusBuy": "Bonus Buy",
+      "jackpot": "Jackpot",
+      "liveRoulette": "Live Roulette",
+      "dropsAndWins": "Drops & Wins",
+      "megaways": "Megaways",
+      "liveBlackjack": "Live Blackjack"
+    }
   }
 }

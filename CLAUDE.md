@@ -14,18 +14,30 @@ bun run lint          # ESLint with Next.js config
 
 Image optimization scripts (require R2 credentials):
 ```bash
-bun run optimize-images   # Optimize images with sharp
-bun run upload-images     # Upload to Cloudflare R2
+bun run optimize-images   # Optimize images with sharp (scripts/optimize-images.ts)
+bun run upload-images     # Upload to Cloudflare R2 (scripts/upload-to-r2.ts)
+bun run sync-image-sizes  # Write lib/image-sizes.json from optimized assets
+bun run prebuild:images   # Runs optimize-images && upload-images
 ```
+
+Cloudflare Workers (OpenNext):
+```bash
+bun run build:worker      # Build Cloudflare worker via @opennextjs/cloudflare
+bun run preview           # Preview worker locally
+bun run deploy            # Deploy to Cloudflare
+```
+
+Bundle analysis: `ANALYZE=true bun run build` (wired via `@next/bundle-analyzer` in `next.config.ts`).
 
 ## Architecture Overview
 
 ### Framework & Stack
-- **Next.js 16** with App Router, React 19, TypeScript
+- **Next.js 16** (App Router, `output: "standalone"`, React Compiler enabled), React 19, TypeScript (strict, but `typescript.ignoreBuildErrors: true` in `next.config.ts` — lint/type locally, CI won't catch type errors)
 - **Bun** as package manager (v1.3.6+)
 - **TailwindCSS 4** + HeroUI component library
-- **Zustand** for client state, **SWR** for data fetching
+- **Zustand** for client state, **SWR** for data fetching, **React Hook Form + Yup** for forms
 - **next-intl** for i18n (12 locales: en, es, ae, de, fr, it, ja, pl, pt, ru, zh, da)
+- **Cloudflare Workers** deployment via `@opennextjs/cloudflare` (`open-next.config.ts`, `wrangler.jsonc`)
 
 ### Top-Level Structure (no `src/` — everything at project root)
 
@@ -51,7 +63,7 @@ bun run upload-images     # Upload to Cloudflare R2
 │   ├── game/                  # GameCard/Slider/View, game/categories/providers/tags services
 │   ├── profile/               # Profile widget, user/avatar/levels services
 │   ├── dialogs/               # DialogsProvider, all Dialog components, dialog hooks/schemas
-│   ├── promotions/            # DayPromotion, MainPromotion, Hero, JourneyBanner, WelcomePackage
+│   ├── promotions/            # DayPromotion (starter-pack only), Hero, JourneyBanner
 │   ├── transactions/          # Transactions, BetHistory, LatestBets, RecentWins, DepositToast
 │   ├── notifications/         # notifications service, toasts store, use-toasts hook
 │   ├── affiliate/             # AffiliateDataProvider, use-affiliate-data
@@ -62,9 +74,10 @@ bun run upload-images     # Upload to Cloudflare R2
 │   │   onboarding/, search/, starter-pack/, tournaments/, verification/,
 │   │   vip-club/, vip-club-legacy/, jackpot/
 │   │
-│   └── Each feature may contain: components/, hooks/, services/, stores.ts,
-│       actions.ts, types/, enums/, constants/, validations/, schemas/,
-│       strategies/, providers/, provider.tsx
+│   └── Each feature may contain: components/, hooks/, services/, stores/
+│       (one file per store), actions.ts, types/, enums/, constants/,
+│       validations/, schemas/, strategies/, providers/, provider.tsx,
+│       modules/ (larger composite components that span multiple sub-flows)
 │       (features/<feat>/components/ contains ONLY React component files/folders)
 │
 ├── providers/                 # Global providers
@@ -87,9 +100,15 @@ bun run upload-images     # Upload to Cloudflare R2
 │   ├── cdn.ts                 # CDN_BASE, DEFAULT_WIDTHS, FORMAT_PREFERENCE
 │   ├── site.ts                # BASE_URL
 │   ├── websocket.ts           # MAX_RECONNECT_ATTEMPTS
-│   ├── layout.ts, pwa.ts, storage-keys.ts, category-pages.ts, external-scripts.ts
-│   ├── private-routes.ts, vercel.ts
-│   ├── fingerprint.ts, google.ts, host.ts, telegram.ts
+│   ├── socket-events.ts       # WebSocket message/event names
+│   ├── game-events.ts         # Game lifecycle event names
+│   ├── http-headers.ts        # Server-enriched header names (real-ip, real-country, etc.)
+│   ├── cookie-names.ts        # Staging vs production cookie names
+│   ├── routes.ts              # Named route constants
+│   ├── private-routes.ts      # JWT-gated route list (middleware)
+│   ├── storage-keys.ts, category-pages.ts, external-scripts.ts
+│   ├── layout.ts, pwa.ts, fingerprint.ts, google.ts, host.ts, telegram.ts
+│   ├── vercel.ts, types.ts
 │   └── index.ts               # Barrel (consumers import from "@/config")
 ├── i18n/                      # next-intl routing & request config
 ├── styles/variables.scss
@@ -128,14 +147,15 @@ bun run upload-images     # Upload to Cloudflare R2
 ### API Layer
 - `lib/base-fetch.ts` handles all API calls; imports `API_CONFIG` + `PUBLIC_PATTERNS` from `@/config`
 - Automatic skip-auth for public endpoints (games, categories, promotions, etc.) defined in `config/api.ts`
-- Auth token read from cookies (staging vs production cookie names via `lib/get-cookie-name.ts`)
-- Server-side requests include `real-ip`, `real-country`, `real-user-agent` headers
+- Auth token read from cookies; cookie names come from `config/cookie-names.ts` (staging vs production), resolved via `lib/get-cookie-name.ts`
+- Server-side requests include `real-ip`, `real-country`, `real-user-agent` headers — header name constants live in `config/http-headers.ts`
 - Feature-specific services live under `features/<feat>/services/`; cross-cutting services (analytics, maintenance, seo-configurator, etc.) live under `lib/services/`
 
 ### WebSocket System
 - Native WebSocket connection to `/ws` endpoint
 - Observer pattern via `store/socket.ts` and `hooks/use-websocket.ts`
 - Auto-reconnect with `MAX_RECONNECT_ATTEMPTS` from `config/websocket.ts`
+- Event/message name constants live in `config/socket-events.ts` and `config/game-events.ts` — do NOT hard-code event name strings in components
 - `providers/SocketProvider.tsx` wires transactions, notifications, balance, auth updates
 
 ### Middleware (`middleware.ts` at project root)
@@ -182,4 +202,7 @@ Copy `.env.example` to `.env`:
 - Route pages live in `app/[locale]/(main)/<route>/page.tsx` — route-local files are minimal (page/layout/loading/error); component/hook/type code lives under a matching `features/<route>/`
 
 ### Hard-coded constants → `config/`
-Any hard-coded domain, URL, timeout, retry count, storage key, magic dimension, or public endpoint regex belongs in a `config/*.ts` file (infra) rather than scattered in component files.
+Any hard-coded domain, URL, timeout, retry count, storage key, magic dimension, socket/game event name, HTTP header name, cookie name, or public endpoint regex belongs in a `config/*.ts` file (infra) rather than scattered in component files. Consumers import from the `@/config` barrel.
+
+### README.md is stale
+The project-root `README.md` still describes an old `src/`-based layout (`src/app`, `src/shared*`). That structure no longer exists — the codebase has been flattened to the project root as described above. Trust this file over `README.md`.

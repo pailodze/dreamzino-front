@@ -65,9 +65,8 @@ export function getBackgroundForBanner(banner: HeroBannerPublic): HeroBackground
   return BACKGROUND_MAP[banner.componentKey] ?? DEFAULT_BACKGROUND;
 }
 
-export function computeBackgrounds(banners: HeroBannerPublic[], hasJourney: boolean): HeroBackground[] {
+export function computeBackgrounds(banners: HeroBannerPublic[]): HeroBackground[] {
   return [
-    ...(hasJourney ? [JOURNEY_BACKGROUND] : []),
     ...banners.map(getBackgroundForBanner),
   ];
 }

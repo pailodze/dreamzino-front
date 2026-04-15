@@ -1,16 +1,16 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const getWidth = () => (typeof window !== "undefined" ? window.innerWidth : 1025);
-
 const calculateViewport = (width: number) => ({
   isDesktop: width > 1024,
   isTablet: width > 768 && width <= 1024,
   isMobile: width <= 768,
 });
 
+const SERVER_VIEWPORT = calculateViewport(1025);
+
 export const useViewport = () => {
-  const [viewport, setViewport] = useState(() => calculateViewport(getWidth()));
+  const [viewport, setViewport] = useState(SERVER_VIEWPORT);
   const rafRef = useRef<number | null>(null);
 
   const handleResize = useCallback(() => {

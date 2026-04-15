@@ -13,12 +13,10 @@ interface Props {
 
 export const Hero = async ({
   user,
-  hasJourney = false,
-  verificationSteps = [],
   categorySlug,
 }: Props) => {
   const banners = await getHeroBanners(categorySlug);
-  const backgrounds = computeBackgrounds(banners, hasJourney);
+  const backgrounds = computeBackgrounds(banners);
 
   return (
     <>
@@ -41,13 +39,7 @@ export const Hero = async ({
           />
         </>
       )}
-      <HeroClient
-        user={user}
-        banners={banners}
-        backgrounds={backgrounds}
-        hasJourney={hasJourney}
-        verificationSteps={verificationSteps}
-      />
+      <HeroClient user={user} banners={banners} backgrounds={backgrounds} />
     </>
   );
 };

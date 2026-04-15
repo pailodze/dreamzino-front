@@ -32,7 +32,7 @@ const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
     }
 
     const onRenameClick = () => {
-        open(DialogsEnum.UpdateNicknameDialog, {currentNickname: user.nickname});
+        open(DialogsEnum.UpdateNicknameDialog, {currentNickname: user.email});
     }
  
     return (
@@ -40,7 +40,7 @@ const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
                     <div className="absolute w-full blur-[69px] h-full top-0 flex items-center justify-center z-1">
                       <Image
                                     src="/images/profile/profile-blur-image.png"
-                                    alt={user.nickname}
+                                    alt={user.email}
                                     width={680}
                                     height={400}
                                     quality={100}
@@ -51,7 +51,7 @@ const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
                     <div className="w-[100px] h-[100px] rounded-full bg-[#43242E] flex items-center justify-center">
                                 <Image
                                     src="/images/avatar.png"
-                                    alt={user.nickname}
+                                    alt={user.email}
                                     width={64}
                                     height={49}
                                     quality={100}
@@ -60,7 +60,7 @@ const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
                 </div>
                 <div className="flex flex-col  gap-2 text-center z-10">
                     <div className="flex justify-center gap-[3px]">
-                        <span className="font-gilroy font-semibold " >{user.nickname}</span>
+                        <span className="font-gilroy font-semibold " >{user.email}</span>
                         <button
                             type="button"
                             onClick={onRenameClick}

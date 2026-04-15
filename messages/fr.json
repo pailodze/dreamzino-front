@@ -395,7 +395,9 @@
     "win": "Gagner",
     "profit": "Profit",
     "pay": "Payer",
-    "noBetsYet": "Pas encore de paris"
+    "noBetsYet": "Pas encore de paris",
+    "newSlots": "New Slots",
+    "miniGames": "Mini Games"
   },
   "casino": {
     "epicBitcoinEthereum": "Amusez-vous comme dans un casino Bitcoin et Ethereum épique !",
@@ -533,7 +535,11 @@
     "wheelFreespinsCaption": "100 000 Tours Gratuits !",
     "wheelSlotDescription": "Jouez aux machines et augmentez votre multiplicateur. Des tonnes de TG sans mise chaque jour",
     "spinNow": "Tourner Maintenant",
-    "signUp": "S'inscrire"
+    "signUp": "S'inscrire",
+    "todayOnly": "Today Only",
+    "newDepositTitle": "100% UP TO $1500",
+    "newDepositSubtitle": "Casino reload bonus +200 FS",
+    "play": "Play"
   },
   "footer": {
     "licenseText": "Découvrez une plateforme automatisée unique, animée par une communauté crypto dynamique, offrant un large choix de machines à sous, de jeux de casino en direct, de jeux d'action et de paris sportifs. L'aventure vidéoludique ultime vous attend !",
@@ -962,5 +968,35 @@
     "amlPolicy": "Politique AML",
     "termsAndConditions": "Conditions Générales",
     "kycPolicy": "Politique KYC"
+  },
+  "home": {
+    "popular": "Popular",
+    "newSlots": "New Slots",
+    "liveCasino": "Live Casino",
+    "miniGames": "Mini Games",
+    "bigWins": "Big Wins",
+    "tournaments": "Tournaments",
+    "viewAll": "View All",
+    "gamification": "Gamification",
+    "rewardsClub": "Rewards Club / Activities",
+    "gearUp": "Gear Up in the Store",
+    "shopNow": "Shop Now",
+    "hotPromo": "Hot Promo",
+    "sportsPromotions": "Sports Promotions",
+    "topMatches": "Top Matches",
+    "getBonus": "Get Bonus",
+    "more": "More",
+    "play": "Play",
+    "tabs": {
+      "providers": "Providers",
+      "popular": "Popular",
+      "favorite": "Favorite",
+      "bonusBuy": "Bonus Buy",
+      "jackpot": "Jackpot",
+      "liveRoulette": "Live Roulette",
+      "dropsAndWins": "Drops & Wins",
+      "megaways": "Megaways",
+      "liveBlackjack": "Live Blackjack"
+    }
   }
 }

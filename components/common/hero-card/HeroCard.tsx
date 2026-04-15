@@ -40,6 +40,7 @@ interface Props {
   flipped?: boolean;
   preserveImagePosition?: boolean;
   mobileOverflowVisible?: boolean;
+  align?: "left" | "center";
 }
 
 const HeroCard: FC<Props> = ({
@@ -59,7 +60,9 @@ const HeroCard: FC<Props> = ({
   flipped = false,
   preserveImagePosition = false,
   mobileOverflowVisible = false,
+  align = "left",
 }) => {
+  const isCentered = align === "center" && !flipped;
   const isLegacyMode = !children && (title || caption || description);
 
   const isStringDescription = typeof description === "string";
@@ -70,7 +73,7 @@ const HeroCard: FC<Props> = ({
   const desktopImg = desktopImage || mobileImage;
 
   return (
-    <div className={`relative ${mobileOverflowVisible ? 'overflow-visible' : 'overflow-hidden'} md:overflow-visible flex flex-col justify-between h-[176px] md:h-[323px] p-4 md:p-8 rounded-[12px] bg-[#1A1726CC] backdrop-blur-[8px] ${className ?? ''}`} style={style}>
+    <div className={`relative ${mobileOverflowVisible ? 'overflow-visible' : 'overflow-hidden'} md:overflow-visible flex flex-col justify-between h-[176px] md:h-[323px] p-4 md:p-8 rounded-[16px] bg-[#1A1726CC] backdrop-blur-[8px] ${className ?? ''}`} style={style}>
       {/* Legacy image rendering */}
       {isLegacyMode && (
         <>
@@ -150,18 +153,18 @@ const HeroCard: FC<Props> = ({
 
       {isLegacyMode ? (
         <>
-          <div className={`flex ${flipped ? 'flex-row-reverse' : ''}`}>
+          <div className={`flex ${flipped ? 'flex-row-reverse' : ''} ${isCentered ? 'justify-center' : ''}`}>
             {flipped && <div className="hidden md:flex md:flex-1" />}
-            <div className={`flex-1 flex flex-col relative z-10 ${flipped ? 'items-end' : ''}`}>
-              <span className={`font-gilroy font-semibold text-[14px] leading-[20px] lg:font-bold lg:text-[24px] lg:leading-[28px] text-white ${flipped ? 'text-right' : ''}`}>
+            <div className={`flex-1 flex flex-col relative z-10 ${flipped ? 'items-end' : ''} ${isCentered ? 'items-center' : ''}`}>
+              <span className={`font-gilroy font-semibold text-[14px] leading-[20px] lg:font-bold lg:text-[24px] lg:leading-[28px] text-white ${flipped ? 'text-right' : ''} ${isCentered ? 'text-center' : ''}`}>
                 {title}
               </span>
-              <h2 className={`font-gilroy font-black text-[20px] leading-[24px] lg:text-[36px] lg:leading-[40px] text-primary ${flipped ? 'text-right' : ''}`}>
+              <h2 className={`font-gilroy font-black text-[20px] leading-[24px] lg:text-[36px] lg:leading-[40px] text-primary ${flipped ? 'text-right' : ''} ${isCentered ? 'text-center' : ''}`}>
                 {caption}
               </h2>
               {mobileDesc && (
                 <p
-                  className={`font-gilroy font-medium text-[12px] leading-[14px] text-white mt-1 block md:hidden ${flipped ? 'text-right' : ''}`}
+                  className={`font-gilroy font-medium text-[12px] leading-[14px] text-white mt-1 block md:hidden ${flipped ? 'text-right' : ''} ${isCentered ? 'text-center' : ''}`}
                   style={{ maxWidth: descriptionMaxWidth?.mobile ?? 176 }}
                 >
                   {mobileDesc}
@@ -169,17 +172,17 @@ const HeroCard: FC<Props> = ({
               )}
               {desktopDesc && (
                 <p
-                  className={`font-gilroy font-medium text-[16px] leading-[20px] text-white mt-1 hidden md:block ${flipped ? 'text-right' : ''}`}
+                  className={`font-gilroy font-medium text-[16px] leading-[20px] text-white mt-1 hidden md:block ${flipped ? 'text-right' : ''} ${isCentered ? 'text-center' : ''}`}
                   style={{ maxWidth: descriptionMaxWidth?.desktop ?? 592 }}
                 >
                   {desktopDesc}
                 </p>
               )}
             </div>
-            {!flipped && <div className="hidden md:flex md:flex-1" />}
+            {!flipped && !isCentered && <div className="hidden md:flex md:flex-1" />}
           </div>
           {footer && (
-            <div className={`mt-auto relative z-10 ${flipped ? 'flex justify-end' : ''}`}>
+            <div className={`mt-auto relative z-10 ${flipped ? 'flex justify-end' : ''} ${isCentered ? 'flex justify-center' : ''}`}>
               {footer}
             </div>
           )}

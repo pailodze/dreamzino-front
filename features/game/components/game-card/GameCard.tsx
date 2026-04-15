@@ -169,9 +169,6 @@ const GameCard: FC<Props> = (props) => {
 
         {isLoading && props.imageUrl && (
           <div className="absolute top-0 left-0 h-full w-full flex items-center justify-center bg-[#FFFFFF12] animate-pulse z-20 aspect-[98/122] md:aspect-[297/193]">
-            <h1 className="font-extrabold text-[21px] leading-6 text-white">
-              MY<span className="text-primary">BC</span>
-            </h1>
           </div>
         )}
 
@@ -190,9 +187,6 @@ const GameCard: FC<Props> = (props) => {
           />
         ) : (
           <div className="w-full flex flex-col items-center justify-center bg-elevation  z-20 p-2  aspect-[297/193]">
-            <h1 className="font-extrabold text-[21px] leading-6 text-white">
-              MY<span className="text-primary">BC</span>
-            </h1>
             <p className="text-[12px] font-medium text-white leading-4 mt-2 text-center">
               {props.name}
             </p>

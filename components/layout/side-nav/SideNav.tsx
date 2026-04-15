@@ -129,7 +129,7 @@ const SideNav: FC<Props> = (props) => {
                 aria-label="Select language"
                 disabledKeys={disabledKeys}
                 selectedKeys={[locale]}
-                selectorIcon={<></>}
+                selectorIcon={<span />}
                 onChange={(e) => onSelectChange(e.target.value)}
                 popoverProps={{
                   offset: 8,
