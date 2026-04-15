@@ -163,6 +163,24 @@ const AuthDialog: FC<Props> = (props) => {
 
     const showBackButton = isSignUp && !showLeaveConfirm && (registrationStep === 1 || registrationStep === 2);
 
+    const isStepTitle = isSignUp && !showLeaveConfirm && (
+        registrationStep === 1 || (registrationStep === 2 && !resumedFromDraft)
+    );
+    const titleNode = isStepTitle ? (
+        <h2 className="font-alexandria font-semibold" style={{ display: "inline-flex", alignItems: "baseline" }}>
+            <span style={{ fontSize: 18, lineHeight: "27px", color: "#FFFFFF" }}>
+                {`Registration ${registrationStep}`}
+            </span>
+            <span style={{ fontSize: 17, lineHeight: 1, color: "rgba(255,255,255,0.5)", marginLeft: 1 }}>
+                /2
+            </span>
+        </h2>
+    ) : (
+        <h2 className="font-alexandria font-semibold text-[18px] text-white">
+            {dialogTitle}
+        </h2>
+    );
+
     const handleBack = () => {
         if (registrationStep === 2) setRegistrationStep(1);
         else if (registrationStep === 1) setRegistrationStep(0);
@@ -210,9 +228,7 @@ const AuthDialog: FC<Props> = (props) => {
                                     <ChevronLeftIcon width="8" height="14"/>
                                 </button>
                             )}
-                            <h2 className="font-alexandria font-semibold text-[18px] text-white">
-                                {dialogTitle}
-                            </h2>
+                            {titleNode}
                         </div>
                         <button
                             onClick={handleHeaderClose}
