@@ -37,8 +37,8 @@ const HeaderWrapper = ({ children }: HeaderWrapperProps) => {
 
     return (
         <header
-            className={`flex items-center top-0 z-50 justify-between fixed w-full px-4 lg:pl-0 lg:pr-3 transition-all duration-300 transform-gpu h-14 lg:h-[60px] ${
-                isScrolled ? 'bg-card' : 'bg-card-mid lg:bg-card'
+            className={`flex items-center top-0 z-50 justify-between fixed w-full px-3 lg:px-0 lg:pr-[18px] transition-all duration-300 transform-gpu h-14 lg:h-[60px] bg-[#151822] ${
+                isScrolled ? "shadow-[0_4px_24px_rgba(0,0,0,0.4)]" : "shadow-[0_0_44.7px_#0C0D12]"
             }`}
         >
             {children}

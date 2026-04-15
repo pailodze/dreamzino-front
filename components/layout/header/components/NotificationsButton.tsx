@@ -1,43 +1,35 @@
 "use client";
-import React, {FC, ReactNode} from "react";
-import { useDialog } from "@/features/dialogs/hooks/use-dialog";
-import { DialogsEnum } from "@/types/dialogs";
+import {FC} from "react";
+import {useDialog} from "@/features/dialogs/hooks/use-dialog";
+import {DialogsEnum} from "@/types/dialogs";
 import HeaderNotificationIcon from "@/components/ui/icons/HeaderNotificationIcon";
-import useHeaderStore from "@/store/header";
-import clsx from "clsx";
 import FreespinTooltip from "@/features/promotions/components/freespin-tooltip/FreespinTooltip";
 
 interface Props {
-  unreadNotificationsCount: number;
-  icon?: ReactNode;
+    unreadNotificationsCount: number;
 }
 
-const NotificationsButton: FC<Props> = (props) => {
-  const { open } = useDialog();
-  const { isScrolled } = useHeaderStore();
+const NotificationsButton: FC<Props> = ({unreadNotificationsCount}) => {
+    const {open} = useDialog();
 
-  const onClick = () => {
-    open(DialogsEnum.NotificationsDrawer, {});
-  };
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={onClick}
-        className={clsx(
-          "relative flex items-center rounded-[8px] justify-center w-11 h-11 p-2 transition-colors duration-300",
-          isScrolled ? "bg-elevation-dark" : "bg-elevation md:bg-elevation-dark"
-        )}
-      >
-          {props?.icon ? props.icon : <HeaderNotificationIcon />}
-        {!!props.unreadNotificationsCount && (
-          <div className="absolute inline-flex items-center justify-center w-2 h-2 bg-[#FF0000] rounded-full top-2 right-3"></div>
-        )}
-      </button>
-      <FreespinTooltip position="below" />
-    </div>
-  );
+    return (
+        <div className="relative">
+            <button
+                type="button"
+                onClick={() => open(DialogsEnum.NotificationsDrawer, {})}
+                className="relative flex items-center justify-center w-[34px] h-[34px] rounded-full bg-[#1F2432] border border-[rgba(198,208,255,0.1)] hover:bg-[#FFFFFF14] transition-colors"
+                aria-label="Notifications"
+            >
+                <HeaderNotificationIcon />
+                {unreadNotificationsCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-1 inline-flex items-center justify-center rounded-full bg-[#FF173E] text-[10px] font-bold text-white leading-none">
+                        {unreadNotificationsCount}
+                    </span>
+                )}
+            </button>
+            <FreespinTooltip position="below" />
+        </div>
+    );
 };
 
 export default NotificationsButton;

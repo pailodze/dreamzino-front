@@ -11,7 +11,9 @@ const CategoryTabs: FC = () => {
 
     return (
         <nav className="relative w-full flex items-center gap-2">
-            <SearchButton />
+            <div className="lg:hidden">
+                <SearchButton />
+            </div>
             <ul className="flex items-center gap-3 overflow-x-auto scrollbar-hide flex-1">
                 {CATEGORY_TABS.map((tab, idx) => {
                     const isProviders = tab.id === "providers";

@@ -1,7 +1,7 @@
-interface IDataBase<T, E> {
+export interface IDataBase<T> {
   status: number;
   ok: boolean;
-  data: T;
+  data: T | null;
   message: string;
   errors: Record<string, string[]> | Record<string, string[]>[];
   error: string;
@@ -9,11 +9,11 @@ interface IDataBase<T, E> {
   providerName?: string;
 }
 
-export interface IPaginatedData<T, E = null> extends IDataBase<T, E> {
-  currentPage: number;
-  totalPages: number;
-  totalElements: number;
-  hasNext: boolean;
+export interface IPaginatedData<T> extends IDataBase<T> {
+  currentPage?: number;
+  totalPages?: number;
+  totalElements?: number;
+  hasNext?: boolean;
 }
 
-export type IData<T, E = number> = IDataBase<T, E> | IPaginatedData<T, E>;
+export type IData<T> = IDataBase<T> | IPaginatedData<T>;
