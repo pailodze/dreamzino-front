@@ -1,0 +1,73 @@
+import { FC } from "react";
+import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
+import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
+import { Calendar } from "@heroui/calendar";
+import { parseDate, CalendarDate, type DateValue } from "@internationalized/date";
+import dayjs from "dayjs";
+import CalendarGlyph from "@/components/ui/icons/glyphs/CalendarGlyph";
+import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
+import { FIELD_ICON, fieldWrapperClass } from "./field-styles";
+
+interface Props<T extends FieldValues> {
+    control: Control<T>;
+    name: FieldPath<T>;
+    placeholder?: string;
+    minAge?: number;
+}
+
+const DateOfBirthField = <T extends FieldValues>({
+    control, name, placeholder = "Date of birth", minAge = 18,
+}: Props<T>) => (
+    <Controller
+        name={name}
+        control={control}
+        render={({ field, fieldState }) => {
+            let dateValue: DateValue | null = null;
+            if (field.value) {
+                try { dateValue = parseDate(field.value as string); } catch { /* ignore */ }
+            }
+            const now = new Date();
+            const maxDate = new CalendarDate(now.getFullYear() - minAge, now.getMonth() + 1, now.getDate());
+            const display = field.value ? dayjs(field.value as string).format("DD / MM / YYYY") : placeholder;
+            const filled = !!field.value;
+            return (
+                <Popover placement="bottom-start" offset={6} shouldCloseOnBlur>
+                    <PopoverTrigger>
+                        <button
+                            type="button"
+                            className={`${fieldWrapperClass(!!fieldState.error)} w-full justify-between cursor-pointer`}
+                        >
+                            <span className={FIELD_ICON}><CalendarGlyph/></span>
+                            <span className={`flex-1 text-left font-montserrat font-semibold text-[14px] ${filled ? "text-white" : "text-text-secondary"}`}>
+                                {display}
+                            </span>
+                            <SelectChevronIcon className="w-4 h-4 text-secondary-icon flex-shrink-0"/>
+                        </button>
+                    </PopoverTrigger>
+                    <PopoverContent className="bg-card-mid rounded-xl p-0 border-0">
+                        <Calendar
+                            aria-label={placeholder}
+                            value={dateValue}
+                            onChange={(v) => field.onChange(v ? v.toString() : "")}
+                            maxValue={maxDate}
+                            showMonthAndYearPickers
+                            classNames={{
+                                base: "bg-card-mid shadow-none",
+                                headerWrapper: "bg-card-mid",
+                                gridHeader: "bg-card-mid shadow-none",
+                                gridHeaderCell: "!text-text-secondary",
+                                cell: "text-white",
+                                cellButton: "data-[selected=true]:bg-primary data-[hover=true]:bg-card-light text-white data-[disabled=true]:!text-text-disabled",
+                                title: "!text-white",
+                                prevButton: "text-white data-[hover=true]:bg-card-light",
+                                nextButton: "text-white data-[hover=true]:bg-card-light",
+                            }}
+                        />
+                    </PopoverContent>
+                </Popover>
+            );
+        }}
+    />
+);
+
+export default DateOfBirthField;

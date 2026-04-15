@@ -1,6 +1,6 @@
 'use client'
 import {useCallback, useState} from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signIn, signUp } from "@/features/auth/actions";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
@@ -43,9 +43,9 @@ export const useAuth = (
         return registrationStep >= 2 ? signUpStep2Schema : signUpStep1Schema;
     };
 
+    const resolver = yupResolver(resolveSchema()) as unknown as Resolver<IAuthForm, unknown, IAuthForm>;
     const { control, handleSubmit, reset, setError, setValue, trigger, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        resolver: yupResolver(resolveSchema()) as any,
+        resolver,
         defaultValues: { termsAccepted: false, phoneCountryCode: "" },
         mode: "onChange",
     });

@@ -186,7 +186,6 @@ const AuthDialog: FC<Props> = (props) => {
                         {isRegistrationStep2 ? (
                             <RegistrationStep2
                                 control={control}
-                                trigger={trigger}
                                 isLoading={isLoading}
                                 isFormValid={isValid}
                                 errorMessage={errorMessage}
