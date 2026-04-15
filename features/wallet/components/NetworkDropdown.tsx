@@ -1,7 +1,10 @@
-import {Select, SelectItem, type SharedSelection} from "@heroui/select";
+import {Select, SelectItem} from "@heroui/select";
+import {Key} from "react";
 import useWalletStore from "@/features/wallet/stores/wallet";
 import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
 import clsx from "clsx";
+
+type SharedSelection = "all" | Set<Key>;
 
 
 const NetworkDropdown = () => {

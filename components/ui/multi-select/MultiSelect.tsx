@@ -1,11 +1,8 @@
 "use client";
-import { FC, useMemo } from "react";
-import {
-  Select,
-  SelectItem,
-  type SharedSelection,
-} from "@heroui/select";
+import { FC, Key, useMemo } from "react";
+import { Select, SelectItem } from "@heroui/select";
 type SelectionMode = "single" | "multiple" | "none";
+type SharedSelection = "all" | Set<Key>;
 
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";

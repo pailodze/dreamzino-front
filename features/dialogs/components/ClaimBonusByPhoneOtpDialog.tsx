@@ -1,6 +1,8 @@
 'use client'
 import Dialog from "@/features/dialogs/components/Dialog";
-import {FC, useState, useCallback, useEffect, useRef, useMemo} from "react";
+import {FC, Key, useState, useCallback, useEffect, useRef, useMemo} from "react";
+
+type SharedSelection = "all" | Set<Key>;
 import {IDialogProps} from "@/types/dialog-props";
 import Input from "@/components/ui/input/Input";
 import {useForm, Controller} from "react-hook-form";
@@ -12,7 +14,7 @@ import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import {campaignClaimService} from "@/features/promotions/services/campaign-claim";
 import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {useTranslations} from "next-intl";
-import {Select, SelectItem, type SharedSelection} from "@heroui/select";
+import {Select, SelectItem} from "@heroui/select";
 import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
 import {COUNTRY_DIAL_CODES} from "@/lib/country-dial-codes";
 import {getCookie} from "cookies-next/client";

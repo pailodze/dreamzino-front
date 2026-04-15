@@ -2,7 +2,7 @@ import { Input as HeroUIInput } from "@heroui/input";
 import { Controller, Control, FieldValues, Path } from "react-hook-form";
 import { ReactNode } from "react";
 
-interface InputProps<T extends FieldValues> {
+export interface InputProps<T extends FieldValues> {
     name: string;
     control: Control<T>;
     label?: string;
