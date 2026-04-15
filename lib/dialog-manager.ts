@@ -111,7 +111,6 @@ export const DialogManager = {
   [DialogsEnum.TelegramPromoDialog]: dynamic(() => import("@/features/dialogs/components/TelegramPromoDialog"), { ssr: false }),
   [DialogsEnum.ClaimBonusByPhoneOtpDialog]: dynamic(() => import("@/features/dialogs/components/ClaimBonusByPhoneOtpDialog"), { ssr: false }),
   [DialogsEnum.Instant50EligibleDialog]: dynamic(() => import("@/features/instant50/components/Instant50EligibleDialog"), { ssr: false }),
-  [DialogsEnum.VerificationFreespinsUsedDialog]: dynamic(() => import("@/features/dialogs/components/VerificationFreespinsUsedDialog"), { ssr: false }),
   [DialogsEnum.FrozenAccountDialog]: dynamic(() => import("@/features/dialogs/components/FrozenAccountDialog"), { ssr: false }),
   [DialogsEnum.LockedFundsDialog]: dynamic(() => import("@/features/dialogs/components/LockedFundsDialog"), { ssr: false }),
 };

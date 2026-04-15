@@ -12,14 +12,12 @@ const AuthButtons = () => {
     const { open } = useDialog();
     const t = useTranslations('auth');
     const pathname = usePathname();
-    const isCosmicCasino = pathname.includes("/cosmic-casino");
 
     if (pathname.includes('/instant50')) return null;
 
     const onClick = (type: AuthActionType) => {
         open(DialogsEnum.AuthDialog, {
             authType: type,
-            ...(isCosmicCasino ? { registrationSource: "cosmic-casino" } : {}),
         });
     }
 

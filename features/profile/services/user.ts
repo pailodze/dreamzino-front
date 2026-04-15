@@ -46,7 +46,6 @@ import { IUserGamesStatus } from "@/types/user-games-status";
 import {IChangePasswordForm} from "@/types/change-password-form";
 import {ITicketStatus} from "@/types/ticket-status";
 import {IVerificationRewardStep} from "@/types/verification-reward-step";
-import {IJourney} from "@/types/journey";
 
 class UserService {
   public async login(data: {
@@ -498,48 +497,6 @@ class UserService {
 
   public async getTicketStatus() {
     return await baseFetch<ITicketStatus>("spinner/ticket-status");
-  }
-
-  public async getVerificationRewards() {
-    return await baseFetch<IVerificationRewardStep[]>("user/verification-rewards");
-  }
-
-  public async claimVerificationReward(eventType: string) {
-    return await baseFetch<void>(`user/verification-rewards/event/${eventType}/claim`, {
-      method: "POST",
-    });
-  }
-
-  public async getUsedUnacknowledgedFreespins() {
-    return await baseFetch<{
-      freespinId: number;
-      freespinCount: number;
-      totalWonAmountInUsd: number;
-      source: string;
-      gameImageUrl: string;
-    }>("user/verification-rewards/freespins/used-unacknowledged");
-  }
-
-  public async acknowledgeFreespin(freespinId: number) {
-    return await baseFetch<void>(`user/verification-rewards/freespins/${freespinId}/acknowledge`, {
-      method: "POST",
-    });
-  }
-
-  public async getActiveJourney() {
-    return await baseFetch<IJourney>("user/journey");
-  }
-
-  public async claimJourneyStep(stepId: number) {
-    return await baseFetch<void>(`user/journey/steps/${stepId}/claim`, {
-      method: "POST",
-    });
-  }
-
-  public async skipJourneyStep(stepId: number) {
-    return await baseFetch<void>(`user/journey/steps/${stepId}/skip`, {
-      method: "POST",
-    });
   }
 
   public async updateGaClientId(gaClientId: string) {

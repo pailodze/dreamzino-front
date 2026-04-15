@@ -25,7 +25,6 @@ export enum DialogsEnum {
   TelegramPromoDialog = 'TelegramPromoDialog',
   ClaimBonusByPhoneOtpDialog = 'ClaimBonusByPhoneOtpDialog',
   Instant50EligibleDialog = 'Instant50EligibleDialog',
-  VerificationFreespinsUsedDialog = 'VerificationFreespinsUsedDialog',
   FrozenAccountDialog = 'FrozenAccountDialog',
   LockedFundsDialog = 'LockedFundsDialog'
 }

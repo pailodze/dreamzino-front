@@ -24,9 +24,6 @@ import NotificationDeposit
 import NotificationTicket
   from "@/components/layout/header/components/Notifications/components/NotificationTicket";
 import NothingHere from "@/components/common/nothing-here/NothingHere";
-import {IVerificationRewardStep} from "@/types/verification-reward-step";
-import NotificationJourneyCard
-  from "@/components/layout/header/components/Notifications/components/NotificationJourneyCard";
 
 
 const NotificationsDrawer: FC<IDialogProps> = (props) => {
@@ -36,7 +33,6 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
       "user/notifications?size=20",
     baseFetch<INotification[]>,
   );
-  const { data: journey } = useSWR("user/verification-rewards", baseFetch<IVerificationRewardStep[]>)
   const [shouldShowReadNotifications] =
     useState(false);
   const notifications = useMemo(() => data?.data ?? [], [data]);
@@ -59,7 +55,6 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
     [NotificationTypeEnum.DEPOSIT]: NotificationDeposit,
     [NotificationTypeEnum.WAGER_TICKET]: NotificationTicket,
   } as const;
-  const hasJourney = useMemo(() => !!(journey?.data?.length && journey.data?.length > 0), [journey]);
 
   return (
     <Drawer
@@ -94,7 +89,6 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
           </button>
         </DrawerHeader>
         <DrawerBody ref={scrollableRef} className="flex flex-1 py-2.5 flex-col w-full sm:items-center lg:items-start gap-3 px-0 no-scrollbar">
-          {hasJourney && (<NotificationJourneyCard onClose={handleClose} />)}
           {filteredNotifications.length ? (
             filteredNotifications.map((notification) => {
               const Component = notificationComponents[notification.type];
@@ -102,7 +96,7 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
                 <Component onClose={handleClose} key={notification.id} notification={notification} />
               ) : null;
             })
-          ) : !hasJourney && (
+          ) : (
             <div className="flex flex-1 items-center justify-center min-h-full w-full self-center">
               <NothingHere />
             </div>

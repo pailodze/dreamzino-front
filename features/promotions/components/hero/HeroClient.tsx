@@ -4,11 +4,9 @@ import useEmblaCarousel from "embla-carousel-react";
 import useDotButton from "@/features/game/hooks/use-dot-button";
 import DepositBonusCarouselItem from "./DepositBonusCarouselItem";
 import ImageBanner from "./ImageBanner";
-import JourneyBanner from "@/features/promotions/components/journey-banner/JourneyBanner";
 import DotButton from "@/components/ui/dot-button/DotButton";
 import { Skeleton } from "@heroui/skeleton";
 import { IUser } from "@/types/user";
-import type { IVerificationRewardStep } from "@/types/verification-reward-step";
 import {
   type HeroBannerPublic,
   BannerType,

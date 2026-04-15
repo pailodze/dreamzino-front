@@ -3,7 +3,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 const SIZES_MANIFEST_PATH = path.join(process.cwd(), "src", "lib", "image-sizes.json");
-const PREFIXES = ["images/", "icons/", "cosmic-casino/"];
+const PREFIXES = ["images/", "icons/"];
 const OPTIMIZED_EXTENSIONS = [".webp", ".avif"];
 
 function getRequiredEnv(name: string): string {

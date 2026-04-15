@@ -10,7 +10,7 @@ const OUTPUT_DIR = path.join(process.cwd(), ".optimized-images");
 const MANIFEST_PATH = path.join(OUTPUT_DIR, "image-manifest.json");
 const SIZES_MANIFEST_PATH = path.join(process.cwd(), "src", "lib", "image-sizes.json");
 
-const IMAGE_FOLDERS = ["images", "icons", "cosmic-casino"];
+const IMAGE_FOLDERS = ["images", "icons"];
 const SIZES = [256, 384, 480, 640, 750, 1080, 1200, 1920];
 const FORMATS = ["webp", "avif"] as const;
 const SUPPORTED_EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp"];

@@ -9,7 +9,6 @@ export const SOCKET_ACTIONS = {
   Deposit: "DEPOSIT",
   DailyWagerCompleted: "DAILY_WAGER_COMPLETED",
   FreespinReward: "FREESPIN_REWARD",
-  VerificationFreespinsUsed: "VERIFICATION_FREESPINS_USED",
 } as const;
 
 export type SocketAction = (typeof SOCKET_ACTIONS)[keyof typeof SOCKET_ACTIONS];
