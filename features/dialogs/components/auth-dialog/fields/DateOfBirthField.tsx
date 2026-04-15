@@ -31,40 +31,47 @@ const DateOfBirthField = <T extends FieldValues>({
             const display = field.value ? dayjs(field.value as string).format("DD / MM / YYYY") : placeholder;
             const filled = !!field.value;
             return (
-                <Popover placement="bottom-start" offset={6} shouldCloseOnBlur>
-                    <PopoverTrigger>
-                        <button
-                            type="button"
-                            className={`${fieldWrapperClass(!!fieldState.error)} w-full justify-between cursor-pointer`}
-                        >
-                            <span className={FIELD_ICON}><CalendarGlyph/></span>
-                            <span className={`flex-1 text-left font-montserrat font-semibold text-[14px] ${filled ? "text-white" : "text-text-secondary"}`}>
-                                {display}
-                            </span>
-                            <SelectChevronIcon className="w-4 h-4 text-secondary-icon flex-shrink-0"/>
-                        </button>
-                    </PopoverTrigger>
-                    <PopoverContent className="bg-card-mid rounded-xl p-0 border-0">
-                        <Calendar
-                            aria-label={placeholder}
-                            value={dateValue}
-                            onChange={(v) => field.onChange(v ? v.toString() : "")}
-                            maxValue={maxDate}
-                            showMonthAndYearPickers
-                            classNames={{
-                                base: "bg-card-mid shadow-none",
-                                headerWrapper: "bg-card-mid",
-                                gridHeader: "bg-card-mid shadow-none",
-                                gridHeaderCell: "!text-text-secondary",
-                                cell: "text-white",
-                                cellButton: "data-[selected=true]:bg-primary data-[hover=true]:bg-card-light text-white data-[disabled=true]:!text-text-disabled",
-                                title: "!text-white",
-                                prevButton: "text-white data-[hover=true]:bg-card-light",
-                                nextButton: "text-white data-[hover=true]:bg-card-light",
-                            }}
-                        />
-                    </PopoverContent>
-                </Popover>
+                <div className="flex flex-col gap-2 w-full">
+                    <Popover placement="bottom-start" offset={6} shouldCloseOnBlur>
+                        <PopoverTrigger>
+                            <button
+                                type="button"
+                                className={`${fieldWrapperClass(!!fieldState.error)} w-full justify-between cursor-pointer`}
+                            >
+                                <span className={FIELD_ICON}><CalendarGlyph/></span>
+                                <span className={`flex-1 text-left font-montserrat font-semibold text-[14px] ${filled ? "text-white" : "text-text-secondary"}`}>
+                                    {display}
+                                </span>
+                                <SelectChevronIcon className="w-4 h-4 text-secondary-icon flex-shrink-0"/>
+                            </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="bg-card-mid rounded-xl p-0 border-0">
+                            <Calendar
+                                aria-label={placeholder}
+                                value={dateValue}
+                                onChange={(v) => field.onChange(v ? v.toString() : "")}
+                                maxValue={maxDate}
+                                showMonthAndYearPickers
+                                classNames={{
+                                    base: "bg-card-mid shadow-none",
+                                    headerWrapper: "bg-card-mid",
+                                    gridHeader: "bg-card-mid shadow-none",
+                                    gridHeaderCell: "!text-text-secondary",
+                                    cell: "text-white",
+                                    cellButton: "data-[selected=true]:bg-primary data-[hover=true]:bg-card-light text-white data-[disabled=true]:!text-text-disabled",
+                                    title: "!text-white",
+                                    prevButton: "text-white data-[hover=true]:bg-card-light",
+                                    nextButton: "text-white data-[hover=true]:bg-card-light",
+                                }}
+                            />
+                        </PopoverContent>
+                    </Popover>
+                    {fieldState.error?.message && (
+                        <span className="font-montserrat font-semibold text-[12.8px] text-error">
+                            {fieldState.error.message}
+                        </span>
+                    )}
+                </div>
             );
         }}
     />

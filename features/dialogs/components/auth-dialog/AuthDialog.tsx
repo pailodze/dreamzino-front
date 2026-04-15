@@ -43,8 +43,6 @@ const AuthDialog: FC<Props> = (props) => {
         isLoading,
         isValid,
         reset,
-        setValue,
-        trigger,
         errorMessage,
         setErrorMessage,
         isTotpChallenge,
@@ -205,7 +203,9 @@ const AuthDialog: FC<Props> = (props) => {
 
     return (
         <Dialog
-            className="max-w-[584px]"
+            className="max-w-[584px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
+            classNames={{ wrapper: "max-md:!items-end" }}
+            bodyClassName={`max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
             title={dialogTitle}
             isOpen={props.isOpen}
             id={props.id}
@@ -298,18 +298,12 @@ const AuthDialog: FC<Props> = (props) => {
                         ) : (
                             <AuthForm
                                 control={control}
-                                setValue={setValue}
-                                trigger={trigger}
                                 selectedTab={selectedTab}
                                 isLoading={isLoading}
                                 isFormValid={isValid}
                                 buttonText={isSignUp ? "Next" : t('signIn')}
                                 errorMessage={errorMessage}
                                 onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
-                                extendedRegistration={extendedRegistration}
-                                registrationStep={registrationStep}
-                                onContinue={() => setRegistrationStep(2)}
-                                onBack={() => setRegistrationStep(1)}
                             />
                         )}
                     </form>

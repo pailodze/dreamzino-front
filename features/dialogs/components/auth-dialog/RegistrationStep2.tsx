@@ -65,13 +65,13 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
             )}
 
             {/* First / Last name */}
-            <div className="flex gap-4">
+            <div className="flex flex-col md:flex-row gap-4">
                 <IconTextField control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
                 <IconTextField control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
             </div>
 
             {/* DOB / Gender */}
-            <div className="flex gap-4">
+            <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
                     <DateOfBirthField control={control} name="dateOfBirth"/>
                 </div>
@@ -86,7 +86,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
             </div>
 
             {/* Phone / Postcode */}
-            <div className="flex gap-4">
+            <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
                     <PhoneField
                         control={control}
@@ -102,7 +102,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
             <IconTextField control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
 
             {/* Country / Currency */}
-            <div className="flex gap-4">
+            <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
                     <IconSelect
                         control={control}
@@ -144,7 +144,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                     type="submit"
                     isLoading={isLoading}
                     isDisabled={!isFormValid}
-                    className="min-w-[170px]"
+                    className="w-full md:w-auto md:min-w-[170px]"
                 >
                     Create Account
                 </Button>
