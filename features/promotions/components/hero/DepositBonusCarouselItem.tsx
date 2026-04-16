@@ -5,23 +5,13 @@ import { useTranslations } from "next-intl";
 import { IUser } from "@/types/user";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
+import HeroPlayButton from "./HeroPlayButton";
 
 interface Props {
   user: IUser | null;
 }
 
-const playButtonBaseClass =
-  "relative flex items-center justify-center rounded-full border-2 border-[#49b5f5] font-alexandria font-semibold text-white whitespace-nowrap transition-transform active:scale-[0.98]";
-
-const playButtonBaseStyle = {
-  backgroundImage: "linear-gradient(to right, #30397b, #5868e1)",
-  boxShadow:
-    "0 4px 4px rgba(0,0,0,0.25), 0 0 24px rgba(88,104,225,0.54)",
-  textShadow: "0 0 12px rgba(0,0,0,0.7)",
-};
-
-const playButtonInnerGlow =
-  "pointer-events-none absolute -inset-0.5 rounded-full shadow-[inset_0_5px_12px_rgba(73,181,245,0.7),inset_0_-5px_12px_rgba(73,181,245,0.7)]";
+const headingShadow = { textShadow: "0 1px 0 rgba(0,0,0,0.5)" };
 
 const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
   const t = useTranslations("hero");
@@ -53,7 +43,7 @@ const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
           <div className="relative flex flex-col items-center gap-4 -mb-5">
             <div
               className="flex flex-col items-center text-center whitespace-nowrap"
-              style={{ textShadow: "0 1px 0 rgba(0,0,0,0.5)" }}
+              style={headingShadow}
             >
               <span className="font-montserrat font-bold text-[10px] leading-4 text-white">
                 {t("todayOnly")}
@@ -62,15 +52,9 @@ const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
                 {t("newDepositTitle")}
               </span>
             </div>
-            <button
-              type="button"
-              onClick={onClick}
-              className={`${playButtonBaseClass} px-16 py-2 text-[16px] leading-6`}
-              style={playButtonBaseStyle}
-            >
+            <HeroPlayButton size="mobile" onClick={onClick}>
               {t("play")}
-              <span aria-hidden className={playButtonInnerGlow} />
-            </button>
+            </HeroPlayButton>
           </div>
         </div>
       </div>
@@ -93,20 +77,14 @@ const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
               </span>
               <h2
                 className="font-alexandria font-bold text-[39px] leading-[46.8px] text-white max-w-[550px]"
-                style={{ textShadow: "0 1px 0 rgba(0,0,0,0.5)" }}
+                style={headingShadow}
               >
                 {t("newDepositTitleDesktop")}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={onClick}
-              className={`${playButtonBaseClass} px-20 py-3 text-[25px] leading-[35px]`}
-              style={playButtonBaseStyle}
-            >
+            <HeroPlayButton size="desktop" onClick={onClick}>
               {t("play")}
-              <span aria-hidden className={playButtonInnerGlow} />
-            </button>
+            </HeroPlayButton>
           </div>
         </div>
       </div>
