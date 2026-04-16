@@ -23,10 +23,12 @@ interface Props<T extends FieldValues> {
     coerce?: (raw: string) => unknown;
     toKey?: (value: unknown) => string | undefined;
     popoverMinWidth?: number;
+    wrapperClassName?: string;
 }
 
 const IconSelect = <T extends FieldValues>({
-    control, name, placeholder, options, renderSelected, startContent, coerce, toKey, popoverMinWidth = 220,
+    control, name, placeholder, options, renderSelected, startContent, coerce, toKey,
+    popoverMinWidth = 220, wrapperClassName,
 }: Props<T>) => (
     <Controller
         name={name}
@@ -35,7 +37,7 @@ const IconSelect = <T extends FieldValues>({
             const key = toKey ? toKey(field.value) : (field.value ? String(field.value) : undefined);
             const selected = options.find(o => o.key === key);
             return (
-                <div className="flex flex-col gap-2 w-full">
+                <div className={`flex flex-col gap-2 w-full ${wrapperClassName ?? ""}`}>
                     <Select
                         aria-label={placeholder}
                         isVirtualized={false}

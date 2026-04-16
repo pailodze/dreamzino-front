@@ -7,16 +7,17 @@ interface Props<T extends FieldValues> extends Omit<InputHTMLAttributes<HTMLInpu
     icon?: ReactNode;
     type?: "text" | "tel" | "number";
     transform?: (raw: string) => string;
+    wrapperClassName?: string;
 }
 
-const IconTextInput = <T extends FieldValues>({
-    control, name, icon, type = "text", transform, className, ...input
+const IconInput = <T extends FieldValues>({
+    control, name, icon, type = "text", transform, className, wrapperClassName, ...input
 }: Props<T>) => (
     <Controller
         name={name}
         control={control}
         render={({ field, fieldState }) => (
-            <div className="flex flex-col gap-2 w-full">
+            <div className={`flex flex-col gap-2 w-full ${wrapperClassName ?? ""}`}>
                 <div className={`flex items-center h-12 rounded-xl bg-[#151822] border pl-4 pr-4 gap-3 transition-colors ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"}`}>
                     {icon && <span className="text-secondary-icon flex-shrink-0 flex items-center justify-center w-[14px]">{icon}</span>}
                     <input
@@ -41,4 +42,4 @@ const IconTextInput = <T extends FieldValues>({
     />
 );
 
-export default IconTextInput;
+export default IconInput;

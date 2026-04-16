@@ -1,5 +1,6 @@
 import { FC, useMemo } from "react";
 import { Control, useWatch } from "react-hook-form";
+import { CalendarDate } from "@internationalized/date";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
@@ -7,18 +8,22 @@ import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-var
 import UserGlyph from "@/components/ui/icons/glyphs/UserGlyph";
 import PostcodeGlyph from "@/components/ui/icons/glyphs/PostcodeGlyph";
 import AddressGlyph from "@/components/ui/icons/glyphs/AddressGlyph";
+import CalendarGlyph from "@/components/ui/icons/glyphs/CalendarGlyph";
+import PhoneGlyph from "@/components/ui/icons/glyphs/PhoneGlyph";
 import Flag from "@/components/ui/Flag";
 import CurrencyIcon from "@/components/ui/CurrencyIcon";
 
-import IconTextInput from "./fields/IconTextInput";
-import IconSelect, { IconSelectOption } from "./fields/IconSelect";
-import PhoneInput from "./fields/PhoneInput";
-import DateOfBirthInput from "./fields/DateOfBirthInput";
+import IconInput from "@/components/ui/icon-input/IconInput";
+import IconSelect, { IconSelectOption } from "@/components/ui/icon-select/IconSelect";
+import PhoneInput from "@/components/ui/phone-input/PhoneInput";
+import DatePickerSelect from "@/components/ui/date-picker-select/DatePickerSelect";
 
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { GENDER_OPTIONS } from "@/features/dialogs/constants/auth-dialog/genders";
 import { useCurrencies } from "@/features/dialogs/hooks/auth-dialog/use-currencies";
 import { useCountries } from "@/features/dialogs/hooks/auth-dialog/use-countries";
+
+const MIN_AGE_YEARS = 18;
 
 interface Props {
     control: Control<IAuthForm>;
@@ -57,6 +62,11 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
     const currencyId = useWatch({ control, name: "currencyId" });
     const selectedCurrency = currencies.find(c => c.id === currencyId);
 
+    const dobMaxDate = useMemo(() => {
+        const now = new Date();
+        return new CalendarDate(now.getFullYear() - MIN_AGE_YEARS, now.getMonth() + 1, now.getDate());
+    }, []);
+
     return (
         <div className="flex flex-col gap-4">
             {errorMessage && (
@@ -67,14 +77,20 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
 
             {/* First / Last name */}
             <div className="flex flex-col md:flex-row gap-4">
-                <IconTextInput control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
-                <IconTextInput control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
+                <IconInput control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
+                <IconInput control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
             </div>
 
             {/* DOB / Gender */}
             <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
-                    <DateOfBirthInput control={control} name="dateOfBirth"/>
+                    <DatePickerSelect
+                        control={control}
+                        name="dateOfBirth"
+                        placeholder="Date of birth"
+                        icon={<CalendarGlyph/>}
+                        maxDate={dobMaxDate}
+                    />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
                     <IconSelect
@@ -93,14 +109,15 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                         control={control}
                         phoneName="phone"
                         countryCodeName="phoneCountryCode"
+                        icon={<PhoneGlyph/>}
                     />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconTextInput control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
+                    <IconInput control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
                 </div>
             </div>
 
-            <IconTextInput control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
+            <IconInput control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
 
             {/* Country / Currency */}
             <div className="flex flex-row gap-4">
@@ -136,7 +153,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                 </div>
             </div>
 
-            <IconTextInput control={control} name="city" placeholder="City"/>
+            <IconInput control={control} name="city" placeholder="City"/>
 
             <div className="flex justify-center pt-2">
                 <Button

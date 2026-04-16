@@ -1,7 +1,6 @@
-import { Key } from "react";
+import { Key, ReactNode } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import { Select, SelectItem } from "@heroui/select";
-import PhoneGlyph from "@/components/ui/icons/glyphs/PhoneGlyph";
 import ChevronSmallDownIcon from "@/components/ui/icons/ChevronSmallDownIcon";
 import Flag from "@/components/ui/Flag";
 import { COUNTRY_DIAL_CODES } from "@/lib/country-dial-codes";
@@ -13,10 +12,12 @@ interface Props<T extends FieldValues> {
     phoneName: FieldPath<T>;
     countryCodeName: FieldPath<T>;
     placeholder?: string;
+    icon?: ReactNode;
+    wrapperClassName?: string;
 }
 
 const PhoneInput = <T extends FieldValues>({
-    control, phoneName, countryCodeName, placeholder = "Phone",
+    control, phoneName, countryCodeName, placeholder = "Phone", icon, wrapperClassName,
 }: Props<T>) => (
     <Controller
         name={phoneName}
@@ -30,12 +31,12 @@ const PhoneInput = <T extends FieldValues>({
                     const selected = COUNTRY_DIAL_CODES.find(c => c.code === ccValue);
                     const hasCode = !!ccValue;
                     return (
-                        <div className="flex flex-col gap-2 w-full">
+                        <div className={`flex flex-col gap-2 w-full ${wrapperClassName ?? ""}`}>
                             <div
                                 className={`flex items-center h-12 rounded-xl bg-[#151822] border ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"} pl-3 pr-4 gap-3 transition-colors`}
                             >
                                 <div className="flex items-center gap-1.5 flex-shrink-0">
-                                    <span className="text-secondary-icon flex items-center justify-center w-[14px] h-[14px]"><PhoneGlyph/></span>
+                                    {icon && <span className="text-secondary-icon flex items-center justify-center w-[14px] h-[14px]">{icon}</span>}
                                     <div className="flex items-center pr-3 py-1.5 border-r border-secondary-stroke">
                                         <Select
                                             aria-label="Phone country code"

@@ -1,20 +1,25 @@
+import { ReactNode } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
 import { Calendar } from "@heroui/calendar";
-import { parseDate, CalendarDate, type DateValue } from "@internationalized/date";
+import { parseDate, type DateValue } from "@internationalized/date";
 import dayjs from "dayjs";
-import CalendarGlyph from "@/components/ui/icons/glyphs/CalendarGlyph";
 import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
 
 interface Props<T extends FieldValues> {
     control: Control<T>;
     name: FieldPath<T>;
-    placeholder?: string;
-    minAge?: number;
+    placeholder: string;
+    icon?: ReactNode;
+    minDate?: DateValue;
+    maxDate?: DateValue;
+    displayFormat?: string;
+    wrapperClassName?: string;
 }
 
-const DateOfBirthInput = <T extends FieldValues>({
-    control, name, placeholder = "Date of birth", minAge = 18,
+const DatePickerSelect = <T extends FieldValues>({
+    control, name, placeholder, icon, minDate, maxDate,
+    displayFormat = "DD / MM / YYYY", wrapperClassName,
 }: Props<T>) => (
     <Controller
         name={name}
@@ -24,19 +29,17 @@ const DateOfBirthInput = <T extends FieldValues>({
             if (field.value) {
                 try { dateValue = parseDate(field.value as string); } catch { /* ignore */ }
             }
-            const now = new Date();
-            const maxDate = new CalendarDate(now.getFullYear() - minAge, now.getMonth() + 1, now.getDate());
-            const display = field.value ? dayjs(field.value as string).format("DD / MM / YYYY") : placeholder;
+            const display = field.value ? dayjs(field.value as string).format(displayFormat) : placeholder;
             const filled = !!field.value;
             return (
-                <div className="flex flex-col gap-2 w-full">
+                <div className={`flex flex-col gap-2 w-full ${wrapperClassName ?? ""}`}>
                     <Popover placement="bottom-start" offset={6} shouldCloseOnBlur>
                         <PopoverTrigger>
                             <button
                                 type="button"
                                 className={`flex items-center h-12 rounded-xl bg-[#151822] border pl-4 pr-4 gap-3 transition-colors ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"} w-full justify-between cursor-pointer`}
                             >
-                                <span className="text-secondary-icon flex-shrink-0 flex items-center justify-center w-[14px]"><CalendarGlyph/></span>
+                                {icon && <span className="text-secondary-icon flex-shrink-0 flex items-center justify-center w-[14px]">{icon}</span>}
                                 <span className={`flex-1 text-left font-montserrat font-semibold text-[14px] ${filled ? "text-white" : "text-text-secondary"}`}>
                                     {display}
                                 </span>
@@ -48,6 +51,7 @@ const DateOfBirthInput = <T extends FieldValues>({
                                 aria-label={placeholder}
                                 value={dateValue}
                                 onChange={(v) => field.onChange(v ? v.toString() : "")}
+                                minValue={minDate}
                                 maxValue={maxDate}
                                 showMonthAndYearPickers
                                 classNames={{
@@ -87,4 +91,4 @@ const DateOfBirthInput = <T extends FieldValues>({
     />
 );
 
-export default DateOfBirthInput;
+export default DatePickerSelect;
