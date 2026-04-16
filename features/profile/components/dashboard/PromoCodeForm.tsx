@@ -6,7 +6,7 @@ import {useState} from "react";
 import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import Button from "@/components/ui/button/Button";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import {addToast} from "@heroui/toast";
 import {redeemBonusCode} from "@/features/profile/actions";
 import PromoCodeIcon from "@/components/ui/icons/PromoCodeIcon";
@@ -67,7 +67,7 @@ const PromoCodeForm = ({isKycVerified, kycStatus, isEmailVerified, email}: Promo
     return (
         <form className='w-full' onSubmit={isKycVerified ? handleSubmit(onSubmit) : (e) => e.preventDefault()}>
             <div className='flex flex-col gap-3'>
-                <Input name={'bonusCode'} inputWrapperClassName='bg-[#00051459] group-data-[disabled=true]:!bg-[#1A172699] group-data-[disabled=true]:!border-1 group-data-[disabled=true]:!border-[#FFFFFF14]' label='Promo Code'
+                <TextInput name={'bonusCode'} inputWrapperClassName='bg-[#00051459] group-data-[disabled=true]:!bg-[#1A172699] group-data-[disabled=true]:!border-1 group-data-[disabled=true]:!border-[#FFFFFF14]' label='Promo Code'
                        control={control} placeholder='Enter promo code' isDisabled={!isKycVerified}/>
                 <div className='flex flex-col gap-2 md:self-end md:max-w-[319px]'>
                     {isKycVerified ? (

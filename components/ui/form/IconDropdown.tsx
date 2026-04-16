@@ -5,7 +5,7 @@ import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
 
 type SharedSelection = "all" | Set<Key>;
 
-export interface IconSelectOption {
+export interface IconDropdownOption {
     key: string;
     label: string;
     leading?: ReactNode;
@@ -17,18 +17,16 @@ interface Props<T extends FieldValues> {
     control: Control<T>;
     name: FieldPath<T>;
     placeholder: string;
-    options: IconSelectOption[];
-    renderSelected?: (opt: IconSelectOption) => ReactNode;
+    options: IconDropdownOption[];
+    renderSelected?: (opt: IconDropdownOption) => ReactNode;
     startContent?: ReactNode;
     coerce?: (raw: string) => unknown;
     toKey?: (value: unknown) => string | undefined;
-    popoverMinWidth?: number;
     wrapperClassName?: string;
 }
 
-const IconSelect = <T extends FieldValues>({
-    control, name, placeholder, options, renderSelected, startContent, coerce, toKey,
-    popoverMinWidth = 220, wrapperClassName,
+const IconDropdown = <T extends FieldValues>({
+    control, name, placeholder, options, renderSelected, startContent, coerce, toKey, wrapperClassName,
 }: Props<T>) => (
     <Controller
         name={name}
@@ -65,7 +63,7 @@ const IconSelect = <T extends FieldValues>({
                             listbox: "p-1",
                             listboxWrapper: "max-h-[240px] overflow-y-auto overscroll-contain",
                         }}
-                        popoverProps={{ offset: 4, style: { minWidth: popoverMinWidth } }}
+                        popoverProps={{ offset: 4 }}
                     >
                         {options.map(opt => (
                             <SelectItem
@@ -93,4 +91,4 @@ const IconSelect = <T extends FieldValues>({
     />
 );
 
-export default IconSelect;
+export default IconDropdown;

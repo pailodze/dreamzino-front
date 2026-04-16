@@ -2,12 +2,14 @@ import { Input as HeroUIInput } from "@heroui/input";
 import { Controller, Control, FieldValues, Path } from "react-hook-form";
 import { ReactNode } from "react";
 
-export interface InputProps<T extends FieldValues> {
+export interface TextInputProps<T extends FieldValues> {
     name: string;
     control: Control<T>;
     label?: string;
     placeholder?: string;
     type?: string;
+    icon?: ReactNode;
+    transform?: (raw: string) => string;
     startContent?: ReactNode;
     endContent?: ReactNode;
     labelEndContent?: ReactNode;
@@ -23,12 +25,14 @@ export interface InputProps<T extends FieldValues> {
     onBlur?: () => void;
 }
 
-const Input = <T extends FieldValues,>({
+const TextInput = <T extends FieldValues,>({
     name,
     control,
     label,
     placeholder,
     type = "text",
+    icon,
+    transform,
     startContent,
     endContent,
     labelEndContent,
@@ -42,7 +46,7 @@ const Input = <T extends FieldValues,>({
     inputId,
     onFocus,
     onBlur,
-}: InputProps<T>) => {
+}: TextInputProps<T>) => {
     const sizeClasses = {
         md: {
             inputWrapper: "rounded-[8px] min-h-[44px]  py-3.5 px-4",
@@ -72,9 +76,16 @@ const Input = <T extends FieldValues,>({
                     <HeroUIInput
                         id={inputId ?? field.name}
                         {...field}
+                        value={(field.value as string | undefined) ?? ""}
+                        onChange={(e) => {
+                            const raw = e.target.value;
+                            field.onChange(transform ? transform(raw) : raw);
+                        }}
                         type={type}
                         placeholder={placeholder}
-                        startContent={startContent}
+                        startContent={startContent ?? (icon ? (
+                            <span className="text-secondary-icon flex-shrink-0 flex items-center justify-center w-[14px] mr-1.5">{icon}</span>
+                        ) : undefined)}
                         endContent={endContent}
                         isDisabled={isDisabled}
                         isInvalid={!!error}
@@ -85,7 +96,7 @@ const Input = <T extends FieldValues,>({
                         }}
                         classNames={{
                             base: "w-full",
-                            inputWrapper: `!bg-[#151822] group-data-[hover=true]:!bg-[#151822] border-1 rounded-xl min-h-[48px] py-3 px-4 ${error
+                            inputWrapper: `!bg-[#151822] group-data-[hover=true]:!bg-[#151822] border-1 rounded-xl min-h-[48px] py-3 px-4 gap-3 ${error
                                 ? 'border-error data-[hover=true]:border-error'
                                 : 'border-[rgba(198,208,255,0.1)] group-data-[focus=true]:border-primary/60'
                                 } ${inputWrapperClassName || ''} !outline-none !ring-0 !ring-offset-0 shadow-none`,
@@ -103,4 +114,4 @@ const Input = <T extends FieldValues,>({
     );
 };
 
-export default Input;
+export default TextInput;

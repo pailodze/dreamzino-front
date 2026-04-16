@@ -32,9 +32,7 @@ const PhoneInput = <T extends FieldValues>({
                     const hasCode = !!ccValue;
                     return (
                         <div className={`flex flex-col gap-2 w-full ${wrapperClassName ?? ""}`}>
-                            <div
-                                className={`flex items-center h-12 rounded-xl bg-[#151822] border ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"} pl-3 pr-4 gap-3 transition-colors`}
-                            >
+                            <div className={`flex items-center h-12 rounded-xl bg-[#151822] border ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"} pl-3 pr-4 gap-3 transition-colors`}>
                                 <div className="flex items-center gap-1.5 flex-shrink-0">
                                     {icon && <span className="text-secondary-icon flex items-center justify-center w-[14px] h-[14px]">{icon}</span>}
                                     <div className="flex items-center pr-3 py-1.5 border-r border-secondary-stroke">

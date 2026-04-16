@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { Modal, ModalContent, ModalHeader } from "@heroui/modal";
 import { useForm } from "react-hook-form";
-import SearchInput from "@/components/ui/input/SearchInput";
+import SearchInput from "@/components/ui/form/SearchInput";
 import { Button } from "@heroui/button";
 import LanguagePicker from "@/features/dialogs/components/language-switcher-dialog/LanguagePicker";
 

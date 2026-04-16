@@ -6,7 +6,7 @@ import { userService } from "@/features/profile/services/user";
 import { addToast } from "@heroui/toast";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import Dialog from "@/features/dialogs/components/Dialog";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import { Button } from "@heroui/button";
 import PasswordLinkSentIcon from "@/components/ui/icons/PasswordLinkSentIcon";
 
@@ -59,7 +59,7 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
     >
       {!isSubmitted ? (
         <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col gap-5">
-          <Input
+          <TextInput
             placeholder="Enter your email"
             label="Email"
             name="email"

@@ -17,7 +17,7 @@ interface Props<T extends FieldValues> {
     wrapperClassName?: string;
 }
 
-const DatePickerSelect = <T extends FieldValues>({
+const DatePicker = <T extends FieldValues>({
     control, name, placeholder, icon, minDate, maxDate,
     displayFormat = "DD / MM / YYYY", wrapperClassName,
 }: Props<T>) => (
@@ -91,4 +91,4 @@ const DatePickerSelect = <T extends FieldValues>({
     />
 );
 
-export default DatePickerSelect;
+export default DatePicker;

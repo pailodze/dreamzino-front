@@ -4,7 +4,7 @@ import {FC, Key, useState, useCallback, useEffect, useRef, useMemo} from "react"
 
 type SharedSelection = "all" | Set<Key>;
 import {IDialogProps} from "@/types/dialog-props";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import {useForm, Controller} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -340,7 +340,7 @@ const ClaimBonusByPhoneOtpDialog: FC<ClaimBonusByPhoneOtpDialogProps> = (props) 
                         )}
                         {otpSent && (
                             <>
-                                <Input
+                                <TextInput
                                     label={t('otpLabel')}
                                     placeholder={t('otpPlaceholder')}
                                     name='otpCode'

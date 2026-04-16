@@ -1,11 +1,11 @@
 import { FieldValues } from "react-hook-form";
-import Input, {InputProps} from "@/components/ui/input/Input";
+import TextInput, {TextInputProps} from "@/components/ui/form/TextInput";
 import SearchIcon from "@/components/ui/icons/SearchIcon";
 
 
-const SearchInput = <T extends FieldValues>(props: InputProps<T>) => {
+const SearchInput = <T extends FieldValues>(props: TextInputProps<T>) => {
   return (
-    <Input
+    <TextInput
       {...props}
       image={<SearchIcon width="24px" height="24px"/>}/>
   );

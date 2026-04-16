@@ -1,5 +1,5 @@
-import { InputSizeEnum } from "@/components/ui/input/types/enums/input-size";
-import Input from "@/components/ui/input/Input";
+import { InputSizeEnum } from "@/types/enums/input-size";
+import TextInput from "@/components/ui/form/TextInput";
 import SearchIcon from "@/components/ui/icons/SearchIcon";
 import useSearchStore from "@/features/search/stores";
 import TagItem from "@/features/dialogs/components/search-dialog/TagItem";
@@ -35,7 +35,7 @@ const SearchInput = () => {
         ["--custom-padding" as never]: `${selectedTags.length * (100 + 12) + 8}px`,
       }}
     >
-      <Input
+      <TextInput
         onFocusChange={setIsSearchFocused}
         onKeyUp={(e) => {
           if (e.code !== "Backspace") return;

@@ -1,8 +1,8 @@
-import { InputSizeEnum } from "@/components/ui/input/types/enums/input-size";
+import { InputSizeEnum } from "@/types/enums/input-size";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import { ReactNode } from "react";
 import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
@@ -28,7 +28,7 @@ const WalletInput = <T extends FieldValues>(props: Props<T>) => {
   const isDisabled = props.isDisabled ?? true;
 
   const inputContent = (
-    <Input
+    <TextInput
       type={props.type}
       image={props.startContent}
       isDisabled={isDisabled}

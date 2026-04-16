@@ -5,7 +5,7 @@ import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import PasswordInput from "@/components/ui/password-input/PasswordInput";
 import { Checkbox } from "@heroui/checkbox";
 import { Controller } from "react-hook-form";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { AuthActionType } from "@/features/dialogs/types/auth-dialog/auth-action";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
@@ -38,7 +38,7 @@ const AuthForm: FC<Props> = ({
             )}
 
             <div className="flex flex-col gap-1">
-                <Input
+                <TextInput
                     placeholder="E-mail"
                     control={control}
                     name="email"

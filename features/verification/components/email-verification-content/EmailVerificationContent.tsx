@@ -6,7 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Button } from "@heroui/button";
 import { addToast } from "@heroui/toast";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import { resendEmail, updateEmail, verifyEmailCode } from "@/features/profile/actions";
 import useAuthStore from "@/store/auth";
 
@@ -178,7 +178,7 @@ const EmailVerificationContent: FC<EmailVerificationContentProps> = ({
       )}
       <form onSubmit={handleSubmit}>
         <div className="flex flex-col gap-5">
-          <Input
+          <TextInput
             name="email"
             control={form.control}
             label="Email Address"
@@ -187,7 +187,7 @@ const EmailVerificationContent: FC<EmailVerificationContentProps> = ({
             isDisabled={step === "code"}
           />
           {step === "code" && (
-            <Input
+            <TextInput
               name="code"
               control={form.control}
               label="Code"

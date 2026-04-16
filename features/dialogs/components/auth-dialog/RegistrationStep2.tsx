@@ -13,10 +13,10 @@ import PhoneGlyph from "@/components/ui/icons/glyphs/PhoneGlyph";
 import Flag from "@/components/ui/Flag";
 import CurrencyIcon from "@/components/ui/CurrencyIcon";
 
-import IconInput from "@/components/ui/icon-input/IconInput";
-import IconSelect, { IconSelectOption } from "@/components/ui/icon-select/IconSelect";
-import PhoneInput from "@/components/ui/phone-input/PhoneInput";
-import DatePickerSelect from "@/components/ui/date-picker-select/DatePickerSelect";
+import TextInput from "@/components/ui/form/TextInput";
+import IconDropdown, { IconDropdownOption } from "@/components/ui/form/IconDropdown";
+import PhoneInput from "@/components/ui/form/PhoneInput";
+import DatePicker from "@/components/ui/form/DatePicker";
 
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { GENDER_OPTIONS } from "@/features/dialogs/constants/auth-dialog/genders";
@@ -36,21 +36,22 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
     const { currencies } = useCurrencies();
     const { countries } = useCountries();
 
-    const countryOptions = useMemo<IconSelectOption[]>(
+    const countryOptions = useMemo<IconDropdownOption[]>(
         () => countries.map(c => ({
             key: c.isoCode,
-            label: c.name,
+            label: c.name.length > 15 ? `${c.name.slice(0, 14)}…` : c.name,
+            textValue: c.name,
             leading: <Flag code={c.isoCode} name={c.name} size={16}/>,
         })),
         [countries]
     );
 
-    const genderOptions = useMemo<IconSelectOption[]>(
+    const genderOptions = useMemo<IconDropdownOption[]>(
         () => GENDER_OPTIONS.map(o => ({ key: o.value, label: o.label })),
         []
     );
 
-    const currencyOptions = useMemo<IconSelectOption[]>(
+    const currencyOptions = useMemo<IconDropdownOption[]>(
         () => currencies.map(c => ({
             key: String(c.id),
             label: c.name,
@@ -77,14 +78,14 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
 
             {/* First / Last name */}
             <div className="flex flex-col md:flex-row gap-4">
-                <IconInput control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
-                <IconInput control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
+                <TextInput control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
+                <TextInput control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
             </div>
 
             {/* DOB / Gender */}
             <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
-                    <DatePickerSelect
+                    <DatePicker
                         control={control}
                         name="dateOfBirth"
                         placeholder="Date of birth"
@@ -93,7 +94,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                     />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconSelect
+                    <IconDropdown
                         control={control}
                         name="gender"
                         placeholder="Gender"
@@ -113,21 +114,20 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                     />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconInput control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
+                    <TextInput control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
                 </div>
             </div>
 
-            <IconInput control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
+            <TextInput control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
 
             {/* Country / Currency */}
             <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconSelect
+                    <IconDropdown
                         control={control}
                         name="country"
                         placeholder="Country"
                         options={countryOptions}
-                        popoverMinWidth={280}
                         renderSelected={(opt) => (
                             <>
                                 <Flag code={opt.key} name={opt.label} size={20}/>
@@ -137,7 +137,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                     />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconSelect
+                    <IconDropdown
                         control={control}
                         name="currencyId"
                         placeholder="Currency"
@@ -153,7 +153,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                 </div>
             </div>
 
-            <IconInput control={control} name="city" placeholder="City"/>
+            <TextInput control={control} name="city" placeholder="City"/>
 
             <div className="flex justify-center pt-2">
                 <Button

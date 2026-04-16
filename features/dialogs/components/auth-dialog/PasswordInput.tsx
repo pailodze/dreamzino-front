@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/form/TextInput";
 import EyeIcon from "@/components/ui/icons/EyeIcon";
 import { Control, FieldValues, Path } from "react-hook-form";
 import EyeOffIcon from "@/components/ui/icons/EyeOffIcon";
@@ -16,7 +16,7 @@ const PasswordInput = <T extends FieldValues>(props: Props<T>) => {
 
     return (
         <div>
-            <Input
+            <TextInput
                 type={showPassword ? "text" : "password"}
                 placeholder={props.placeholder}
                 control={props.control}
