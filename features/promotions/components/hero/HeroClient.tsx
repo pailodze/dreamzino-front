@@ -21,13 +21,13 @@ export interface HeroClientProps {
 }
 
 function renderSlide(banner: HeroBannerPublic, user: IUser | null) {
-  if (
-    banner.bannerType === BannerType.COMPONENT &&
-    banner.componentKey === ComponentKey.DEPOSIT_BONUS
-  ) {
+  if (banner.bannerType === BannerType.IMAGE) {
+    return <ImageBanner banner={banner} />;
+  }
+  if (banner.componentKey === ComponentKey.DEPOSIT_BONUS) {
     return <DepositBonusCarouselItem user={user} />;
   }
-  return <ImageBanner banner={banner} />;
+  return null;
 }
 
 export const HeroClient = ({ user, banners }: HeroClientProps) => {
