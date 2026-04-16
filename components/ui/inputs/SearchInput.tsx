@@ -1,5 +1,5 @@
 import { FieldValues } from "react-hook-form";
-import TextInput, {TextInputProps} from "@/components/ui/form/TextInput";
+import TextInput, {TextInputProps} from "@/components/ui/inputs/TextInput";
 import SearchIcon from "@/components/ui/icons/SearchIcon";
 
 
