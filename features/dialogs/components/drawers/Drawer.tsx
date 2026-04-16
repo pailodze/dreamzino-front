@@ -1,5 +1,5 @@
 import { IDialogProps } from "@/types/dialog-props";
-import { FC, PropsWithChildren } from "react";
+import { FC, PropsWithChildren, ReactNode } from "react";
 import { DrawerBody, DrawerContent, DrawerHeader, Drawer as HeroUIDrawer, DrawerProps as HeroUIDrawerProps } from "@heroui/drawer";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { Button } from "@heroui/button";
@@ -7,9 +7,16 @@ import CloseIcon from "@/components/ui/icons/CloseIcon";
 import clsx from "clsx";
 
 export type DrawerProps = IDialogProps &
-    HeroUIDrawerProps &
+    Omit<HeroUIDrawerProps, "header"> &
     PropsWithChildren & {
         title?: string;
+        header?: {
+            title?: string;
+            className?: string;
+            startContent?: ReactNode;
+            image?: ReactNode;
+            onCloseButtonClick?: () => void;
+        };
         classNames?: {
             base?: string;
             backdrop?: string;
@@ -24,32 +31,35 @@ export type DrawerProps = IDialogProps &
 const Drawer: FC<DrawerProps> = (props) => {
     const { close } = useDialog();
 
+    const { header, classNames, title, children, ...rest } = props;
     const onClose = () => close(props.id);
 
     return <HeroUIDrawer
-      {...props}
+      {...rest}
       onClose={onClose}
       isOpen={props.isOpen}
       hideCloseButton={true}
       classNames={{
-        base: clsx(props.classNames?.base, 'bg-transparent'),
-        backdrop: clsx('backdrop-blur-[4px] bg-overlay !backdrop-opacity-100', props.classNames?.backdrop),
-        wrapper: props.classNames?.wrapper,
+        base: clsx(classNames?.base, 'bg-transparent'),
+        backdrop: clsx('backdrop-blur-[4px] bg-overlay !backdrop-opacity-100', classNames?.backdrop),
+        wrapper: classNames?.wrapper,
       }}
     >
-      <DrawerContent className={clsx("p-0 bg-elevation rounded-t-[16px]", props.classNames?.content)}>
-        {props.title && (
-          <DrawerHeader className={clsx("p-4 pb-0 flex items-center justify-between", props.classNames?.header)}>
+      <DrawerContent className={clsx("p-0 bg-elevation rounded-t-[16px]", classNames?.content)}>
+        {(title || header?.title) && (
+          <DrawerHeader className={clsx("p-4 pb-0 flex items-center justify-between", classNames?.header, header?.className)}>
+            {header?.startContent}
+            {header?.image}
             <h2 className="text-white font-gilroy font-bold text-[18px] leading-[28px]">
-              {props.title}
+              {title ?? header?.title}
             </h2>
-            <Button onPress={onClose} className="w-10 h-10 min-h-10 min-w-10 p-[15.5px] bg-[#00000040] rounded-[12px]">
+            <Button onPress={header?.onCloseButtonClick ?? onClose} className="w-10 h-10 min-h-10 min-w-10 p-[15.5px] bg-[#00000040] rounded-[12px]">
               <CloseIcon className="flex-shrink-0 w-[9px] h-[9px]" width="9" height="9" />
             </Button>
           </DrawerHeader>
         )}
-        <DrawerBody className={clsx("p-4 no-scrollbar overflow-y-auto overflow-x-visible", props.classNames?.body)}>
-          {props.children}
+        <DrawerBody className={clsx("p-4 no-scrollbar overflow-y-auto overflow-x-visible", classNames?.body)}>
+          {children}
         </DrawerBody>
       </DrawerContent>
     </HeroUIDrawer>

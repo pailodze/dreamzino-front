@@ -95,7 +95,7 @@ export default function DepositCallbackPage() {
   }
 
   const isSuccess = result?.status === "SUCCESS";
-  const isPending = result?.status === "PENDING";
+  const isPending = (result?.status as string | undefined) === "PENDING";
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6">

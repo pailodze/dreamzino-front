@@ -34,7 +34,7 @@ export const useWallet = () => {
       const storedCryptoName = withdrawFormStore.cryptoName;
       if (storedCryptoName) {
         setSelectedCryptoName(storedCryptoName);
-      } else {
+      } else if (res.data) {
         setSelectedCryptoName(res.data.activeCryptoCurrency);
       }
     });

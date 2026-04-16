@@ -133,7 +133,7 @@ const SideNav: FC<Props> = (props) => {
                 onChange={(e) => onSelectChange(e.target.value)}
                 popoverProps={{
                   offset: 8,
-                  placement: "bottom-start",
+                  placement: "right-end",
                   shouldFlip: false,
                 }}
                 classNames={{

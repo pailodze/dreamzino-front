@@ -19,7 +19,7 @@ const useBalanceStore = create<BalanceState>((set, get) => ({
     }
     const res = await baseFetch<IBalance[]>("user/balances");
     if (res.ok) {
-      set({ balances: res.data, isLoading: false });
+      set({ balances: res.data ?? [], isLoading: false });
     } else {
       set({ isLoading: false });
     }

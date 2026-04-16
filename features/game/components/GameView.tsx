@@ -42,8 +42,8 @@ const GameView = ({ categories }: Props) => {
     useEffect(() => {
         if (!data) return;
         setIsPaginationLoading(true);
-        setGames(data.data)
-        setTotalGamesCount(data.totalElements);
+        setGames(data.data ?? [])
+        setTotalGamesCount(data.totalElements ?? 0);
 
         setIsPaginationLoading(false);
     }, [data, setGames, setIsPaginationLoading, setTotalGamesCount])

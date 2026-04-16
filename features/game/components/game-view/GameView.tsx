@@ -61,10 +61,11 @@ const GameView: FC<Props> = ({ title, icon, query }) => {
 
     useEffect(() => {
         if (!data) return;
-        setTotalElementsCount(data.totalElements);
+        setTotalElementsCount(data.totalElements ?? 0);
         if (data?.data) {
+            const items = data.data;
             setGames((prev) => {
-                return page ? [...prev, ...data.data] : [...data.data];
+                return page ? [...prev, ...items] : [...items];
             });
         }
 

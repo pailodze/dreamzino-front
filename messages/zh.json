@@ -397,7 +397,11 @@
     "pay": "支付",
     "noBetsYet": "目前还没有人下注。",
     "newSlots": "New Slots",
-    "miniGames": "Mini Games"
+    "miniGames": "Mini Games",
+    "noResults": "No results for \"{query}\"",
+    "history": "Search history",
+    "popularTags": "Popular",
+    "clearHistory": "Clear history ({count})"
   },
   "casino": {
     "epicBitcoinEthereum": "超棒的比特币和以太坊赌场体验！",

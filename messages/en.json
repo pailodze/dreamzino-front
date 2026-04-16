@@ -405,7 +405,11 @@
     "pay": "Pay",
     "noBetsYet": "No bets yet",
     "newSlots": "New Slots",
-    "miniGames": "Mini Games"
+    "miniGames": "Mini Games",
+    "noResults": "No results for \"{query}\"",
+    "history": "Search history",
+    "popularTags": "Popular",
+    "clearHistory": "Clear history ({count})"
   },
   "casino": {
     "epicBitcoinEthereum": "Epic Bitcoin & Ethereum Casino Fun!",

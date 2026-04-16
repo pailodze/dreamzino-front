@@ -5,7 +5,7 @@ import Dialog from "@/features/dialogs/components/Dialog";
 import {IDialogProps} from "@/types/dialog-props";
 import TextInput from "@/components/ui/form/TextInput";
 import * as yup from "yup";
-import {useForm} from "react-hook-form";
+import {useForm, type Resolver} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import Button from "@/components/ui/button/Button";
 import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
@@ -44,15 +44,15 @@ const UpdateNicknameDialog: FC<Props> = (props) => {
     const { isMobile } = useViewport();
     const { fetchUser } = useAuthStore();
 
-    const {data: userData} = useSWR<{data: IUser}>(
+    const {data: userData} = useSWR(
         !props.currentNickname ? "auth/user" : null,
-        baseFetch
+        baseFetch<IUser>,
     );
 
     const currentNickname = props.currentNickname ?? userData?.data?.nickname ?? "";
 
     const { control, handleSubmit, setError, watch, formState: { isValid }, reset } = useForm<ISetNicknameForm>({
-        resolver: yupResolver(validationSchema),
+        resolver: yupResolver(validationSchema) as Resolver<ISetNicknameForm>,
         defaultValues: {
             nickname: currentNickname,
         }

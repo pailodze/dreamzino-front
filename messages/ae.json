@@ -397,7 +397,11 @@
     "pay": "يدفع",
     "noBetsYet": "لم يتم وضع أي رهانات حتى الآن",
     "newSlots": "New Slots",
-    "miniGames": "Mini Games"
+    "miniGames": "Mini Games",
+    "noResults": "No results for \"{query}\"",
+    "history": "Search history",
+    "popularTags": "Popular",
+    "clearHistory": "Clear history ({count})"
   },
   "casino": {
     "epicBitcoinEthereum": "متعة كازينو بيتكوين وإيثيريوم لا تُضاهى!",

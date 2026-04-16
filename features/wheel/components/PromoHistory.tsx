@@ -40,7 +40,7 @@ export default function PromoHistory({ className }: Props) {
 		() => userService.getWheelFreespinHistory({ dateFilter }),
 	);
 
-	const data = response?.ok ? response.data : [];
+	const data = response?.ok ? (response.data ?? []) : [];
 
 	return (
 		<div className={clsx("w-full h-full flex flex-col gap-[16px]", className)}>

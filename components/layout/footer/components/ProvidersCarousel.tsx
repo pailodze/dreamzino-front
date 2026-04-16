@@ -9,7 +9,8 @@ interface Provider {
   name: string;
   slug: string;
   imageUrl: string;
-  defaultCategorySlug?: string;
+  defaultCategorySlug?: string | null;
+  gameCount?: number;
 }
 
 interface Props {

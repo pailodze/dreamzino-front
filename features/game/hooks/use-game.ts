@@ -152,7 +152,7 @@
         }
 
         if (res.error === "GAME_COUNTRY_RESTRICTED_WITH_FREESPINS") {
-          setGameError({ ...res as unknown as {message: string,  rawMessage:string, status: number, providerName: string } })
+          setGameError({ ...(res as unknown as {message: string, rawMessage: string, status: number, providerName: string, title: string }) })
           return;
         }
 
@@ -168,7 +168,7 @@
           is_user_authorized: isUserAuthorized,
         });
 
-        setGameUrl(res.data.url);
+        if (res.data) setGameUrl(res.data.url);
         calculateAspectRatio();
       });
     }, [gameSlug, isDemo, isUserAuthorized, isUserFrozenOrSelfExcluded, open, t])

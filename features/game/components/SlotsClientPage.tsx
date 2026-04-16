@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import GameView from '@/features/game/components/GameView';
+import GameView from '@/features/game/components/game-view/GameView';
 import GameViewSlots from '@/features/game/components/GameView'
 import { useSlotsStore } from '@/features/game/stores';
 import { IGameCategory } from '@/types/game-category';

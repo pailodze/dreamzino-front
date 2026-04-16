@@ -12,25 +12,24 @@ const AuthButtons = () => {
     const { open } = useDialog();
     const t = useTranslations('auth');
     const pathname = usePathname();
-    const isCosmicCasino = pathname.includes("/cosmic-casino");
 
     if (pathname.includes('/instant50')) return null;
 
     const onClick = (type: AuthActionType) => {
         open(DialogsEnum.AuthDialog, {
             authType: type,
-            ...(isCosmicCasino ? { registrationSource: "cosmic-casino" } : {}),
         });
     }
 
     return (
         <div className="flex items-center gap-4">
-            <button
-                onClick={() => onClick("sign-in")}
-                className="font-montserrat font-semibold text-[14px] leading-[21px] text-white hover:text-text-primary transition-colors"
+            <Button
+                size={ButtonSizeEnum.MediumTransparent}
+                variant={ButtonVariantEnum.Transparent}
+                onClick={() => onClick("sign-up")}
             >
                 {t('signIn')}
-            </button>
+            </Button>
             <Button
                 size={ButtonSizeEnum.Medium}
                 variant={ButtonVariantEnum.Primary}

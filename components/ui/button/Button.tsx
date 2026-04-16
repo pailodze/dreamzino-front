@@ -1,14 +1,15 @@
 'use client'
+import { Button as HeroUIButton } from '@heroui/button';
 import clsx from "clsx";
-import {CSSProperties, FC} from "react";
-import {Button as HeroUIButton} from '@heroui/button';
-import {ButtonVariantEnum} from "./types/enums/button-variant";
-import {ButtonSizeEnum} from "./types/enums/button-size";
+import { CSSProperties, FC } from "react";
+import { ButtonSizeEnum } from "./types/enums/button-size";
+import { ButtonVariantEnum } from "./types/enums/button-variant";
 
 const sizeStyles: Record<ButtonSizeEnum, string> = {
     [ButtonSizeEnum.Small]: "min-h-8 h-8 py-2 px-6 text-[12px] leading-[16px]",
     [ButtonSizeEnum.Medium]: "min-h-10 h-10 py-2.5 px-6 text-[14px] leading-[21px]",
     [ButtonSizeEnum.Large]: "min-h-12 h-12 py-3 px-16 text-[18px] leading-[27px]",
+    [ButtonSizeEnum.MediumTransparent]: "min-h-10 h-10 py-0 px-0  w-auto min-w-auto text-[14px] leading-[21px]",
 }
 
 const variantStyles: Record<ButtonVariantEnum, string> = {
@@ -33,6 +34,9 @@ const variantStyles: Record<ButtonVariantEnum, string> = {
         "data-[hover=true]:[background:linear-gradient(0deg,rgba(198,208,255,0.1),rgba(198,208,255,0.1)),#363D54]",
         "data-[disabled=true]:opacity-50",
     ),
+    [ButtonVariantEnum.Transparent]: clsx(
+      "font-montserrat font-semibold text-white hover:text-text-primary transition-colors bg-transparent", 
+    ),
 }
 
 interface Props {
@@ -49,6 +53,7 @@ interface Props {
     href?: string;
     fullWidth?: boolean;
     icon?: React.ReactNode;
+    rightIcon?: React.ReactNode;
 }
 
 const Button: FC<Props> = (props) => {
@@ -61,6 +66,7 @@ const Button: FC<Props> = (props) => {
             fullWidth={props.fullWidth}
             href={props.href}
             startContent={props.icon}
+            endContent={props.rightIcon}
             type={props.type}
             onPress={() => props.onClick?.()}
             style={props.style}

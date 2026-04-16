@@ -20,10 +20,8 @@ export const EVENT_TYPE_TO_STEP_ID: Record<string, OnboardingStepId> = {
 
 interface OnboardingState {
   isOnboardingActive: boolean;
-  journeyEnabled: boolean | null; // null = not loaded yet, true/false = API result
   completedSteps: Set<OnboardingStepId>;
   setIsOnboardingActive: (active: boolean) => void;
-  setJourneyEnabled: (enabled: boolean) => void;
   markStepCompleted: (step: OnboardingStepId) => void;
   initCompletedSteps: (steps: OnboardingStepId[]) => void;
   dismissOnboarding: () => void;
@@ -32,10 +30,8 @@ interface OnboardingState {
 
 const useOnboardingStore = create<OnboardingState>((set) => ({
   isOnboardingActive: false,
-  journeyEnabled: null,
   completedSteps: new Set<OnboardingStepId>(),
   setIsOnboardingActive: (active) => set({ isOnboardingActive: active }),
-  setJourneyEnabled: (enabled) => set({ journeyEnabled: enabled }),
   markStepCompleted: (step) =>
     set((state) => ({
       completedSteps: new Set([...state.completedSteps, step]),

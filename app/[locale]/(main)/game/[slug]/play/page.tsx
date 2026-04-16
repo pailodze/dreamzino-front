@@ -25,7 +25,7 @@ const PlayGamePage: NextPage<{
           gameSlug={params.slug}
           isDemo={searchParams.isDemo === "true"}
           isUserAuthorized={!!user.data}
-          isUserFrozenOrSelfExcluded={isUserFrozenOrSelfExcluded}
+          isUserFrozenOrSelfExcluded={!!isUserFrozenOrSelfExcluded}
         />
       </div>
       {game.data?.id && <JoobaWidget gameId={game.data.id} />}

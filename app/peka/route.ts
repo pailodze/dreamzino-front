@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     }
 
     const res = await userService.loginWithMagicLink(token);
-    if (!res.ok) {
+    if (!res.ok || !res.data) {
         return response;
     }
 

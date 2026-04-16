@@ -2,12 +2,9 @@ import { getHeroBanners } from "@/features/promotions/services/hero-banner";
 import { HeroClient } from "./HeroClient";
 import { computeBackgrounds } from "./hero-backgrounds";
 import { IUser } from "@/types/user";
-import type { IVerificationRewardStep } from "@/types/verification-reward-step";
 
 interface Props {
-  user: IUser;
-  hasJourney?: boolean;
-  verificationSteps?: IVerificationRewardStep[];
+  user: IUser | null;
   categorySlug?: string;
 }
 

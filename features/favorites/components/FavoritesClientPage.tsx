@@ -30,10 +30,11 @@ const FavoritesClientPage = () => {
 
   useEffect(() => {
     if (!data) return;
-    setTotalElementsCount(data.totalElements);
+    setTotalElementsCount(data.totalElements ?? 0);
     if (data?.data) {
+      const items = data.data;
       setGames((prev) => {
-        return page ? [...prev, ...data.data] : [...data.data];
+        return page ? [...prev, ...items] : [...items];
       });
     }
     setHasLoaded(true);

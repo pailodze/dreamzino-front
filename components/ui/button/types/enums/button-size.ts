@@ -1,6 +1,9 @@
 export enum ButtonSizeEnum {
-    Small,
-    Medium,
-    Large,
-    Lg = Large,
+  Sm = "sm",
+  Md = "md",
+  Lg = "lg",
+  MediumTransparent = "medium-transparent",
+  Small = "sm",
+  Medium = "md",
+  Large = "lg",
 }

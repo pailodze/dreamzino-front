@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 interface Props {
   categoryName: string;
   categorySlug: string;
-  categoryImageUrl: string;
+  categoryImageUrl?: string;
   clasNames?: {
     sliderWrapper?: string;
     heading?: string;

@@ -27,7 +27,7 @@ const WalletUsdToCryptoConverterInput: FC<Props> = (props) => {
       </Typography>
       <TextInput
         type="number"
-        onValueChange={(value) => props.onChange?.(props.isUsd, value)}
+        onValueChange={(value: string) => props.onChange?.(props.isUsd, value)}
         value={props.value}
         classNames={{
           inputWrapper: "w-full !px-3  !py-[13px]",

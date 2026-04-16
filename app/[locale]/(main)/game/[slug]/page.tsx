@@ -37,13 +37,13 @@ const GamePage: NextPage<IParams<{ slug: string }>> = async (props) => {
       <div className="max-w-[1276px] flex flex-col gap-5 w-full">
         <div className="flex flex-col w-full">
           <GameIframe
-            userActiveCryptoCurrency={user.data?.activeCryptoCurrency}
-            gameSlug={game.data.slug}
+            userActiveCryptoCurrency={user.data?.activeCryptoCurrency ?? ""}
+            gameSlug={game.data?.slug ?? ""}
             isUserAuthorized={!!user.data}
-            isGameFavorite={game.data.hasFavorited}
+            isGameFavorite={!!game.data?.hasFavorited}
             isUserFrozenOrSelfExcluded={isUserFrozenOrSelfExcluded}
-            gameName={game.data.title}
-            gameProviderName={game.data.provider.name}
+            gameName={game.data?.title ?? ""}
+            gameProviderName={game.data?.provider.name ?? ""}
           />
         </div>
         <div className="flex-col gap-8 hidden px-4 md:px-0 md:flex">
@@ -58,13 +58,11 @@ const GamePage: NextPage<IParams<{ slug: string }>> = async (props) => {
             categoryName="Hot Games"
             categorySlug="hot-games"
             categoryImageUrl="/icons/categories/hot.png"
-            gameAmounts={randomAmounts.data["hot-games"].games}
           />
           <GameCategorySlider
             categoryName="Crash Games"
             categorySlug="crash-games"
             categoryImageUrl="/icons/categories/minigames.png"
-            gameAmounts={randomAmounts.data["mini-games"].games}
           />
         </div>
       </div>

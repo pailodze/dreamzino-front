@@ -3,7 +3,6 @@ import useSideMenuStore from "@/store/side-menu";
 import { FC, ReactNode, } from "react";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { CATEGORY_PAGES } from "@/config/category-pages";
 
 interface Props {
   children: ReactNode;
@@ -12,12 +11,7 @@ interface Props {
 const MainLayoutProvider: FC<Props> = (props) => {
   const { isOpen } = useSideMenuStore();
   const pathname = usePathname();
-  const isCosmicCasino = pathname.includes('/cosmic-casino');
   const isSportsbook = pathname.includes('/sportsbook');
-  const isCategoryPage = CATEGORY_PAGES.some(category => {
-    const segments = pathname.split('/');
-    return segments.includes(category);
-  });
 
   return (
     <div className={clsx("relative min-h-screen", { "overflow-hidden": !isSportsbook })}>

@@ -20,7 +20,7 @@ export const getCryptoCurrencySelectItems = async <
 ): Promise<ISelectItem[]> => {
   const cryptoCurrencies = await dictionariesService.getCryptoCurrencies();
 
-  const selectItems: ISelectItem[] = cryptoCurrencies.data.map((currency) => ({
+  const selectItems: ISelectItem[] = (cryptoCurrencies.data ?? []).map((currency) => ({
     label: currency.name,
     value: String(currency[valueKey]),
     imageSrc: `/icons/crypto/${toKebabCase(currency.name)}.svg`,

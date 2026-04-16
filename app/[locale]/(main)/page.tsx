@@ -3,7 +3,6 @@ import GameCategorySlider from "@/features/game/components/game-category-slider/
 import Providers from "@/features/game/components/providers-slider/Providers";
 import LandingPageTracker from "@/components/common/landing-page-tracker/LandingPageTracker";
 import CategoryTabs from "@/features/home/components/category-tabs";
-import GamificationCard from "@/features/home/components/gamification-card";
 import BigWinsTicker from "@/features/home/components/big-wins-ticker";
 import PromoCardsRow from "@/features/home/components/promo-cards-row";
 import TopMatches from "@/features/home/components/top-matches";
@@ -18,7 +17,6 @@ import { cookies } from "next/headers";
 import { getCookieName } from "@/lib/get-cookie-name";
 import { baseFetch } from "@/lib/base-fetch";
 import { redirect } from "@/i18n/navigation";
-import type { IVerificationRewardStep } from "@/types/verification-reward-step";
 import type { IGameCategory } from "@/types/game-category";
 
 interface IParams {
@@ -51,30 +49,20 @@ const LandingPage: FC<{
         Array.isArray(res.data) &&
         res.data.length > 0
       ) {
-        redirect({ href: "/cosmic-casino", locale });
+        redirect({ href: "/", locale });
       }
     } else {
       const res = await baseFetch<{ valid: boolean }>(
         `invite-codes/${invite}/validate`,
       );
       if (res.ok && res.data?.valid) {
-        redirect({ href: "/cosmic-casino", locale });
+        redirect({ href: "/", locale });
       }
     }
   }
 
   const user = await getCachedUser();
-  const [verificationRewards, categoryRes] = await Promise.all([
-    user.data
-      ? baseFetch<IVerificationRewardStep[]>("user/verification-rewards")
-      : { data: [] },
-    baseFetch<IGameCategory[]>("game-categories"),
-  ]);
-  const verificationSteps = (
-    verificationRewards?.data && Array.isArray(verificationRewards.data)
-      ? verificationRewards.data
-      : []
-  ) as IVerificationRewardStep[];
+  const categoryRes = await baseFetch<IGameCategory[]>("game-categories");
   const allowedSlugs = new Set(
     (categoryRes?.data && Array.isArray(categoryRes.data)
       ? categoryRes.data
@@ -98,7 +86,6 @@ const LandingPage: FC<{
               categoryImageUrl="/icons/categories/hot.png"
             />
           )}
-          <GamificationCard />
           {allowedSlugs.has("slots") && (
             <GameCategorySlider
               categoryName="newSlots"

@@ -112,14 +112,14 @@ const SearchDialog: FC<IDialogProps> = (props) => {
   const gameEndpoint = platformSupport ? `games?${query}` : null;
 
   const { data, isLoading } = useSWR(gameEndpoint, baseFetch<IGame[], true>);
-  const shouldShowPagination = data ? data.totalPages - 1 !== page : false;
+  const shouldShowPagination = data ? (data.totalPages ?? 0) - 1 !== page : false;
 
   useEffect(() => {
     if (!data) return;
     setGames((prevState) =>
-      page ? [...(prevState ?? []), ...(data.data ?? [])] : data.data,
+      page ? [...(prevState ?? []), ...(data.data ?? [])] : (data.data ?? []),
     );
-    setTotalElementsCount(data.totalElements);
+    setTotalElementsCount(data.totalElements ?? 0);
     setIsPaginationLoading(false);
 
     // Capture game search performed event (only on first page to avoid duplicates)
@@ -166,75 +166,76 @@ const SearchDialog: FC<IDialogProps> = (props) => {
 
   return (
     <Modal
-      size={"full"}
-      hideCloseButton={true}
-      className="bg-search-background p-0"
+      size="full"
+      hideCloseButton
       isOpen={props.isOpen}
-      placement={"top-center"}
+      placement="top-center"
+      backdrop="opaque"
+      classNames={{
+        wrapper: "items-start justify-center p-0 lg:p-6",
+        base: "!m-0 !rounded-none bg-[#0C0D12] max-h-dvh lg:!rounded-[16px] lg:max-w-[860px] lg:max-h-[85vh] lg:shadow-[0_20px_60px_rgba(0,0,0,0.6)]",
+        body: "p-0",
+      }}
     >
-      <ModalContent className="p-0">
-        <div className="flex items-start justify-center px-4 md:px-10 pt-8 md:pt-12 lg:pt-14">
-          <div className="max-w-content w-full flex flex-col items-center gap-6">
-            <div className="flex flex-col gap-3 md:gap-4 w-full">
-              <div className="flex flex-col gap-4">
-                <SearchDialogHeader dialogId={props.id} />
-                <div className="relative">
-                  <SearchInput />
-                  <AnimatePresence>
-                    {isSearchDropdownVisible && <SearchDropdown />}
-                  </AnimatePresence>
-                </div>
+      <ModalContent>
+        <div className="flex flex-col h-full max-h-dvh lg:max-h-[85vh]">
+          <div className="flex flex-col gap-4 px-4 md:px-6 pt-6 pb-4 border-b border-[rgba(198,208,255,0.08)] bg-[#151822] lg:rounded-t-[16px]">
+            <SearchDialogHeader dialogId={props.id} />
+            <div className="relative">
+              <SearchInput />
+              <AnimatePresence>
+                {isSearchDropdownVisible && <SearchDropdown />}
+              </AnimatePresence>
+            </div>
+            <div className="flex flex-col lg:flex-row gap-2 w-full">
+              <div className="lg:max-w-[341px] w-full">
+                <ProvidersSelect />
               </div>
-              <div className="flex flex-col lg:flex-row gap-3 w-full">
-                <div className="md:max-w-[341px] w-full">
-                  <ProvidersSelect />
-                </div>
-                <div className="md:max-w-[341px] w-full">
-                  <SortBySelect />
-                </div>
+              <div className="lg:max-w-[341px] w-full">
+                <SortBySelect />
               </div>
             </div>
-            <div className="flex flex-col items-center gap-6 max-h-[calc(100dvh-280px)] w-full md:max-h-[calc(100dvh-232px)] lg:max-h-[calc(100dvh-240px)] overflow-y-auto no-scrollbar pb-4">
-              <div
-                className={clsx(
-                  "grid gap-y-4 gap-x-2 md:gap-y-8 md:gap-x-3 lg:gap-y-10 lg:gap-x-[14.73px] w-full",
-                  {
-                    "grid-cols-3 md:grid-cols-5 lg:grid-cols-8":
-                      !shouldDisplayLoading && games.length,
-                    "items-center justify-center grid-cols-1":
-                      shouldDisplayLoading ||
-                      (!shouldDisplayLoading && !games.length),
-                  },
-                )}
-              >
-                {shouldDisplayLoading && (
-                  <div className="mt-[200px] justify-self-center flex items-center justify-center">
-                    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                  </div>
-                )}
-                {!shouldDisplayLoading && !games.length && <EmptyContent />}
-                {!shouldDisplayLoading &&
-                  games &&
-                  games.map((game) => (
-                    <div key={game.slug} onClick={() => close(props.id)}>
-                      <GameCard
-                        slug={game.slug}
-                        imageUrl={game.image}
-                        isCountrySupported={game.countrySupported}
-                      />
-                    </div>
-                  ))}
-              </div>
-              {!!games?.length && !(isLoading && !isPaginationLoading) && (
-                <LoadMoreGamesButton
-                  totalElementsCount={totalElementsCount}
-                  currentElementsCount={games.length}
-                  onClick={onClick}
-                  isLoading={isPaginationLoading}
-                  isDisabled={!shouldShowPagination}
-                />
+          </div>
+          <div className="flex flex-col items-center gap-6 w-full overflow-y-auto no-scrollbar px-4 md:px-6 py-6 flex-1">
+            <div
+              className={clsx(
+                "grid gap-y-4 gap-x-2 md:gap-y-6 md:gap-x-3 lg:gap-y-8 lg:gap-x-3 w-full",
+                {
+                  "grid-cols-3 md:grid-cols-5 lg:grid-cols-6":
+                    !shouldDisplayLoading && games.length,
+                  "items-center justify-center grid-cols-1":
+                    shouldDisplayLoading ||
+                    (!shouldDisplayLoading && !games.length),
+                },
               )}
+            >
+              {shouldDisplayLoading && (
+                <div className="mt-[160px] justify-self-center flex items-center justify-center">
+                  <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                </div>
+              )}
+              {!shouldDisplayLoading && !games.length && <EmptyContent />}
+              {!shouldDisplayLoading &&
+                games &&
+                games.map((game) => (
+                  <div key={game.slug} onClick={() => close(props.id)}>
+                    <GameCard
+                      slug={game.slug}
+                      imageUrl={game.image}
+                      isCountrySupported={game.countrySupported}
+                    />
+                  </div>
+                ))}
             </div>
+            {!!games?.length && !(isLoading && !isPaginationLoading) && (
+              <LoadMoreGamesButton
+                totalElementsCount={totalElementsCount}
+                currentElementsCount={games.length}
+                onClick={onClick}
+                isLoading={isPaginationLoading}
+                isDisabled={!shouldShowPagination}
+              />
+            )}
           </div>
         </div>
       </ModalContent>

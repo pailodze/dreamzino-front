@@ -31,8 +31,8 @@ const SlotsLayout: FC<PropsWithChildren<{
     userService.getMe(),
   ]);
 
-  // Filter providers by category and platform
-  const categorySlugs = [category, ...categories.data.map(c => c.slug)];
+  const categoryList = Array.isArray(categories?.data) ? categories.data : [];
+  const categorySlugs = [category, ...categoryList.map(c => c.slug)];
   const providers = await providersService.getProviders(categorySlugs, platformSupport, hasUtm);
 
 
@@ -44,7 +44,7 @@ const SlotsLayout: FC<PropsWithChildren<{
       <div className='max-w-content flex flex-col gap-4 w-full px-4 md:px-5'>
         <div className='flex flex-col gap-2 bg-elevation md:bg-transparent rounded-tl-[16px] rounded-tr-[16px]'>
           <Header />
-          <SlotsFilters providers={providers.data} categories={categories.data} />
+          <SlotsFilters providers={providers.data ?? []} categories={categoryList} />
           {children}
         </div>
       </div>

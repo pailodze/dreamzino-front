@@ -44,7 +44,7 @@ const KycPassportForm: FC<IProps> = ({
   const allImagesUploaded = imageValues.passportPhotoId && imageValues.selfiePhotoId;
 
   return (
-    <form onSubmit={handleSubmit((data) => onSubmit(data, setError))} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit((data) => onSubmit(data, setError as (field: string, error: { message: string }) => void))} className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
         <h2 className="font-gilroy font-extrabold text-white text-[20px] leading-[24px]">
           Fill the following information

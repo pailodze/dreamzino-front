@@ -5,10 +5,11 @@ import LearnMoreButton from "@/features/vip-club-legacy/components/user-rank/Lea
 import ProgressBar from "@/features/vip-club-legacy/components/user-rank/ProgressBar";
 
 interface Props {
-  userLevel: IVipLevel;
+  userLevel: IVipLevel | null;
 }
 
 const UserRank: FC<Props> = async (props) => {
+  if (!props.userLevel) return null;
 
   const currentXP = props.userLevel.currentPoints || 0;
   const requiredXP = props.userLevel.nextLevelPoints || 1;

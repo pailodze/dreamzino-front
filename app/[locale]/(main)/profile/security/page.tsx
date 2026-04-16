@@ -31,7 +31,7 @@ export default async function ProfileSecurityPage() {
                         </div>
                     </div>
                 )}
-                <SecurityOptionCards isEmailVerified={user.data.isEmailVerified} email={user.data.email}
+                <SecurityOptionCards isEmailVerified={!!user.data?.isEmailVerified} email={user.data?.email ?? ""}
                                      kycStatus={kycStatus}/>
             </div>
             <SessionsDataTable sessions={sessions}/>

@@ -32,12 +32,12 @@ const SlotsPage = async ({ params }: Props) => {
 
   return (
     <SlotsClientPage
-      categories={categories.data}
+      categories={categories.data ?? []}
       parentCategory={category}
       initialProvider={initialProvider}
       initialCategory={initialCategory}
-      hasLastPlayedGames={gamesStatus.ok && gamesStatus.data?.hasLastPlayedGames}
-      hasFavoriteGames={gamesStatus.ok && gamesStatus.data?.hasFavoriteGames}
+      hasLastPlayedGames={!!(gamesStatus.ok && gamesStatus.data?.hasLastPlayedGames)}
+      hasFavoriteGames={!!(gamesStatus.ok && gamesStatus.data?.hasFavoriteGames)}
     />
   );
 };

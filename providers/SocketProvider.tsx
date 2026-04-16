@@ -105,25 +105,6 @@ const SocketProvider: FC<Props> = (props) => {
     });
   }, [addListener, handleFreespinReward]);
 
-  const handleVerificationFreespinsUsed = useCallback((message: any) => {
-    const data = message.data ?? message.data?.data;
-    open(DialogsEnum.VerificationFreespinsUsedDialog, {
-      freespinId: data?.freespinId,
-      totalWonAmountInUsd: data?.totalWonAmountInUsd ?? 0,
-      freespinCount: data?.freespinCount ?? 0,
-      source: data?.source ?? "",
-      gameImageUrl: data?.gameImageUrl ?? "",
-    });
-  }, [open]);
-
-  useEffect(() => {
-    addListener({
-      id: 154,
-      action: SOCKET_ACTIONS.VerificationFreespinsUsed,
-      update: handleVerificationFreespinsUsed,
-    });
-  }, [addListener, handleVerificationFreespinsUsed]);
-
   useEffect(() => {
     addListener({
       id: 152,
@@ -183,20 +164,8 @@ const SocketProvider: FC<Props> = (props) => {
           }
         }
       }).catch(() => {});
-
-        userService.getUsedUnacknowledgedFreespins().then((res) => {
-          if (res.ok && res.data) {
-            open(DialogsEnum.VerificationFreespinsUsedDialog, {
-              freespinId: res.data.freespinId,
-              totalWonAmountInUsd: res.data.totalWonAmountInUsd ?? 0,
-              freespinCount: res.data.freespinCount ?? 0,
-              source: res.data.source ?? "",
-              gameImageUrl: res.data.gameImageUrl ?? "",
-            });
-          }
-        }).catch(() => {});
       }
-  }, [setFreespinTooltip, open]);
+  }, [setFreespinTooltip]);
 
   return props.children;
 };

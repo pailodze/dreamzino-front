@@ -54,12 +54,12 @@ const MainLayout: FC<Props> = async (props) => {
   const isAuthorized = !!user.data;
 
   return (
-    <Providers transactions={transactions.data} isAuthorized={isAuthorized}>
+    <Providers transactions={transactions.data ?? []} isAuthorized={isAuthorized}>
       <Header />
       <div data-layout="sidenav">
         <SideNav
           isUserSelfExcludedOrFrozen={isUserSelfExcludedOrFrozen}
-          gameCategories={categories.data}
+          gameCategories={categories.data ?? []}
           isUserLoggedIn={isAuthorized}
         />
       </div>

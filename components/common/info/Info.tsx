@@ -419,7 +419,7 @@ const Info = () => {
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
-                      {t(
+                      {t.rich(
                         "We provide versatile",
                         {
                           link: (chunk: ReactNode) => (

@@ -19,8 +19,8 @@ export type WheelHandle = {
 };
 
 interface Props {
-  availableTicketsCount: number;
-  user: IUser;
+  availableTicketsCount?: number;
+  user: IUser | null;
 }
 
 const Wheel = forwardRef<WheelHandle, Props>((props, ref) => {

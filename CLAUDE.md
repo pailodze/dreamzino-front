@@ -63,14 +63,14 @@ Bundle analysis: `ANALYZE=true bun run build` (wired via `@next/bundle-analyzer`
 │   ├── game/                  # GameCard/Slider/View, game/categories/providers/tags services
 │   ├── profile/               # Profile widget, user/avatar/levels services
 │   ├── dialogs/               # DialogsProvider, all Dialog components, dialog hooks/schemas
-│   ├── promotions/            # DayPromotion (starter-pack only), Hero, JourneyBanner
+│   ├── promotions/            # DayPromotion (starter-pack only), Hero
 │   ├── transactions/          # Transactions, BetHistory, LatestBets, RecentWins, DepositToast
 │   ├── notifications/         # notifications service, toasts store, use-toasts hook
 │   ├── affiliate/             # AffiliateDataProvider, use-affiliate-data
 │   ├── sportsbook/            # BetbyRenderer, sports service, use-betby
 │   ├── kyc/                   # KycVerificationCard, use-praxis-gate
 │   ├── wheel/                 # LuckyWheel, randomizer service, use-open-wheel-spin
-│   ├── cashback/, cosmic-casino/, docs/, favorites/, home/, instant50/,
+│   ├── cashback/, docs/, favorites/, home/, instant50/,
 │   │   onboarding/, search/, starter-pack/, tournaments/, verification/,
 │   │   vip-club/, vip-club-legacy/, jackpot/
 │   │

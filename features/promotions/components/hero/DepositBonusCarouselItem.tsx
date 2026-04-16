@@ -8,7 +8,7 @@ import Button from "@/components/ui/button/Button";
 import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 
 interface Props {
-    user: IUser;
+    user: IUser | null;
 }
 
 const DepositBonusCarouselItem: FC<Props> = ({user}) => {

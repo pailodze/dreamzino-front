@@ -41,7 +41,7 @@ const WelcomePage = async () => {
           </h1>
         </div>
         <div className="flex flex-col w-full gap-5 md:gap-2">
-          <DayPromotionCarousel dailyWagerProgress={dailyWagerProgress.data} user={user.data} />
+          <DayPromotionCarousel dailyWagerProgress={dailyWagerProgress.data ?? []} user={user.data} />
           <div className="flex flex-col justfy-start items-start gap-3 w-full">
             <div className="flex flex-col lg:flex-row items-start gap-3 w-full">
               <HowItWorks />

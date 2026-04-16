@@ -78,7 +78,7 @@ export const useOauthProviderValue = () => {
             }
 
             // Track login or registration based on whether user is new
-            if (res.data.isNewUser) {
+            if (res.data?.isNewUser) {
                 const eventData = {
                     method,
                     has_referral_code: false,

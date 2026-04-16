@@ -17,7 +17,7 @@ export const signIn = async (data: {
   try {
     const res = await userService.login(data);
 
-    if (res.ok && !res.data?.totpChallenge) {
+    if (res.ok && res.data && !res.data.totpChallenge) {
       await handleAuthResponse(
         res.data.tokens.accessToken,
         res.data.tokens.refreshToken,
@@ -47,7 +47,7 @@ export const signUp = async (data: unknown) => {
   try {
     const res = await userService.register(data);
 
-    if (res.ok) {
+    if (res.ok && res.data) {
       await handleAuthResponse(res.data.accessToken, res.data.refreshToken);
     }
 
@@ -103,7 +103,7 @@ export const socialLogin = async <T extends OAuthEnum>(
 
   const res = await userService.socialLogin<T>({ payload, provider, ...(inviteCode ? { inviteCode } : {}) });
 
-  if (res.ok) {
+  if (res.ok && res.data) {
     await handleAuthResponse(
       res.data.accessToken,
       res.data.refreshToken,

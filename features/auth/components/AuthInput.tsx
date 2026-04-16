@@ -33,11 +33,9 @@ const AuthInput = <T extends FieldValues>(props: AuthInputProps<T>) => {
             )}
             <TextInput
                 id={props.name}
-                size={InputSizeEnum.Large}
+                size="lg"
                 type={props.type}
                 name={props.name}
-                variant={"bordered"}
-                labelPlacement={"outside"}
                 placeholder={props.placeholder}
                 button={props.button}
                 control={props.control}

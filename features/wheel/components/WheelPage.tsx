@@ -13,8 +13,8 @@ import {ITicketStatus} from "@/types/ticket-status";
 import { useTranslations } from "next-intl";
 
 interface Props {
-    user: IUser;
-    ticketStatus: ITicketStatus;
+    user: IUser | null;
+    ticketStatus: ITicketStatus | null;
 }
 
 const WheelPage: FC<Props> = ({user, ticketStatus}) => {
@@ -24,7 +24,7 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
     const amountPerTicket = ticketStatus?.amountPerTicket ?? 500;
     const maxTickets = ticketStatus?.maxTickets ?? 10;
     const [timer, setTimer] = useState<string | null>(null);
-    const totalWagered = ticketStatus.totalWageredInPeriod ?? 0;
+    const totalWagered = ticketStatus?.totalWageredInPeriod ?? 0;
 
 
     const getNextMidnightUTC = () => {
@@ -79,7 +79,7 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
 
                                 <div
                                     className="flex flex-col mt-[14px] rounded-[16px] bg-elevation-dark w-full p-[12px] gap-[12px] md:gap-[18px] relative overflow-hidden">
-                                    {!ticketStatus.hasSpunToday && (
+                                    {!ticketStatus?.hasSpunToday && (
                                         <div
                                             className="flex gap-[4px] absolute right-0 top-0 rounded-bl-[12px] rounded-tr-[16px] bg-[#FBCE0426] px-[8px] py-[4px] font-gilroy font-semibold text-[10px] text-[#FBCE04]">
                                             <div className="w-[68px] text-[12px] ">{timer}</div>
@@ -89,7 +89,7 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
                                     <div className="font-gilroy font-bold text-[14px] text-[#ffffff] opacity-90">{t('wagerProgress')}
                                     </div>
                                     <div className='w-full relative'>
-                                        {ticketStatus.hasSpunToday && (
+                                        {ticketStatus?.hasSpunToday && (
                                             <div
                                                 className='absolute w-full h-full flex items-center justify-center pb-2 z-10'>
                                                 <div
@@ -102,8 +102,8 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
                                         )}
                                         <div
                                             className={clsx("flex justify-start sm:justify-between gap-[8px] w-full overflow-x-auto overflow-y-hidden whitespace-nowrap no-scrollbar", {
-                                                'opacity-50': ticketStatus.hasSpunToday,
-                                                'blur-[3px]': ticketStatus.hasSpunToday,
+                                                'opacity-50': ticketStatus?.hasSpunToday,
+                                                'blur-[3px]': ticketStatus?.hasSpunToday,
                                             })}>
                                             {
                                                 Array(maxTickets).fill(null).map((_, i) => {
@@ -157,7 +157,7 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
                                     </div>
                                     <div
                                         className="flex-1 min-w-0 flex flex-col gap-[24px] relative items-start rounded-[16px] bg-elevation-dark p-[16px]">
-                                        {!ticketStatus.hasSpunToday && (
+                                        {!ticketStatus?.hasSpunToday && (
                                             <div
                                                 className="flex gap-[4px] absolute right-0 top-0  rounded-bl-[12px] rounded-tr-[16px] bg-[#FBCE0426] px-[10px] py-[4px] lg:px-[12px] lg:py-[4.5px] font-gilroy font-semibold text-[11px] lg:text-[12px] text-[#FBCE04]">
                                                 <div className="w-[65px]">{timer}</div>
@@ -169,7 +169,7 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
                                                 className="font-gilroy font-bold text-[16px] text-[#ffffff] opacity-80">{t('wagerProgress')}
                                             </div>
                                             <div className='w-full relative'>
-                                                {ticketStatus.hasSpunToday && (
+                                                {ticketStatus?.hasSpunToday && (
                                                     <div
                                                         className='absolute w-full h-full flex items-center justify-center pb-6 z-10'>
                                                         <div
@@ -182,8 +182,8 @@ const WheelPage: FC<Props> = ({user, ticketStatus}) => {
                                                 )}
                                                 <div
                                                     className={clsx('flex justify-start md:justify-between gap-[10px] sm:gap-[12px] lg:gap-[16px] 2xl:gap-[20px] w-full min-w-0 overflow-x-auto overflow-y-hidden whitespace-nowrap no-scrollbar', {
-                                                        'opacity-50': ticketStatus.hasSpunToday,
-                                                        'blur-[3px]': ticketStatus.hasSpunToday,
+                                                        'opacity-50': ticketStatus?.hasSpunToday,
+                                                        'blur-[3px]': ticketStatus?.hasSpunToday,
                                                     })}>
                                                     {
                                                         Array(maxTickets).fill(null).map((_, i) => {

@@ -337,7 +337,7 @@ export const useFiatDeposit = (currency: string = "USD") => {
 
       const res = await fiatDepositService.initiateDeposit(request);
 
-      if (!res.ok) {
+      if (!res.ok || !res.data) {
         addToast({
           title: "Payment failed. Please try again.",
           color: "danger",
@@ -405,7 +405,7 @@ export const useFiatDeposit = (currency: string = "USD") => {
         billingCountry: values.billingCountry,
       });
 
-      if (!res.ok) {
+      if (!res.ok || !res.data) {
         addToast({ title: "Card verification failed", color: "danger" });
         return;
       }

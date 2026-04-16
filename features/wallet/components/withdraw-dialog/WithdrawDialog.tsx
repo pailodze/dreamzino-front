@@ -49,14 +49,14 @@ const WithdrawDialog: FC<IDialogProps> = (props) => {
         }
     }, [props.isOpen, selectedCryptoName]);
 
-    const {data: userData} = useSWR<{ data: IUser }>(
+    const {data: userData} = useSWR(
         "auth/user",
-        baseFetch
+        baseFetch<IUser>,
     );
 
-    const {data: kycStatus} = useSWR<{ data: IKycStatus }>(
+    const {data: kycStatus} = useSWR(
         "user/kyc",
-        baseFetch
+        baseFetch<IKycStatus>,
     );
 
     const isKycVerified = kycStatus?.data?.verified ?? false;
