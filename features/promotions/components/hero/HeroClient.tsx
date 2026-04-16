@@ -55,7 +55,7 @@ export const HeroClient = ({ user, banners }: HeroClientProps) => {
             />
           ) : (
             <div
-              className={`overflow-x-clip overflow-y-visible -ml-4 ${SLIDE_HEIGHT_CLASS}`}
+              className={`overflow-x-clip overflow-y-clip -ml-4 ${SLIDE_HEIGHT_CLASS}`}
               ref={mounted ? emblaRef : undefined}
             >
               <div className="flex">

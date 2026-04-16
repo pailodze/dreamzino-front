@@ -16,6 +16,7 @@ interface Props {
   lastError: string | null;
   onRetry: () => void;
   onClose: () => void;
+  onVerify: () => void;
 }
 
 const WalletStepContent: FC<Props> = ({
@@ -25,6 +26,7 @@ const WalletStepContent: FC<Props> = ({
   lastError,
   onRetry,
   onClose,
+  onVerify,
 }) => {
   switch (step) {
     case "success":
@@ -34,7 +36,7 @@ const WalletStepContent: FC<Props> = ({
     case "pending":
       return <PendingScreen onClose={onClose} />;
     case "unverified":
-      return <UnverifiedScreen onClose={onClose} />;
+      return <UnverifiedScreen onClose={onClose} onVerify={onVerify} />;
     default:
       return activeTab === "deposit" ? <DepositTab /> : <WithdrawTab />;
   }

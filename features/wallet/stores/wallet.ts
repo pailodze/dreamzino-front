@@ -54,7 +54,7 @@ const useWalletStore = create<WalletState>((set, get) => ({
   selectedSavedCardId: null,
 
   realBalanceUsd: 150,
-  kycVerified: true,
+  kycVerified: false,
 
   addressInput: "",
   amountInput: "",
@@ -68,10 +68,13 @@ const useWalletStore = create<WalletState>((set, get) => ({
 
   open: (opts) => {
     const tab = opts?.tab ?? "deposit";
+    const { kycVerified } = get();
+    const defaultStep = opts?.methodId ? "method-form" : "method-list";
+    const shouldGate = tab === "withdraw" && !kycVerified;
     set({
       isOpen: true,
       activeTab: tab,
-      step: opts?.methodId ? "method-form" : "method-list",
+      step: shouldGate ? "unverified" : defaultStep,
       selectedMethodId: opts?.methodId ?? null,
       selectedCryptoSlug: null,
       selectedNetworkId: null,
@@ -92,9 +95,11 @@ const useWalletStore = create<WalletState>((set, get) => ({
   },
 
   setTab: (tab) => {
+    const { kycVerified } = get();
+    const shouldGate = tab === "withdraw" && !kycVerified;
     set({
       activeTab: tab,
-      step: "method-list",
+      step: shouldGate ? "unverified" : "method-list",
       selectedMethodId: null,
       selectedCryptoSlug: null,
       selectedNetworkId: null,

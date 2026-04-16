@@ -1,34 +1,46 @@
 "use client";
 
 import { FC } from "react";
-import Button from "@/components/ui/button/Button";
-import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
-import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
+import ModalButton from "./ModalButton";
 
 interface Props {
   onClose: () => void;
+  onVerify: () => void;
 }
 
-const UnverifiedScreen: FC<Props> = ({ onClose }) => (
-  <div className="flex flex-col items-center gap-6 py-8">
-    <div className="w-16 h-16 rounded-full bg-yellow-500/20 flex items-center justify-center">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-yellow-500">
-        <path d="M12 9v4m0 4h.01M12 3l9.66 16.59A1 1 0 0120.66 21H3.34a1 1 0 01-.86-1.41L12 3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </div>
-    <div className="flex flex-col items-center gap-2 text-center">
-      <h3 className="font-alexandria font-semibold text-[18px] text-white">Verification Required</h3>
-      <p className="font-montserrat text-[14px] text-secondary-icon">
-        Please verify your identity before making a withdrawal. This helps us keep your account secure.
+const CloseIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="block">
+    <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+const UnverifiedScreen: FC<Props> = ({ onClose, onVerify }) => (
+  <div className="mx-auto w-full max-w-[360px] bg-white rounded-[16px] p-4 flex flex-col items-center gap-8">
+    <div className="flex flex-col items-center gap-[14px] w-full">
+      <div className="flex items-start justify-end w-full">
+        <h2 className="flex-1 font-alexandria font-semibold text-[16px] leading-[24px] text-card-mid text-center">
+          Verification Required
+        </h2>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={onClose}
+          className="shrink-0 size-[14px] text-card-mid/40 hover:text-card-mid transition-colors"
+        >
+          <CloseIcon />
+        </button>
+      </div>
+      <p className="w-full font-alexandria font-normal text-[14px] leading-[21px] text-card-mid text-center">
+        In order to withdraw, please verify your account.
       </p>
     </div>
-    <div className="flex flex-col gap-2 w-full">
-      <Button variant={ButtonVariantEnum.Primary} size={ButtonSizeEnum.Lg} fullWidth onClick={onClose}>
-        Verify Identity
-      </Button>
-      <Button variant={ButtonVariantEnum.Ghost} size={ButtonSizeEnum.Md} fullWidth onClick={onClose}>
+    <div className="flex gap-3 items-center w-full">
+      <ModalButton variant="cancel" onClick={onClose}>
         Cancel
-      </Button>
+      </ModalButton>
+      <ModalButton variant="primary" onClick={onVerify}>
+        Verify
+      </ModalButton>
     </div>
   </div>
 );

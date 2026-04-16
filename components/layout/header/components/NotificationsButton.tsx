@@ -17,7 +17,7 @@ const NotificationsButton: FC<Props> = ({unreadNotificationsCount}) => {
             <button
                 type="button"
                 onClick={() => open(DialogsEnum.NotificationsDrawer, {})}
-                className="relative flex items-center justify-center w-[34px] h-[34px] rounded-full bg-[#1F2432] border border-[rgba(198,208,255,0.1)] hover:bg-[#FFFFFF14] transition-colors"
+                className="relative flex items-center justify-center w-[34px] h-[34px] rounded-[20px] bg-card-mid border border-secondary-stroke text-secondary hover:bg-[#FFFFFF14] transition-colors"
                 aria-label="Notifications"
             >
                 <HeaderNotificationIcon />

@@ -19,6 +19,20 @@
   pointer-events: none;
 }
 
+.wallet-method-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--wallet-method-gradient);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 *:focus-visible {
   outline: none !important;
 }
@@ -43,6 +57,11 @@ button {
 
 html {
   scrollbar-gutter: auto !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1f2432 #151822;
 }
 
 

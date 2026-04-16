@@ -3,18 +3,144 @@ import useSideMenuStore from "@/store/side-menu";
 import clsx from "clsx";
 import Menu from "@/components/layout/side-nav/components/Menu/Menu";
 import { Drawer } from "@heroui/drawer";
-import { FC, useCallback, useEffect, useMemo, useRef } from "react";
+import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useViewport } from "@/hooks/use-viewport";
 import { DrawerContent } from "@heroui/drawer";
-import { SelectItem } from "@heroui/select";
 import { IGameCategory } from "@/types/game-category";
 import { useSwipeDown } from "@/hooks/use-swipe-down";
 import Image from "next/image";
 import useLanguageSwticherHook from "@/hooks/use-language-switcher";
-import { Select } from "@heroui/select";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { show as showIntercom } from "@intercom/messenger-js-sdk";
+
+interface SidenavLanguagePickerProps {
+  isOpen: boolean;
+  locale: string;
+  locales: { key: string; label: string; flag: string }[];
+  disabledKeys: readonly string[];
+  onSelectChange: (value: string) => void;
+}
+
+const SidenavLanguagePicker: FC<SidenavLanguagePickerProps> = ({
+  isOpen,
+  locale,
+  locales,
+  disabledKeys,
+  onSelectChange,
+}) => {
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [rect, setRect] = useState<DOMRect | null>(null);
+  const currentLocale = locales.find((item) => item.key === locale);
+
+  useLayoutEffect(() => {
+    if (open && triggerRef.current) {
+      setRect(triggerRef.current.getBoundingClientRect());
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (triggerRef.current?.contains(target)) return;
+      if (panelRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [open]);
+
+  if (!currentLocale) return null;
+
+  const PANEL_OFFSET = 8;
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className={clsx(
+          "min-h-[42px] h-[42px] rounded-2xl bg-transparent border border-secondary-stroke flex items-center justify-center",
+          isOpen ? "w-full gap-2 px-0" : "w-[42px] px-0"
+        )}
+      >
+        <Image
+          className="w-[18px] h-[18px] rounded-full object-cover shrink-0"
+          src={currentLocale.flag}
+          width={18}
+          height={18}
+          alt="Flag"
+        />
+        {isOpen && (
+          <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+            {currentLocale.label}
+          </span>
+        )}
+      </button>
+      {open && rect && typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={panelRef}
+            role="listbox"
+            className="fixed z-[70] p-0 pt-3 bg-card rounded-2xl shadow-lg overflow-hidden"
+            style={{
+              left: rect.left,
+              top: rect.top - PANEL_OFFSET,
+              transform: "translateY(-100%)",
+              width: rect.width,
+              minWidth: 240,
+            }}
+          >
+            <ul className="flex flex-col py-1">
+              {locales.map((item) => {
+                const isDisabled = disabledKeys.includes(item.key);
+                const isSelected = item.key === locale;
+                return (
+                  <li key={item.key}>
+                    <button
+                      type="button"
+                      disabled={isDisabled}
+                      onClick={() => {
+                        if (isDisabled) return;
+                        onSelectChange(item.key);
+                        setOpen(false);
+                      }}
+                      className={clsx(
+                        "flex items-center gap-2 w-full py-2 px-3 text-left transition-colors",
+                        isDisabled
+                          ? "opacity-50 cursor-not-allowed"
+                          : "hover:bg-card-light",
+                        isSelected && "bg-card-light"
+                      )}
+                    >
+                      <Image
+                        className="w-[18px] h-[18px] rounded-full object-cover shrink-0"
+                        src={item.flag}
+                        width={18}
+                        height={18}
+                        alt="Flag"
+                      />
+                      <span className="font-montserrat font-semibold text-[12.8px] text-secondary truncate">
+                        {item.label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>,
+          document.body
+        )}
+    </>
+  );
+};
 
 interface Props {
   isUserLoggedIn: boolean;
@@ -121,71 +247,13 @@ const SideNav: FC<Props> = (props) => {
         </div>
 
         <div className="flex flex-col gap-3 w-full">
-          {(() => {
-            const currentLocale = locales.find((item) => item.key === locale);
-            if (!currentLocale) return null;
-            return (
-              <Select
-                aria-label="Select language"
-                disabledKeys={disabledKeys}
-                selectedKeys={[locale]}
-                selectorIcon={<span />}
-                onChange={(e) => onSelectChange(e.target.value)}
-                popoverProps={{
-                  offset: 8,
-                  placement: "right-end",
-                  shouldFlip: false,
-                }}
-                classNames={{
-                  trigger: clsx(
-                    "group min-h-[42px] h-[42px] rounded-2xl bg-transparent border border-secondary-stroke shadow-none",
-                    isOpen ? "px-0 justify-center" : "w-[42px] px-0 justify-center"
-                  ),
-                  selectorIcon: "hidden",
-                  popoverContent: "p-0 pt-3 bg-card rounded-2xl border-none",
-                  listbox: "p-0",
-                }}
-                renderValue={() => (
-                  <div className={clsx("flex items-center justify-center", isOpen ? "gap-2" : "")}>
-                    <Image
-                      className="w-[18px] h-[18px] rounded-full object-cover shrink-0"
-                      src={currentLocale.flag}
-                      width={18}
-                      height={18}
-                      alt="Flag"
-                    />
-                    {isOpen && (
-                      <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
-                        {currentLocale.label}
-                      </span>
-                    )}
-                  </div>
-                )}
-              >
-                {locales.map((localeItem) => (
-                  <SelectItem
-                    key={localeItem.key}
-                    textValue={localeItem.label}
-                    classNames={{
-                      base: "py-2 px-3 rounded-none",
-                      title: "flex items-center justify-start gap-2",
-                    }}
-                  >
-                    <Image
-                      className="w-[18px] h-[18px] rounded-full object-cover"
-                      src={localeItem.flag}
-                      width={18}
-                      height={18}
-                      alt="Flag"
-                    />
-                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
-                      {localeItem.label}
-                    </span>
-                  </SelectItem>
-                ))}
-              </Select>
-            );
-          })()}
+          <SidenavLanguagePicker
+            isOpen={isOpen}
+            locale={locale}
+            locales={locales}
+            disabledKeys={disabledKeys}
+            onSelectChange={onSelectChange}
+          />
           <Menu menu={{ items: bottomItems }} variant="outline" />
         </div>
       </div>

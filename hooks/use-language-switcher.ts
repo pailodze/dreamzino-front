@@ -13,9 +13,16 @@ import {useLocale} from "next-intl";
     const locale = useLocale();
     const t = useTranslations("languageSwitcher");
 
+    const LOCALE_TO_FLAG: Record<string, string> = {
+        en: "gb",
+        ja: "jp",
+        zh: "cn",
+        da: "dk",
+    };
+
     const locales = routing.locales.map((locale) => ({
             key: locale,
-            flag: `/icons/flags/${locale}.png`,
+            flag: `/icons/flags/${LOCALE_TO_FLAG[locale] ?? locale}.png`,
             label: t(locale),
         }));
 

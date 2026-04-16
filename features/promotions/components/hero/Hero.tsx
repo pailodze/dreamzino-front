@@ -9,7 +9,6 @@ interface Props {
 
 export const Hero = async ({ user, categorySlug }: Props) => {
   const banners = await getHeroBanners(categorySlug);
-
   return <HeroClient user={user} banners={banners} />;
 };
 

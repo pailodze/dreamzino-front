@@ -70,7 +70,7 @@ const NotificationsDrawer: FC<IDialogProps> = (props) => {
       }}
     >
       <DrawerContent
-        className="flex flex-col items-center p-[10px_16px_20px] gap-3 bg-elevation w-full rounded-none max-h-[80vh] lg:max-h-full lg:h-full"
+        className="flex flex-col items-center p-[10px_16px_20px] gap-3 bg-elevation w-full rounded-none max-h-[80vh] lg:max-h-full lg:h-full bg-[#151818]"
         onTouchStart={swipeHandlers.onTouchStart}
         onTouchEnd={swipeHandlers.onTouchEnd}
       >
