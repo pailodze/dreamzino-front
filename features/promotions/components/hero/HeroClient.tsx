@@ -51,7 +51,7 @@ export const HeroClient = ({ user, banners }: HeroClientProps) => {
   const loading = banners.length === 0;
 
   return (
-    <section className="relative w-full">
+    <section className="relative w-full mt-3 mb-[18px] md:mt-[18px]">
       <div className="relative w-full px-4 md:px-[12px] lg:px-[18px]">
         <div className="relative w-full max-w-content mx-auto">
           <div className="relative flex flex-col w-full pb-4">
