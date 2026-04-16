@@ -106,10 +106,10 @@ export const HeroClient = ({
         <div className="relative w-full max-w-content mx-auto rounded-[12px]">
           <div className="relative flex flex-col w-full pb-4">
             {loading ? (
-              <Skeleton className="!bg-[#FFFFFF14] after:!bg-transparent rounded-[12px] w-full h-[176px] md:h-[323px]" />
+              <Skeleton className="!bg-[#FFFFFF14] after:!bg-transparent rounded-[12px] w-full h-[260px] md:h-[300px]" />
             ) : (
               <div
-                className="overflow-x-clip overflow-y-visible -ml-4 h-[176px] md:h-[323px]"
+                className="overflow-x-clip overflow-y-visible -ml-4 h-[260px] md:h-[300px]"
                 ref={mounted ? emblaRef : undefined}
               >
                 <div className="flex">

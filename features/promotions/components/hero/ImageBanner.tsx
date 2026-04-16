@@ -26,7 +26,7 @@ export default function ImageBanner({ banner }: { banner: HeroBannerPublic }) {
   return (
     <div
       onClick={handleClick}
-      className={`block w-full h-[176px] md:h-[323px] ${banner.link ? "cursor-pointer" : ""}`}
+      className={`block w-full h-[260px] md:h-[300px] ${banner.link ? "cursor-pointer" : ""}`}
       role={banner.link ? "link" : undefined}
     >
       <picture>
