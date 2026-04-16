@@ -112,7 +112,7 @@ const NavItem = ({
       <span
         className={clsx(
           "font-montserrat font-medium text-[12.8px] leading-[18px]",
-          isActive ? "text-white" : "text-secondary-text",
+          isActive ? "text-white" : "text-secondary",
         )}
       >
         {label}

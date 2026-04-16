@@ -47,7 +47,7 @@ const RankCard: FC<Props> = async (props) => {
                 className="flex justify-between items-center gap-2"
               >
                 <Typography
-                  color="text-text-secondary-text"
+                  color="text-text-secondary"
                   type={TypographyTypeEnum.BodyThreeMedium}
                   htmlTag={TypographyHtmlTagEnum.Paragraph}
                   className={clsx("", {

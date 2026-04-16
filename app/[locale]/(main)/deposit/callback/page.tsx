@@ -120,12 +120,12 @@ export default function DepositCallbackPage() {
           {isSuccess ? "Deposit Successful!" : isPending ? "Payment Processing" : "Deposit Failed"}
         </span>
         {result?.amount && (
-          <span className="font-gilroy font-semibold text-[16px] text-text-secondary-text">
+          <span className="font-gilroy font-semibold text-[16px] text-text-secondary">
             {isSuccess ? `$${result.amount.toFixed(2)} has been added to your balance` : `Your payment of $${result.amount.toFixed(2)} was declined`}
           </span>
         )}
         {!isSuccess && result?.errorDescription && (
-          <span className="font-gilroy text-[14px] text-text-secondary-text">
+          <span className="font-gilroy text-[14px] text-text-secondary">
             {result.errorDescription}
           </span>
         )}

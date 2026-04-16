@@ -37,7 +37,7 @@ const ErrorCard: FC<Props> = (props) => {
       <Typography
         type={TypographyTypeEnum.BodyFourMedium}
         htmlTag={TypographyHtmlTagEnum.Paragraph}
-        className="text-text-secondary-text text-center"
+        className="text-text-secondary text-center"
       >
         {t(props.description)}
       </Typography>

@@ -9,7 +9,7 @@ interface DescriptionContentProps {
 const Description: FC<DescriptionContentProps> = ({children, className = ''}) => {
   return (
       <div className={`${className}`}>
-        <div className="text-text-secondary-text">
+        <div className="text-text-secondary">
           {children}
         </div>
       </div>

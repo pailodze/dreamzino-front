@@ -15,7 +15,7 @@ const TABS: { key: WalletTab; label: string }[] = [
 ];
 
 const WalletTabBar: FC<Props> = ({ activeTab, onTabChange }) => (
-  <div className="flex mx-3 rounded-full bg-card-mid gap-1">
+  <div className="flex rounded-full bg-card-mid gap-1">
     {TABS.map((tab) => (
       <button
         key={tab.key}

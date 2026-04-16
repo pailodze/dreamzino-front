@@ -6,8 +6,8 @@ interface Props {
   children: ReactNode;
 }
 
-const MethodFormShell: FC<Props> = ({ children }) => (
-  <div className="flex flex-col gap-4 mx-4 p-4 rounded-xl bg-card-mid">
+const MethodFormShell: FC<Props> = ({ children, className }) => (
+  <div className="flex flex-col gap-4 rounded-xl bg-card">
     {children}
   </div>
 );

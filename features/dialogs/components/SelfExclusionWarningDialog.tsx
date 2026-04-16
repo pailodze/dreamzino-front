@@ -35,7 +35,7 @@ const SelfExclusionWarningDialog: FC<IDialogProps> = (props) => {
           <h2 className="font-gilroy font-semibold text-[16px] leading-[20px] text-white">
             {t("profile.selfExclusionHeading")}
           </h2>
-          <p className="font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary-text text-center">
+          <p className="font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary text-center">
             {t("profile.selfExclusionDescription")}
           </p>
         </div>

@@ -33,7 +33,7 @@ const GameMobileReturn: FC<Props> = (props) => {
         </Heading>
         <Link href={`/providers/${props.gameProviderSlug}`}>
           <Typography
-            className="!text-text-secondary-text"
+            className="!text-text-secondary"
             type={TypographyTypeEnum.CaptionTwoSemiBold}
             htmlTag={TypographyHtmlTagEnum.Span}
           >

@@ -87,12 +87,12 @@ const Dialog = (props: Props) => {
                 </button>
               </div>
               {props.subtitle && (
-                <p className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
+                <p className="font-montserrat font-semibold text-[12.8px] text-secondary">
                   {props.subtitle}
                 </p>
               )}
               {props.description && (
-                <p className="font-montserrat text-[14px] text-secondary-text">
+                <p className="font-montserrat text-[14px] text-secondary">
                   {props.description}
                 </p>
               )}

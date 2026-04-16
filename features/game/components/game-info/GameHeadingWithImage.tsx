@@ -35,7 +35,7 @@ const GameHeadingWithImage: FC<Props> = async (props) => {
         <Heading
           tag={"h3"}
           type={HeadingTypeEnum.HeadlineFour}
-          className="text-text-secondary-text"
+          className="text-text-secondary"
         >
           {props.gameName}
         </Heading>

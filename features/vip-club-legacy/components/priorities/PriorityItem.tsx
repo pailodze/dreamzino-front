@@ -22,14 +22,14 @@ const PriorityItem: FC<Props> = (props) => {
         <Heading
             tag={'h3'}
           className={clsx('transition-colors duration-200 ease-in-out', {
-            "text-text-secondary-text ": !props.isActive,
+            "text-text-secondary ": !props.isActive,
           })}
           type={HeadingTypeEnum.HeadlineOneBold}
         >
           {props.title}
         </Heading>
         <Typography
-          className="text-text-secondary-text h-[36px] line-clamp-2"
+          className="text-text-secondary h-[36px] line-clamp-2"
           type={TypographyTypeEnum.BodyThreeMedium}
           htmlTag={TypographyHtmlTagEnum.Div}
         >

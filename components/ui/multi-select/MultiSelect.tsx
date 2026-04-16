@@ -58,7 +58,7 @@ const MultiSelect: FC<Props> = (props) => {
           htmlTag={TypographyHtmlTagEnum.Div}
         >
           <div>
-              <span className='text-text-secondary-text'>{props.title}:</span>{" "}
+              <span className='text-text-secondary'>{props.title}:</span>{" "}
             {props.itemsPlaceholderDisplayment === "numeric"
               ? `[${selectedItems.length}]`
               : selectedItems.map((item) => item.label).join(", ")}
@@ -71,7 +71,7 @@ const MultiSelect: FC<Props> = (props) => {
             type={TypographyTypeEnum.LabelTwoMedium}
             htmlTag={TypographyHtmlTagEnum.Div}
           >
-            <div className="text-text-secondary-text flex items-center ">
+            <div className="text-text-secondary flex items-center ">
               {props.title}:
               <span className="text-text-primary pl-1">
                 {props.selectionMode === "multiple"

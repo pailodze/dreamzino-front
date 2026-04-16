@@ -194,17 +194,17 @@ const AuthDialog: FC<Props> = (props) => {
     };
 
     const switchText = isWelcomeBonusStep ? (
-        <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
+        <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
             Already have an account?{' '}
             <button onClick={switchToLogin} className="text-primary cursor-pointer">Log in</button>
         </span>
     ) : isSignUp ? (
-        <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
+        <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
             Already have an account?{' '}
             <button onClick={switchToLogin} className="text-primary cursor-pointer">Log in</button>
         </span>
     ) : (
-        <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
+        <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
             Don&apos;t have an account?{' '}
             <button onClick={switchToSignUp} className="text-primary cursor-pointer">Sign up</button>
         </span>

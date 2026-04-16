@@ -13,7 +13,7 @@ const EmptyContent = () => {
       <Typography
         type={TypographyTypeEnum.BodyThreeMedium}
         htmlTag={TypographyHtmlTagEnum.Span}
-        className={'text-text-secondary-text'}
+        className={'text-text-secondary'}
       >
         {t('common.noDataToDisplay')}
       </Typography>

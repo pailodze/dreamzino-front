@@ -101,13 +101,6 @@ const Balance: FC = () => {
       >
         Deposit
       </button>
-      <button
-        type="button"
-        onClick={onWithdraw}
-        className="h-[26px] px-3 rounded-full bg-[#FFFFFF14] hover:bg-[#FFFFFF1F] transition-colors font-montserrat font-semibold text-[12.8px] leading-[18px] text-[#C6D0FF] hidden lg:block"
-      >
-        Withdraw
-      </button>
     </div>
   );
 };

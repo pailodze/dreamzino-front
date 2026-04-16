@@ -49,7 +49,7 @@ const MenuItem: FC<Props> = ({
                 {isOpen && (
                     <span className={clsx(
                         "font-montserrat font-semibold text-[12.8px] leading-[18px] whitespace-nowrap flex items-center gap-1",
-                        isOutline ? "text-secondary-text" : "text-white"
+                        isOutline ? "text-secondary" : "text-white"
                     )}>
                         {label}
                         {isOutline && (

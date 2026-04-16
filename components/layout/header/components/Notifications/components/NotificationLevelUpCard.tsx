@@ -82,7 +82,7 @@ const NotificationLevelUpCard: FC<Props> = (props) => {
                         </h2>
                     </div>
                     <Typography
-                        color="text-text-secondary-text"
+                        color="text-text-secondary"
                         type={TypographyTypeEnum.BodyFourMedium}
                         htmlTag={TypographyHtmlTagEnum.Span}
                     >

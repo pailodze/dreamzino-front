@@ -23,7 +23,7 @@ const MethodList: FC<Props> = ({ methods, balanceUsd, title, onSelectMethod, ini
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between px-1">
-        <span className="font-montserrat font-semibold text-[12.8px] leading-[17.92px] text-secondary-text">{title}</span>
+        <span className="font-montserrat font-semibold text-[12.8px] leading-[17.92px] text-secondary">{title}</span>
         <BalanceLabel balanceUsd={balanceUsd} />
       </div>
       <div className="flex flex-col gap-3">

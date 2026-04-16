@@ -41,7 +41,7 @@ const UserInfoWithAvatar: FC<Props> = (props) => {
         <Typography
           type={props.idTypographyType ?? TypographyTypeEnum.BodyThreeMedium}
           htmlTag={TypographyHtmlTagEnum.Div}
-          className={"text-text-secondary-text"}
+          className={"text-text-secondary"}
         >
           {t('profile.userId')}: {props.userId}
         </Typography>

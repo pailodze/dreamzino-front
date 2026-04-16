@@ -1,6 +1,5 @@
 import { getHeroBanners } from "@/features/promotions/services/hero-banner";
 import { HeroClient } from "./HeroClient";
-import { computeBackgrounds } from "./hero-backgrounds";
 import { IUser } from "@/types/user";
 
 interface Props {
@@ -8,37 +7,10 @@ interface Props {
   categorySlug?: string;
 }
 
-export const Hero = async ({
-  user,
-  categorySlug,
-}: Props) => {
+export const Hero = async ({ user, categorySlug }: Props) => {
   const banners = await getHeroBanners(categorySlug);
-  const backgrounds = computeBackgrounds(banners);
 
-  return (
-    <>
-      {/* Server-rendered preload images — in HTML before client hydration */}
-      {backgrounds[0] && (
-        <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={backgrounds[0].mobile}
-            alt=""
-            fetchPriority="high"
-            className="hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={backgrounds[0].desktop}
-            alt=""
-            fetchPriority="high"
-            className="hidden"
-          />
-        </>
-      )}
-      <HeroClient user={user} banners={banners} backgrounds={backgrounds} />
-    </>
-  );
+  return <HeroClient user={user} banners={banners} />;
 };
 
 export default Hero;
