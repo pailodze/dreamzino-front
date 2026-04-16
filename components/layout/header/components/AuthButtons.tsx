@@ -26,7 +26,14 @@ const AuthButtons = () => {
             <Button
                 size={ButtonSizeEnum.MediumTransparent}
                 variant={ButtonVariantEnum.Transparent}
-                onClick={() => onClick("sign-up")}
+                onClick={() => open(DialogsEnum.WalletDialog) }
+            >
+                Widthrawal
+            </Button>
+            <Button
+                size={ButtonSizeEnum.MediumTransparent}
+                variant={ButtonVariantEnum.Transparent}
+                onClick={() => onClick("sign-in")}
             >
                 {t('signIn')}
             </Button>

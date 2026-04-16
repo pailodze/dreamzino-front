@@ -26,18 +26,18 @@ const GamePlayView: FC<Props> = (props) => {
   const [isIframeLoaded, setIsIframeLoaded] = useState(false);
   const [iframeLoadCount, setIframeLoadCount] = useState(0);
   const router = useRouter();
-  const { fetchBalances } = useBalanceStore();
+  const { fetchBalance } = useBalanceStore();
 
   const handleBackToLobby = useCallback(() => {
-    fetchBalances();
+    fetchBalance();
     router.replace('/');
-  }, [router, fetchBalances]);
+  }, [router, fetchBalance]);
 
   useEffect(() => {
     return () => {
-      fetchBalances();
+      fetchBalance();
     };
-  }, [fetchBalances]);
+  }, [fetchBalance]);
 
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {

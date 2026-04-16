@@ -43,7 +43,7 @@ export default function VipHero({ isLoggedIn }: VipHeroProps) {
               </p>
             </div>
           </div>
-          <p className="font-gilroy font-medium text-lg leading-6 text-text-secondary text-center w-[490px] whitespace-pre-wrap capitalize">
+          <p className="font-gilroy font-medium text-lg leading-6 text-text-secondary-text text-center w-[490px] whitespace-pre-wrap capitalize">
             {t('heroDescription')}
           </p>
           {!isLoggedIn && (
@@ -78,7 +78,7 @@ export default function VipHero({ isLoggedIn }: VipHeroProps) {
               </p>
             </div>
           </div>
-          <p className="font-gilroy font-medium text-xs leading-4 text-text-secondary text-center w-full whitespace-pre-wrap capitalize">
+          <p className="font-gilroy font-medium text-xs leading-4 text-text-secondary-text text-center w-full whitespace-pre-wrap capitalize">
             {t('heroDescription')}
           </p>
           {!isLoggedIn && (

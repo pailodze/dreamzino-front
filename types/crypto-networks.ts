@@ -4,6 +4,5 @@ export interface ICryptoNetworks {
     address: string;
     feeAmount: number;
     minWithdrawalAmount: number;
-    usdEquivalent: number;
     tag?: string;
 }

@@ -1,18 +1,13 @@
 "use client";
-import { FC, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import clsx from "clsx";
-import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
-import { Skeleton } from "@heroui/skeleton";
-import ChevronDownIcon from "@/components/ui/icons/ChevronDownIcon";
-import BalancesList from "./components/BalancesList";
-import { useDialog } from "@/features/dialogs/hooks/use-dialog";
-import { DialogsEnum } from "@/types/dialogs";
-import { toKebabCase } from "@/lib/to-kebab-case";
-import { formatNumber } from "@/lib/format-number";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import { usePathname } from "@/i18n/navigation";
+import { formatNumber } from "@/lib/format-number";
+import { toKebabCase } from "@/lib/to-kebab-case";
 import useAuthStore from "@/store/auth";
 import useBalanceStore from "@/store/balance";
+import { Skeleton } from "@heroui/skeleton";
+import Image from "next/image";
+import { FC, useEffect, useRef, useState } from "react";
 
 const EyeIcon = ({ hidden = false }: { hidden?: boolean }) => (
   <svg
@@ -43,54 +38,32 @@ const EyeIcon = ({ hidden = false }: { hidden?: boolean }) => (
 );
 
 const Balance: FC = () => {
-  const { user, fetchUser } = useAuthStore();
-  const { balances, isLoading, fetchBalances } = useBalanceStore();
+  const { user } = useAuthStore();
+  const { balance, isLoading, fetchBalance } = useBalanceStore();
   const activeCryptoCurrency = user?.activeCryptoCurrency ?? "";
   const isFrozen = user?.frozen || user?.selfExcluded;
 
-  const [selectedBalanceName, setSelectedBalanceName] =
-    useState(activeCryptoCurrency);
-  const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const triggerRef = useRef<HTMLDivElement>(null);
   const prevPathnameRef = useRef<string>("");
   const pathname = usePathname();
   const isInGame = pathname.startsWith("/game/");
-  const isSportsbook = pathname.startsWith("/sportsbook");
-  const { open } = useDialog();
+  const openWallet = useOpenWallet();
 
   useEffect(() => {
     const wasInGame = prevPathnameRef.current.startsWith("/game/");
-    if (wasInGame && !isInGame) fetchBalances();
+    if (wasInGame && !isInGame) fetchBalance();
     prevPathnameRef.current = pathname;
-  }, [pathname, isInGame, fetchBalances]);
+  }, [pathname, isInGame, fetchBalance]);
 
-  useEffect(() => {
-    if (activeCryptoCurrency) setSelectedBalanceName(activeCryptoCurrency);
-  }, [activeCryptoCurrency]);
+  const iconCurrency = balance?.name ?? activeCryptoCurrency;
+  const imageSrc = `/icons/crypto/${toKebabCase(iconCurrency)}.svg`;
 
-  const selectedBalance = useMemo(
-    () => balances?.find((b) => b.name === selectedBalanceName),
-    [balances, selectedBalanceName],
-  );
-  const imageSrc = useMemo(
-    () => `/icons/crypto/${toKebabCase(selectedBalanceName)}.svg`,
-    [selectedBalanceName],
-  );
-
-  const onDeposit = () => {
-    setIsOpen(false);
-    open(DialogsEnum.DepositDialog, {});
-  };
+  const onDeposit = () => openWallet({ tab: "deposit" });
+  const onWithdraw = () => openWallet({ tab: "withdraw" });
 
   const balanceLabel = isInGame
     ? "In Game"
-    : isSportsbook
-      ? `$${formatNumber(selectedBalance?.usdEquivalent ?? 0, "1.2-2")}`
-      : formatNumber(
-          selectedBalance?.balance ?? 0,
-          selectedBalance?.digitsInfo,
-        );
+    : formatNumber(balance?.balance ?? 0, balance?.digitsInfo);
 
   if (isFrozen) return null;
 
@@ -104,7 +77,7 @@ const Balance: FC = () => {
       >
         <EyeIcon hidden={isHidden} />
       </button>
-      <div ref={triggerRef} className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5">
         {isLoading ? (
           <Skeleton className="!bg-[#FFFFFF14] after:!bg-transparent w-16 h-[18px] rounded-[4px]" />
         ) : (
@@ -113,7 +86,7 @@ const Balance: FC = () => {
               width={16}
               height={16}
               src={imageSrc}
-              alt={`${activeCryptoCurrency} icon`}
+              alt={`${iconCurrency} icon`}
             />
             <span className="font-montserrat font-semibold text-[14px] leading-[21px] text-white whitespace-nowrap">
               {isHidden ? "••••" : balanceLabel}
@@ -127,6 +100,13 @@ const Balance: FC = () => {
         className="h-[26px] px-3 rounded-full bg-[#4666FF] hover:bg-[#5A78FF] transition-colors font-montserrat font-semibold text-[12.8px] leading-[18px] text-white"
       >
         Deposit
+      </button>
+      <button
+        type="button"
+        onClick={onWithdraw}
+        className="h-[26px] px-3 rounded-full bg-[#FFFFFF14] hover:bg-[#FFFFFF1F] transition-colors font-montserrat font-semibold text-[12.8px] leading-[18px] text-[#C6D0FF] hidden lg:block"
+      >
+        Withdraw
       </button>
     </div>
   );

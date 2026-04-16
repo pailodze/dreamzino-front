@@ -32,7 +32,7 @@ const SearchDropdown = () => {
       <Typography
         type={TypographyTypeEnum.BodyThreeMedium}
         htmlTag={TypographyHtmlTagEnum.Div}
-        className={"!text-text-secondary text-center"}
+        className={"!text-text-secondary-text text-center"}
       >
         {t('games.searchRequires3Chars')}
       </Typography>

@@ -198,7 +198,7 @@ export default async function LocaleLayout({children, params}: Props) {
       strategy="lazyOnload"
     />
         <IntlErrorHandlingProvider locale={props.locale} messages={messages}>
-          <HeroUIProvider>
+          <HeroUIProvider disableRipple>
           <ScrollRestoration />
           <ToastProvider placement="top-center" toastProps={{ classNames: { base: 'lg:mt-[44px]' }}} />
           {children}

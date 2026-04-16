@@ -53,7 +53,7 @@ const AuthForm: FC<Props> = ({
                     label=""
                 />
                 {isSignUp && (
-                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                         We&apos;ll send a verification code to this email.
                     </span>
                 )}
@@ -67,7 +67,7 @@ const AuthForm: FC<Props> = ({
                     label=""
                 />
                 {isSignUp && (
-                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                         Use 8+ characters. Add a mix of letters, numbers, or symbols for strength.
                     </span>
                 )}
@@ -105,7 +105,7 @@ const AuthForm: FC<Props> = ({
                                 icon: "",
                             }}
                         >
-                            <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                            <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                                 I&apos;m at least 18 and agree to the{' '}
                                 <a
                                     href="/docs/terms-and-conditions"

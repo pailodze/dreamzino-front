@@ -4,7 +4,7 @@ import { DrawerBody, DrawerContent, DrawerHeader, Drawer as HeroUIDrawer, Drawer
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { Button } from "@heroui/button";
 import CloseIcon from "@/components/ui/icons/CloseIcon";
-import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
 
 export type DrawerProps = IDialogProps &
     Omit<HeroUIDrawerProps, "header"> &
@@ -40,14 +40,14 @@ const Drawer: FC<DrawerProps> = (props) => {
       isOpen={props.isOpen}
       hideCloseButton={true}
       classNames={{
-        base: clsx(classNames?.base, 'bg-transparent'),
-        backdrop: clsx('backdrop-blur-[4px] bg-overlay !backdrop-opacity-100', classNames?.backdrop),
+        base: twMerge('bg-transparent', classNames?.base),
+        backdrop: twMerge('bg-[rgba(0,0,0,0.5)]', classNames?.backdrop),
         wrapper: classNames?.wrapper,
       }}
     >
-      <DrawerContent className={clsx("p-0 bg-elevation rounded-t-[16px]", classNames?.content)}>
+      <DrawerContent className={twMerge("p-0 bg-elevation rounded-t-[16px]", classNames?.content)}>
         {(title || header?.title) && (
-          <DrawerHeader className={clsx("p-4 pb-0 flex items-center justify-between", classNames?.header, header?.className)}>
+          <DrawerHeader className={twMerge("p-4 pb-0 flex items-center justify-between", classNames?.header, header?.className)}>
             {header?.startContent}
             {header?.image}
             <h2 className="text-white font-gilroy font-bold text-[18px] leading-[28px]">
@@ -58,7 +58,7 @@ const Drawer: FC<DrawerProps> = (props) => {
             </Button>
           </DrawerHeader>
         )}
-        <DrawerBody className={clsx("p-4 no-scrollbar overflow-y-auto overflow-x-visible", classNames?.body)}>
+        <DrawerBody className={twMerge("p-4 no-scrollbar overflow-y-auto overflow-x-visible", classNames?.body)}>
           {children}
         </DrawerBody>
       </DrawerContent>

@@ -39,7 +39,7 @@ const FrozenAccountDialog: FC<FrozenAccountDialogProps> = (props) => {
           <h2 className="font-gilroy font-semibold text-[16px] leading-[20px] text-white text-center">
             {t("accountFrozen")}
           </h2>
-          <p className="font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary text-center">
+          <p className="font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary-text text-center">
             {t("accountFrozenDescription")}
           </p>
         </div>

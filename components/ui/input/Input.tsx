@@ -95,7 +95,7 @@ const Input = <T extends FieldValues,>({
                                 ? 'border-error data-[hover=true]:border-error'
                                 : 'border-[rgba(198,208,255,0.1)] group-data-[focus=true]:border-primary/60'
                                 } ${inputWrapperClassName || ''} !outline-none !ring-0 !ring-offset-0 shadow-none`,
-                            input: "font-montserrat text-white placeholder:text-text-secondary placeholder:font-montserrat placeholder:text-[14px] placeholder:font-semibold font-semibold text-[14px] !outline-none !ring-0",
+                            input: "font-montserrat text-white placeholder:text-text-secondary-text placeholder:font-montserrat placeholder:text-[14px] placeholder:font-semibold font-semibold text-[14px] !outline-none !ring-0",
                         }}
                     />
                     {error && (

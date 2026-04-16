@@ -6,7 +6,6 @@ export interface IBalance {
   cryptoNetworks: ICryptoNetworks[];
   name: CryptoNamesEnum;
   shortName: string;
-  usdEquivalent: number;
   hide: boolean;
   digitsInfo: string;
 }

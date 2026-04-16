@@ -10,5 +10,4 @@ export interface ITransaction extends IBase {
   amount: number;
   transactionStatus: TransactionStatusEnum;
   orderId: string;
-  usdEquivalent: number;
 }

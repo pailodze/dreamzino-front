@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { sportService } from "@/features/sportsbook/services/sports";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import { useLocale } from "next-intl";
 import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
@@ -50,6 +51,7 @@ interface UseBetbyParams {
 export const useBetby = (params: UseBetbyParams) => {
   const { isUserAuthorized, isUserFrozenOrSelfExcluded } = params;
   const { open } = useDialog();
+  const openWallet = useOpenWallet();
   const locale = useLocale();
   const activeCryptoCurrency = useAuthStore((state) => state.user?.activeCryptoCurrency);
   const { isMobile } = useViewport();
@@ -179,7 +181,7 @@ export const useBetby = (params: UseBetbyParams) => {
           // Session refresh handled by onTokenExpired
         },
         onRecharge: () => {
-          open(DialogsEnum.DepositDialog, {});
+          openWallet({ tab: "deposit" });
         },
       });
 

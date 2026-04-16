@@ -51,7 +51,7 @@ const Footer = async () => {
             <span className="font-alexandria font-semibold text-[18px] text-white">18+</span>
             <span className="font-montserrat text-[16px] text-text-primary">All rights reserved</span>
           </div>
-          <span className="font-montserrat text-[14px] text-secondary">
+          <span className="font-montserrat text-[14px] text-secondary-text">
             LLC &ldquo;Dreamzino&rdquo; Licensed and regulated by the Government of Curaçao under License No. 8048/JAZ.
           </span>
         </div>

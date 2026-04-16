@@ -1,28 +1,23 @@
-import { create } from "zustand";
+import { userService } from "@/features/profile/services/user";
 import { IBalance } from "@/types/balance";
-import { baseFetch } from "@/lib/base-fetch";
+import { create } from "zustand";
 
 interface BalanceState {
-  balances: IBalance[];
+  balance: IBalance | null;
   isLoading: boolean;
-  setBalances: (balances: IBalance[]) => void;
-  fetchBalances: () => Promise<void>;
+  setBalance: (balance: IBalance | null) => void;
+  fetchBalance: () => Promise<void>;
 }
 
 const useBalanceStore = create<BalanceState>((set, get) => ({
-  balances: [],
+  balance: null,
   isLoading: true,
-  setBalances: (balances) => set({ balances }),
-  fetchBalances: async () => {
-    if (get().balances.length === 0) {
-      set({ isLoading: true });
-    }
-    const res = await baseFetch<IBalance[]>("user/balances");
-    if (res.ok) {
-      set({ balances: res.data ?? [], isLoading: false });
-    } else {
-      set({ isLoading: false });
-    }
+  setBalance: (balance) => set({ balance }),
+  fetchBalance: async () => {
+    if (!get().balance) set({ isLoading: true });
+    const res = await userService.getBalance();
+    if (res.ok) set({ balance: res.data ?? null, isLoading: false });
+    else set({ isLoading: false });
   },
 }));
 

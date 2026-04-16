@@ -54,7 +54,7 @@ const Info = () => {
                 <div className="mt-8">
                   <div>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -75,7 +75,7 @@ const Info = () => {
                     )}
                   </div>
                   <Typography
-                    color={"text-text-secondary"}
+                    color={"text-text-secondary-text"}
                     htmlTag={TypographyHtmlTagEnum.Span}
                     type={TypographyTypeEnum.BodyThreeSemiBold}
                   >
@@ -103,7 +103,7 @@ const Info = () => {
                       {t('wheel.spinAndWinAtCasino')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -130,7 +130,7 @@ const Info = () => {
                       )}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -164,7 +164,7 @@ const Info = () => {
                       </a>
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -182,7 +182,7 @@ const Info = () => {
                       {t('casino.liveRoulette')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -210,7 +210,7 @@ const Info = () => {
                       {t('casino.liveBaccarat')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -228,7 +228,7 @@ const Info = () => {
                       {t('casino.gameShows')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -246,7 +246,7 @@ const Info = () => {
                       {t('casino.cryptoCrashGames')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -271,7 +271,7 @@ const Info = () => {
                       {t('casino.casinoTournaments')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -289,7 +289,7 @@ const Info = () => {
                       {t('casino.rakeback')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -307,7 +307,7 @@ const Info = () => {
                       {t('casino.freeSpins')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -325,7 +325,7 @@ const Info = () => {
                       {t('casino.cryptoDepositBonuses')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -337,7 +337,7 @@ const Info = () => {
                       {t("1st Deposit Bonus")}
                     </h3>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -357,7 +357,7 @@ const Info = () => {
                       {t("2nd Deposit Bonus")}
                     </h3>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -369,7 +369,7 @@ const Info = () => {
                       {t("3rd Deposit Bonus")}
                     </h3>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -387,7 +387,7 @@ const Info = () => {
                       {t('games.gameProviders')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -415,7 +415,7 @@ const Info = () => {
                       {t('casino.cryptocurrencies')}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >
@@ -452,7 +452,7 @@ const Info = () => {
                       )}
                     </Heading>
                     <Typography
-                      color={"text-text-secondary"}
+                      color={"text-text-secondary-text"}
                       htmlTag={TypographyHtmlTagEnum.Span}
                       type={TypographyTypeEnum.BodyThreeSemiBold}
                     >

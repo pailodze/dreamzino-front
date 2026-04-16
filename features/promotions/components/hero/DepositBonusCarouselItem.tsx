@@ -3,6 +3,7 @@ import {FC} from "react";
 import {IUser} from "@/types/user";
 import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {DialogsEnum} from "@/types/dialogs";
+import {useOpenWallet} from "@/features/wallet/hooks/use-open-wallet";
 import {useTranslations} from "next-intl";
 import Button from "@/components/ui/button/Button";
 import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
@@ -14,10 +15,11 @@ interface Props {
 const DepositBonusCarouselItem: FC<Props> = ({user}) => {
     const t = useTranslations("hero");
     const {open} = useDialog();
+    const openWallet = useOpenWallet();
 
     const onClick = () => {
         if (user) {
-            open(DialogsEnum.DepositDialog, {});
+            openWallet({ tab: "deposit" });
         } else {
             open(DialogsEnum.AuthDialog, {authType: "sign-up"});
         }

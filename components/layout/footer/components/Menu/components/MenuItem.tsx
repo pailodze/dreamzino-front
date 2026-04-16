@@ -9,7 +9,7 @@ interface Props {
 const MenuItem: FC<Props> = (props) => {
   return (
     <div className="flex flex-col items-start gap-3">
-      <h4 className="font-alexandria font-semibold text-[16px] text-secondary">
+      <h4 className="font-alexandria font-semibold text-[16px] text-secondary-text">
         {props.item.name}
       </h4>
       {props.item.subMenu.length > 0 && (

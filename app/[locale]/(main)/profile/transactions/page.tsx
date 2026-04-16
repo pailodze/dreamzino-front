@@ -94,7 +94,6 @@ export default async function ProfileTransactionsPage({ searchParams }: Props) {
 				transactionStatus: mapFiatWithdrawStatus(fw.status),
 				amount: fw.amount,
 				orderId: `FIAT-W-${fw.id}`,
-				usdEquivalent: fw.amount,
 			};
 		});
 
@@ -114,7 +113,6 @@ export default async function ProfileTransactionsPage({ searchParams }: Props) {
 				transactionStatus: mapFiatDepositStatus(fd.status),
 				amount: fd.amount,
 				orderId: `FIAT-D-${fd.id}`,
-				usdEquivalent: fd.amount,
 			};
 		});
 

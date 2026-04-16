@@ -27,26 +27,8 @@ export const DialogManager = {
       ssr: false,
     },
   ),
-  [DialogsEnum.WithdrawDialog]: dynamic(() => import("@/features/wallet/components/withdraw-dialog/WithdrawDialog"), {
-    ssr: false,
-  }),
-  [DialogsEnum.DepositDialog]: dynamic(
-    () => import("@/features/wallet/components/DepositDialog"),
-    {
-      ssr: false,
-    },
-  ),
-  [DialogsEnum.WalletDrawer]: dynamic(
-    () => import("@/features/wallet/components/wallet-drawer/WalletDrawer"),
-    {
-      ssr: false,
-    },
-  ),
-  [DialogsEnum.WalletBuyCryptoSelectDialog]: dynamic(
-    () =>
-      import(
-        "@/features/wallet/modules/BuyCryptoSelectDialog"
-      ),
+  [DialogsEnum.WalletDialog]: dynamic(
+    () => import("@/features/wallet/WalletShell"),
     { ssr: false },
   ),
   [DialogsEnum.SearchDialog]: dynamic(
@@ -104,8 +86,6 @@ export const DialogManager = {
   [DialogsEnum.VipLevelDialog]: dynamic(() => import("@/features/vip-club-legacy/components/vip-level-modal"), { ssr: false }),
   [DialogsEnum.VipBonusDialog]: dynamic(() => import("@/features/vip-club/components/vip-bonus-modal"), { ssr: false }),
   [DialogsEnum.EmailVerificationDialog]: dynamic(() => import("@/features/dialogs/components/EmailVerificationDialog"), { ssr: false }),
-  [DialogsEnum.PreviewWithdrawDialog]: dynamic(() => import("@/features/wallet/modules/PreviewWithdrawDialog"), { ssr: false }),
-  [DialogsEnum.WithdrawalPendingDialog]: dynamic(() => import("@/features/wallet/modules/withdrawal-pending-dialog/WithdrawalPendingDialog"), { ssr: false }),
   [DialogsEnum.RewardDialog]: dynamic(() => import("@/features/wheel/components/RewardDialog"), { ssr: false }),
   [DialogsEnum.GameCountryRestrictedDialog]: dynamic(() => import("@/features/dialogs/components/GameCountryRestrictedDialog"), { ssr: false }),
   [DialogsEnum.TelegramPromoDialog]: dynamic(() => import("@/features/dialogs/components/TelegramPromoDialog"), { ssr: false }),

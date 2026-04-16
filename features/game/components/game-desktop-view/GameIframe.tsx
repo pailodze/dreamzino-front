@@ -39,15 +39,15 @@ const GameIframe: FC<Props> = (props) => {
 
   const router = useRouter();
   const [iframeLoadCount, setIframeLoadCount] = useState(0);
-  const { fetchBalances } = useBalanceStore();
+  const { fetchBalance } = useBalanceStore();
 
   const doesUserHasFreespinsButCountryIsRestricted = useMemo(() => (gameError as any)?.error === 'GAME_COUNTRY_RESTRICTED_WITH_FREESPINS', [gameError]);
 
 
   const handleBackToLobbyClick = useCallback(() => {
-    fetchBalances();
+    fetchBalance();
     router.replace("/");
-  }, [router, fetchBalances]);
+  }, [router, fetchBalance]);
 
   const handleRetryClick = () => {
     launchGame();
@@ -55,9 +55,9 @@ const GameIframe: FC<Props> = (props) => {
 
   useEffect(() => {
     return () => {
-      fetchBalances();
+      fetchBalance();
     };
-  }, [fetchBalances]);
+  }, [fetchBalance]);
 
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {

@@ -10,7 +10,7 @@ import WelcomePackArrowIcon from "@/components/ui/icons/WelcomePackArrowIcon";
 import { FC } from "react";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
-import { useWalletDialog } from "@/features/wallet/hooks/use-wallet-dialog";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import { useTranslations } from "next-intl";
 
 export interface Props {
@@ -26,15 +26,13 @@ const WelcomePackCardButton: FC<Props> = (props) => {
   const t = useTranslations();
 
   const { open } = useDialog();
-  const { onClick: onOpenWallet } = useWalletDialog(
-    props.isUserSelfExcludedOrFrozen,
-  );
+  const openWallet = useOpenWallet();
 
   const onClick = () => {
     if (!props.isClammable) return;
 
     if (props.isUserAuthorized) {
-      onOpenWallet();
+      openWallet({ tab: "deposit" });
       return;
     }
     open(DialogsEnum.AuthDialog, { authType: 'sign-up' });

@@ -2,6 +2,7 @@
 import { IMobileNavbarItem } from "@/components/layout/mobile-navbar/types/interfaces/mobile-navbar-menu-item";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import { usePathname } from "@/i18n/navigation";
 import HomeIcon from "@/components/ui/icons/HomeIcon";
 import ProfileIcon from "@/components/ui/icons/ProfileIcon";
@@ -59,8 +60,10 @@ export const useMobileNavbar = ({ user }: UseMobileNavbarProps) => {
     }
   ];
 
-  const isDepositActive = isDialogActive(DialogsEnum.DepositDialog);
-  const onDepositClick = () => open(DialogsEnum.DepositDialog, {});
+  const openWallet = useOpenWallet();
+  const isDepositActive = isDialogActive(DialogsEnum.WalletDialog);
+  const onDepositClick = () => openWallet({ tab: "deposit" });
+  const onWithdrawClick = () => openWallet({ tab: "withdraw" });
 
-  return { LEFT_NAVBAR_ITEMS, RIGHT_NAVBAR_ITEMS, isDepositActive, onDepositClick };
+  return { LEFT_NAVBAR_ITEMS, RIGHT_NAVBAR_ITEMS, isDepositActive, onDepositClick, onWithdrawClick };
 };

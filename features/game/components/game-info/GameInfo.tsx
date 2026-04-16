@@ -30,7 +30,7 @@ const GameInfo: FC<Props> = (props) => {
         <GameTags gameTags={props.gameTags} />
       </div>
       <Typography
-        className="!text-text-secondary"
+        className="!text-text-secondary-text"
         type={TypographyTypeEnum.BodyThreeRegular}
         htmlTag={TypographyHtmlTagEnum.Paragraph}
       >

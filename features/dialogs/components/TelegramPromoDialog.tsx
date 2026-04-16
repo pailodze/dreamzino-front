@@ -48,7 +48,7 @@ const TelegramPromoDialog: FC<TelegramPromoDialogProps> = (props) => {
     return <Modal placement={'center'} hideCloseButton onClose={onClose} closeButton={null}
                   className='max-w-[343px] p-0' title='' id={props.id}
                   isOpen={props.isOpen}
-                  classNames={{backdrop: '!backdrop-blur-[4px] !bg-overlay !backdrop-opacity-100'}}>
+                  classNames={{backdrop: 'backdrop-blur-[4px] bg-[rgba(0,0,0,0.5)]'}}>
         <ModalContent className='rounded-[16px]'>
             <ModalBody className='bg-elevation rounded-none flex flex-col gap-4 p-4 bg-elevation relative'>
                 <HButton onPress={onClose} className="absolute top-3 right-3 w-10 h-10 min-h-10 min-w-10 p-[15.5px] bg-[#00000040] rounded-[12px] z-10">

@@ -19,7 +19,7 @@ const EmptyContent = () => {
        <Typography
            type={TypographyTypeEnum.BodyThreeSemiBold}
            htmlTag={TypographyHtmlTagEnum.Div}
-           className="!text-text-secondary"
+           className="!text-text-secondary-text"
        >
          {t('common.nothingToDisplay')}
        </Typography>

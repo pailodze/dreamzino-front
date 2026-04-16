@@ -30,7 +30,7 @@ const GameCountryRestrictedDialog: FC<IDialogProps> = (props) => {
                     <Image width={145} height={156} src="/images/country-restricted/country-restricted.png" alt={'Country Restricted'}/>
                     <h2 className='font-gilroy font-semibold text-[16px] leading-[20px] text-white'>Country
                         Restricted</h2>
-                    <p className='font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary text-center'>
+                    <p className='font-gilroy font-medium text-[14px] leading-[18px] text-text-secondary-text text-center'>
                         Unfortunately provider doesn’t allow playing this specific game in your country
                     </p>
                 </div>

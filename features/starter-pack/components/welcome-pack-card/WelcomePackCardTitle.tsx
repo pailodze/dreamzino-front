@@ -22,14 +22,14 @@ const WelcomePackCardTitle: FC<Props> = async (props) => {
       <div className="flex flex-col gap-2 items-center">
         <Typography
             className={clsx({ uppercase: props.isClammable })}
-            color={props.isLocked ? "text-text-secondary" : "text-text-active"}
+            color={props.isLocked ? "text-text-secondary-text" : "text-text-active"}
             type={TypographyTypeEnum.BodySecondBold}
             htmlTag={TypographyHtmlTagEnum.Span}
         >
           {t(label)}
         </Typography>
         <Typography
-            color={props.isLocked ? "text-text-secondary" : "text-text-primary"}
+            color={props.isLocked ? "text-text-secondary-text" : "text-text-primary"}
             type={TypographyTypeEnum.BodyFirstBlack}
             htmlTag={TypographyHtmlTagEnum.Span}
         >

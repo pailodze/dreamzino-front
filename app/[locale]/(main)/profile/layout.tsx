@@ -10,12 +10,7 @@ interface ProfileLayoutProps {
 }
 
 export default async function ProfileLayout({ children }: ProfileLayoutProps) {
-  const [user, balances] = await Promise.all([
-    userService.getMe(),
-    userService.getBalances(),
-  ]);
-
-  const totalBalanceAmount = (balances.data ?? []).reduce((acc, balance) => acc + balance.usdEquivalent, 0);
+  const user = await userService.getMe();
   const avatarBackground = user?.data?.avatar?.fileUrl;
 
   return (
@@ -25,7 +20,7 @@ export default async function ProfileLayout({ children }: ProfileLayoutProps) {
         <div className="md:flex hidden flex-col gap-2 px-4 pb-4 rounded-[20px] bg-elevation">
           <div className="relative rounded-[20px] overflow-hidden -mx-4">
             <div className="relative px-4 py-4">
-              <UserInfo user={user?.data} totalBalanceAmount={totalBalanceAmount} />
+              <UserInfo user={user?.data} />
             </div>
           </div>
           <ProfileMenu />

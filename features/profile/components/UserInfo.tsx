@@ -7,7 +7,7 @@ import {Button} from "@heroui/button";
 import Link from "next/link";
 import {FC} from "react";
 import Image from "next/image";
-import {formatCurrency} from "@/lib/format-currency";
+import {useOpenWallet} from "@/features/wallet/hooks/use-open-wallet";
 import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {DialogsEnum} from "@/types/dialogs";
 import ProfileDepositIcon from "@/components/ui/icons/ProfileDepositIcon";
@@ -16,21 +16,21 @@ import {useTranslations} from "next-intl";
 
 interface Props {
     user: IUser | null;
-    totalBalanceAmount: number;
 }
 
-const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
+const UserInfo: FC<Props> = ({user}) => {
+    const openWallet = useOpenWallet();
     const {open} = useDialog();
     const t = useTranslations();
 
     if (!user) return null;
 
     const onDepositClick = () => {
-        open(DialogsEnum.DepositDialog, {})
+        openWallet({ tab: "deposit" });
     }
 
     const onWithdrawClick = () => {
-        open(DialogsEnum.WithdrawDialog, {});
+        openWallet({ tab: "withdraw" });
     }
 
     const onRenameClick = () => {
@@ -71,12 +71,6 @@ const UserInfo: FC<Props> = ({user, totalBalanceAmount}) => {
                         >
                             <Image src="/images/rename.png" alt="Rename nickname" width={22} height={22}/>
                         </button>
-                    </div>
-                    <div className="flex justify-center gap-2 text-lg font-bold">
-                        
-                        <span className="font-bold text-white font-gilroy text-[20px] leading-[24px]">
-                        {formatCurrency(totalBalanceAmount)}
-                    </span>
                     </div>
                 </div>
             </div>

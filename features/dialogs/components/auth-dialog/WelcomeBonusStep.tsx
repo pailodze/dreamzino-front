@@ -102,7 +102,7 @@ const WelcomeBonusStep: FC<Props> = ({ onNext, onSwitchToLogin }) => {
           <div className="flex items-center gap-3">
             <CasinoIcon />
             <div className="flex flex-col items-start">
-              <span className="font-montserrat font-semibold text-[14px] text-secondary">Casino</span>
+              <span className="font-montserrat font-semibold text-[14px] text-secondary-text">Casino</span>
               <span className="font-alexandria font-semibold text-[16px] text-white">100% up to $500 + 200 FS</span>
             </div>
           </div>
@@ -124,7 +124,7 @@ const WelcomeBonusStep: FC<Props> = ({ onNext, onSwitchToLogin }) => {
           <div className="flex items-center gap-3">
             <SportIcon />
             <div className="flex flex-col items-start">
-              <span className="font-montserrat font-semibold text-[14px] text-secondary">Sport</span>
+              <span className="font-montserrat font-semibold text-[14px] text-secondary-text">Sport</span>
               <span className="font-alexandria font-semibold text-[16px] text-white">100% up to $500</span>
             </div>
           </div>
@@ -139,7 +139,7 @@ const WelcomeBonusStep: FC<Props> = ({ onNext, onSwitchToLogin }) => {
         <div className="flex flex-col gap-2 px-4 py-4 rounded-2xl bg-card-mid">
           <div className="flex items-center gap-2">
             <PromoCodeIcon />
-            <span className="font-montserrat font-semibold text-[14px] text-secondary">Promo Code</span>
+            <span className="font-montserrat font-semibold text-[14px] text-secondary-text">Promo Code</span>
           </div>
           <input
             type="text"
@@ -159,7 +159,7 @@ const WelcomeBonusStep: FC<Props> = ({ onNext, onSwitchToLogin }) => {
           )}
         >
           <NoBonusIcon />
-          <span className="font-montserrat font-semibold text-[14px] text-secondary">I do not want a Welcome Bonus</span>
+          <span className="font-montserrat font-semibold text-[14px] text-secondary-text">I do not want a Welcome Bonus</span>
         </button>
       </div>
 

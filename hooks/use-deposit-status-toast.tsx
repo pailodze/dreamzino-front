@@ -10,7 +10,7 @@ import { STORAGE_KEYS } from "@/config";
 
 export const useDepositStatusToast = () => {
   const { addToast, removeToast } = useToasts();
-  const { fetchBalances } = useBalanceStore();
+  const { fetchBalance } = useBalanceStore();
 
   const getPendingTransactionOrderIds = useCallback(() => {
     if (typeof window === "undefined" || typeof localStorage?.getItem !== "function") return [];
@@ -70,7 +70,7 @@ export const useDepositStatusToast = () => {
         data.data.transactionStatus === TransactionStatusEnum.Confirmed;
 
       if (isDepositConfirmed) {
-        fetchBalances();
+        fetchBalance();
         removeToast(data.data.orderId);
       }
 

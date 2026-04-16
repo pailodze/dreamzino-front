@@ -94,7 +94,7 @@ export default function PromoHistory({ className }: Props) {
 
 									const renderStatus = () => {
 										if (isUsed) {
-											return <span className="text-[16px] font-medium text-text-secondary">{t('used')}</span>;
+											return <span className="text-[16px] font-medium text-text-secondary-text">{t('used')}</span>;
 										}
 										if (isExpired) {
 											return <span className="text-[16px] font-medium text-error">{t('expired')}</span>;

@@ -7,6 +7,7 @@ import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import clsx from "clsx";
 import { WagerProgressEnum } from "@/features/promotions/enums/day-promotion-card/wager-progress";
 import { formatCurrency } from "@/lib/format-currency";
@@ -56,6 +57,7 @@ const DayPromotionCard: FC<Props> = ({
 }) => {
 
   const { open } = useDialog();
+  const openWallet = useOpenWallet();
   const router = useRouter();
   const t = useTranslations('dayPromotion');
   const tAuth = useTranslations('auth');
@@ -111,7 +113,7 @@ const DayPromotionCard: FC<Props> = ({
 
   const handleButtonClick = () => {
     if (isAuthorized) {
-      open(DialogsEnum.DepositDialog, {});
+      openWallet({ tab: "deposit" });
       return;
     }
 

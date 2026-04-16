@@ -21,13 +21,12 @@ import {IWheelSpinWin} from "@/types/wheel-spin-win";
 import {IUserWithdrawalFunds} from "@/types/user-withdrawal-funds";
 import {
   IRequestWithdrawForm
-} from "@/features/wallet/hooks/use-withdraw";
+} from "@/features/wallet/types/withdraw-form";
 import {generateUUID} from "@/lib/generate-uuid";
 import {setCookie} from "cookies-next";
 import {AFFILIATE_PARAM_KEYS} from "@/features/affiliate/affiliate-provider/constants/affiliate-keys";
 import {getCookie} from "cookies-next/client";
 import dayjs from "dayjs";
-
 import {WagerStatusEnum} from "@/types/enums/wager-status";
 import {WagerTypeEnum} from "@/types/enums/wager-type";
 import {OAuthEnum} from "@/features/auth/enums/base-auth-dialog/oauth";
@@ -82,8 +81,8 @@ class UserService {
     return await baseFetch<IVipLevel>("user/level");
   }
 
-  public async getBalances() {
-    return await baseFetch<IBalance[]>("user/balances");
+  public async getBalance() {
+    return await baseFetch<IBalance>("user/balance");
   }
 
   public async generateCryptoNetworkAddress(

@@ -37,7 +37,7 @@ const Enable2FADialog: FC<IDialogProps> = (props) => {
             className='max-w-[343px] md:max-w-[536px] p-0 mx-4'
             size='xl'
             classNames={{
-                backdrop: 'backdrop-blur-[4px] bg-overlay !backdrop-opacity-100',
+                backdrop: 'backdrop-blur-[4px] bg-[rgba(0,0,0,0.5)]',
             }}
         >
             <ModalContent className='bg-transparent p-0 gap-0 outline-none shadow-none max-h-[90vh] overflow-y-auto'>

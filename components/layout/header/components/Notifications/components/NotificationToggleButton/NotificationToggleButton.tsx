@@ -24,7 +24,7 @@ const NotificationToggleButton: FC<Props> = (props) => {
               "w-[140px] h-8 rounded-lg",
               props.activeTab === btn
                 ? "bg-button-secondary text-white"
-                : "text-text-secondary",
+                : "text-text-secondary-text",
             )}
           >
             <Typography

@@ -155,7 +155,7 @@ const SideNav: FC<Props> = (props) => {
                       alt="Flag"
                     />
                     {isOpen && (
-                      <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                      <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                         {currentLocale.label}
                       </span>
                     )}
@@ -178,7 +178,7 @@ const SideNav: FC<Props> = (props) => {
                       height={18}
                       alt="Flag"
                     />
-                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                    <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                       {localeItem.label}
                     </span>
                   </SelectItem>
@@ -281,7 +281,7 @@ const SideNav: FC<Props> = (props) => {
                     alt="Flag"
                   />
                 )}
-                <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
+                <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">
                   {currentLocale?.label ?? "English"}
                 </span>
               </button>
@@ -292,7 +292,7 @@ const SideNav: FC<Props> = (props) => {
             className="flex-1 h-[42px] rounded-full border border-secondary-stroke bg-[#151822] flex items-center justify-center gap-2"
           >
             <LiveChatIcon />
-            <span className="font-montserrat font-semibold text-[12.8px] text-secondary">Support</span>
+            <span className="font-montserrat font-semibold text-[12.8px] text-secondary-text">Support</span>
           </button>
         </div>
 
@@ -306,7 +306,7 @@ const SideNav: FC<Props> = (props) => {
           </div>
           <div className="flex flex-col">
             <span className="font-montserrat font-semibold text-[14px] text-white">Get The App</span>
-            <span className="font-montserrat font-semibold text-[10px] text-text-secondary">Better Experience</span>
+            <span className="font-montserrat font-semibold text-[10px] text-text-secondary-text">Better Experience</span>
           </div>
         </div>
         <button className="h-[38px] px-4 rounded-full bg-primary font-montserrat font-semibold text-[12.8px] text-white shrink-0 shadow-[0_0_27.4px_rgba(39,65,193,1),0_4px_4px_rgba(0,0,0,0.25)]">

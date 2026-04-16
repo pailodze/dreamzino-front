@@ -13,17 +13,12 @@ const SectionSkeleton = () => (
 );
 
 const ProfileDashboard = async () => {
-    const [user, balances] = await Promise.all([
-        userService.getMe(),
-        userService.getBalances(),
-    ]);
-
-    const totalBalanceAmount = (balances.data ?? []).reduce((acc, balance) => acc + balance.usdEquivalent, 0);
+    const user = await userService.getMe();
 
     return (
         <div className="flex flex-col gap-4 md:gap-2">
             <div className="md:hidden block">
-                <UserInfo user={user.data} totalBalanceAmount={totalBalanceAmount}/>
+                <UserInfo user={user.data}/>
             </div>
             <Suspense fallback={<SectionSkeleton/>}>
                 <ProfileVipSection/>

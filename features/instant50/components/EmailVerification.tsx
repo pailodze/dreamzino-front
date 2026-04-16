@@ -59,7 +59,7 @@ const EmailVerification = () => {
                     <h2 className="font-gilroy font-bold text-[26px] md:text-[30px] leading-tight text-white whitespace-nowrap text-center md:text-left">
                         {t('emailVerification.title')}
                     </h2>
-                    <p className="font-gilroy text-[14px] text-text-secondary leading-relaxed max-w-[280px] text-center md:text-left">
+                    <p className="font-gilroy text-[14px] text-text-secondary-text leading-relaxed max-w-[280px] text-center md:text-left">
                         {t('emailVerification.subtitle')}
                     </p>
                 </div>

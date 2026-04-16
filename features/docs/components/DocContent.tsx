@@ -13,7 +13,7 @@ const sanitize = (html: string) =>
 const DocContent: FC<DocContentProps> = ({ content }) => {
   return (
     <div
-      className="prose prose-invert max-w-none font-gilroy prose-headings:font-gilroy prose-p:text-text-secondary prose-strong:text-white prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
+      className="prose prose-invert max-w-none font-gilroy prose-headings:font-gilroy prose-p:text-text-secondary-text prose-strong:text-white prose-a:text-primary prose-a:no-underline hover:prose-a:underline"
       dangerouslySetInnerHTML={{
         __html: sanitize(content),
       }}

@@ -3,8 +3,7 @@
 import { FC, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useDialog } from "@/features/dialogs/hooks/use-dialog";
-import { DialogsEnum } from "@/types/dialogs";
+import { useOpenWallet } from "@/features/wallet/hooks/use-open-wallet";
 import ActiveBonus from "@/features/profile/components/active-bonus/ActiveBonus";
 import { userService } from "@/features/profile/services/user";
 import { IActiveBonus } from "@/types/active-bonus";
@@ -45,13 +44,13 @@ const Profile: FC<ProfileProps> = ({
 	onVipClubClick,	
 	onClose,
 }) => {
-	const { open } = useDialog();
+	const openWallet = useOpenWallet();
 	const [activeBonus, setActiveBonus] = useState<IActiveBonus | null>(null);
 
 	const levelRingFillPercent = 67;
 
 	const handleDepositClick = () => {
-		open(DialogsEnum.DepositDialog, {});
+		openWallet({ tab: "deposit" });
 		if (onDepositClick) {
 			onDepositClick();
 		}
@@ -61,7 +60,7 @@ const Profile: FC<ProfileProps> = ({
 	};
 
 	const handleWithdrawClick = () => {
-		open(DialogsEnum.WithdrawDialog, {});
+		openWallet({ tab: "withdraw" });
 		if (onWithdrawClick) {
 			onWithdrawClick();
 		}

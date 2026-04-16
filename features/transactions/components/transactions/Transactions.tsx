@@ -5,7 +5,6 @@ import { FC } from "react";
 import { IFilterItem } from "@/features/profile/types/filter-item";
 import { ITransaction } from "@/types/transaction";
 import { toKebabCase } from "@/lib/to-kebab-case";
-import { formatCurrency } from "@/lib/format-currency";
 import clsx from "clsx";
 import { TransactionStatusEnum } from "@/types/enums/transaction-status";
 import dayjs from "dayjs";
@@ -48,9 +47,6 @@ const Transactions: FC<TransactionsProps> = ({ transactions, filterItems }) => {
         <div className="flex items-center gap-1">
           <span className="text-white font-gilroy font-medium text-[14px] leading-[16px]">
             {transaction.amount}
-          </span>
-          <span className="font-gilroy font-medium text-[12px] leading-[18px] text-[##ffffffb3]">
-            ~ {formatCurrency(transaction.usdEquivalent)}
           </span>
         </div>
         <div
@@ -120,7 +116,6 @@ const Transactions: FC<TransactionsProps> = ({ transactions, filterItems }) => {
 
         <div className="font-gilroy font-medium flex items-center gap-1">
           <span className="text-white text-[14px] leading-[16px]">{transaction.amount}</span>
-          <span className="text-[12px] leading-[18px] text-[#FFFFFFB2]">~ ${transaction.usdEquivalent?.toFixed(2)}</span>
         </div>
 
         <div className="font-gilroy font-medium text-[14px] leading-[24px] text-white">

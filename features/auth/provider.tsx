@@ -17,7 +17,7 @@ interface Props {
 const AuthProvider: FC<Props> = ({ isAuthorized, children }) => {
   const setIsAuthorized = useAuthStore((state) => state.setIsAuthorized);
   const fetchUser = useAuthStore((state) => state.fetchUser);
-  const fetchBalances = useBalanceStore((state) => state.fetchBalances);
+  const fetchBalance = useBalanceStore((state) => state.fetchBalance);
   const { open } = useDialog();
 
   useEffect(() => {
@@ -38,9 +38,9 @@ const AuthProvider: FC<Props> = ({ isAuthorized, children }) => {
           }
         }
       });
-      fetchBalances();
+      fetchBalance();
     }
-  }, [isAuthorized, setIsAuthorized, fetchUser, fetchBalances]);
+  }, [isAuthorized, setIsAuthorized, fetchUser, fetchBalance]);
 
   // Send GA client_id to backend when user returns with valid session
   useEffect(() => {

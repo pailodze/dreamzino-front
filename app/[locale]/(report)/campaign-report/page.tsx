@@ -50,7 +50,7 @@ export default async function CampaignReportPage() {
           <Image src="/logo.svg" alt="Logo" width={32} height={32} className="h-8 w-auto" />
           <div>
             <h1 className="text-xl font-bold uppercase leading-normal">Campaign Report</h1>
-            <p className="text-sm font-medium text-text-secondary">
+            <p className="text-sm font-medium text-text-secondary-text">
               utm_campaign = <span className="font-semibold text-primary">{CAMPAIGN}</span>
             </p>
           </div>
@@ -61,15 +61,15 @@ export default async function CampaignReportPage() {
         {/* Stats */}
         <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-2xl bg-elevation p-5 backdrop-blur-[100px]">
-            <p className="text-sm font-medium text-text-secondary">Total Registered</p>
+            <p className="text-sm font-medium text-text-secondary-text">Total Registered</p>
             <p className="mt-1 text-3xl font-bold">{totalRegistered}</p>
           </div>
           <div className="rounded-2xl bg-elevation p-5 backdrop-blur-[100px]">
-            <p className="text-sm font-medium text-text-secondary">Total Depositors</p>
+            <p className="text-sm font-medium text-text-secondary-text">Total Depositors</p>
             <p className="mt-1 text-3xl font-bold text-greens">{totalDepositors}</p>
           </div>
           <div className="rounded-2xl bg-elevation p-5 backdrop-blur-[100px]">
-            <p className="text-sm font-medium text-text-secondary">Total First Deposit Volume</p>
+            <p className="text-sm font-medium text-text-secondary-text">Total First Deposit Volume</p>
             <p className="mt-1 text-3xl font-bold text-greens">{formatUsd(totalVolume)}</p>
           </div>
         </div>
@@ -96,9 +96,9 @@ export default async function CampaignReportPage() {
                 >
                   <td className="px-5 py-3 text-icon-secondary">{i + 1}</td>
                   <td className="px-5 py-3 font-semibold text-pure-white">{user.username}</td>
-                  <td className="px-5 py-3 text-text-secondary">{user.nickname || "—"}</td>
-                  <td className="px-5 py-3 text-text-secondary">{user.email || "—"}</td>
-                  <td className="px-5 py-3 text-text-secondary">{formatDate(user.registeredAt)}</td>
+                  <td className="px-5 py-3 text-text-secondary-text">{user.nickname || "—"}</td>
+                  <td className="px-5 py-3 text-text-secondary-text">{user.email || "—"}</td>
+                  <td className="px-5 py-3 text-text-secondary-text">{formatDate(user.registeredAt)}</td>
                   <td className="px-5 py-3">
                     {user.firstDepositAmount !== null ? (
                       <span className="font-semibold text-greens">
@@ -111,7 +111,7 @@ export default async function CampaignReportPage() {
                       <span className="text-icon-secondary">—</span>
                     )}
                   </td>
-                  <td className="px-5 py-3 text-text-secondary">
+                  <td className="px-5 py-3 text-text-secondary-text">
                     {user.firstDepositDate ? formatDate(user.firstDepositDate) : "—"}
                   </td>
                 </tr>
@@ -125,7 +125,7 @@ export default async function CampaignReportPage() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
             </svg>
             <p className="mt-4 text-lg font-bold text-pure-white">No Users Found</p>
-            <p className="mt-1 text-sm text-text-secondary">
+            <p className="mt-1 text-sm text-text-secondary-text">
               No registrations found for campaign <span className="font-semibold text-primary">{CAMPAIGN}</span>
             </p>
           </div>

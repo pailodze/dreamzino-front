@@ -17,7 +17,7 @@ export const useWheelSpin = (availableTicketsCount: number = 0) => {
   const [error, setError] = useState<string | null>(null);
   const { open } = useDialog();
   const { mutate } = useSWRConfig();
-  const { fetchBalances } = useBalanceStore();
+  const { fetchBalance } = useBalanceStore();
   const { setSpinning } = useFreespinTooltipStore();
 
   const myLuckyRef = useRef<any>(null);
@@ -62,7 +62,7 @@ export const useWheelSpin = (availableTicketsCount: number = 0) => {
   };
 
   const onSpinEnd = async () => {
-    await fetchBalances();
+    await fetchBalance();
 
     // Mutate SWR cache for freespin history
     mutate(

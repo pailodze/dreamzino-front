@@ -34,7 +34,7 @@ const SocketProvider: FC<Props> = (props) => {
   const { open } = useDialog();
   const { pendingRewards, addPendingReward, clearPendingRewards } = usePendingRewardsStore();
   const { setFreespinTooltip } = useFreespinTooltipStore();
-  const { fetchBalances } = useBalanceStore();
+  const { fetchBalance } = useBalanceStore();
   const user = useAuthStore((s) => s.user);
 
   const isOnGamePage = pathname?.includes('/game/');
@@ -109,9 +109,9 @@ const SocketProvider: FC<Props> = (props) => {
     addListener({
       id: 152,
       action: SOCKET_ACTIONS.BalanceUpdated,
-      update: () => fetchBalances(),
+      update: () => fetchBalance(),
     });
-  }, [addListener, fetchBalances]);
+  }, [addListener, fetchBalance]);
 
   useEffect(() => {
     addListener({
