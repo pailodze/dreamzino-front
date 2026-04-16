@@ -12,6 +12,7 @@ import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 import { DialogsEnum } from "@/types/dialogs";
+import { useTranslations } from "next-intl";
 
 const LiveChatIcon = () => (
     <svg width="22" height="18" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +39,7 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
         getValues,
     } = useForm<IForgotPasswordForm>();
     const { close, open } = useDialog();
+    const tAuth = useTranslations('auth');
     const [isLoading, setIsLoading] = useState(false);
     const [isResending, setIsResending] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -56,8 +58,7 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
 
             if (res.ok) {
                 addToast({
-                    title: "Email sent successfully",
-                    description: "Please check your email",
+                    title: tAuth('emailSentSuccess'),
                     color: "success",
                 });
                 setIsSubmitted(true);
@@ -89,8 +90,7 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
             const res = await userService.requestForgotPassword({ email });
             if (res.ok) {
                 addToast({
-                    title: "Email sent successfully",
-                    description: "Please check your email",
+                    title: tAuth('emailSentSuccess'),
                     color: "success",
                 });
             } else {
@@ -119,8 +119,8 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
             bodyClassName="md:!gap-8 max-md:!gap-[72px] max-md:!px-3 max-md:!pt-4 max-md:!pb-12"
         >
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex flex-col md:gap-[72px] max-md:gap-[72px]">
-                    <div className="flex flex-col md:gap-2 max-md:gap-2">
+                <div className="flex flex-col gap-[72px]">
+                    <div className="flex flex-col gap-2">
                         <TextInput
                             name="email"
                             control={control}

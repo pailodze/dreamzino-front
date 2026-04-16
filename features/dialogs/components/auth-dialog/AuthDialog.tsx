@@ -182,6 +182,11 @@ const AuthDialog: FC<Props> = (props) => {
         setSmsError("");
     };
 
+    const handleSmsBack = () => {
+        setIsSmsChallenge(false);
+        setSmsError("");
+    };
+
     const handleHeaderClose = () => {
         const skipConfirm = isWelcomeBonusStep && selectedBonus === "none";
         if (isSignUp && !showLeaveConfirm && !skipConfirm) {
@@ -242,19 +247,19 @@ const AuthDialog: FC<Props> = (props) => {
             isOpen={props.isOpen}
             id={props.id}
             placement="center"
-            shouldRenderHeader={!isSignUp}
-            isDismissable={!isSignUp}
-            isKeyboardDismissDisabled={isSignUp}
+            shouldRenderHeader={!isSignUp && !isSmsChallenge}
+            isDismissable={!isSignUp && !isSmsChallenge}
+            isKeyboardDismissDisabled={isSignUp || isSmsChallenge}
             scrollBehavior="inside"
         >
-            {isSignUp && (
+            {(isSignUp || isSmsChallenge) && (
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            {showBackButton && (
+                            {(showBackButton || isSmsChallenge) && (
                                 <button
                                     type="button"
-                                    onClick={handleBack}
+                                    onClick={isSmsChallenge ? handleSmsBack : handleBack}
                                     aria-label="Back"
                                     className="w-[29px] h-[29px] rounded-full flex items-center justify-center cursor-pointer flex-shrink-0"
                                 >

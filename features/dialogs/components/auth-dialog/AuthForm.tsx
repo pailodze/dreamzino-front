@@ -231,7 +231,7 @@ const AuthForm: FC<Props> = ({
 
                     <div className="flex items-center justify-between px-1">
                         <Controller
-                            name="termsAccepted"
+                            name="rememberMe"
                             control={control}
                             render={({ field: { value, onChange, onBlur } }) => (
                                 <Checkbox
@@ -251,7 +251,7 @@ const AuthForm: FC<Props> = ({
                                         label: "font-montserrat font-semibold text-[12.8px] leading-[1.4em] text-secondary !ml-2",
                                     }}
                                 >
-                                    Remember
+                                    {tAuth('rememberMe')}
                                 </Checkbox>
                             )}
                         />

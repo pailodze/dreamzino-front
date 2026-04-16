@@ -46,7 +46,7 @@ export const useAuth = (
     const resolver = yupResolver(resolveSchema()) as unknown as Resolver<IAuthForm, unknown, IAuthForm>;
     const { control, handleSubmit, reset, setError, setValue, trigger, getValues, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
         resolver,
-        defaultValues: { termsAccepted: false, phoneCountryCode: "" },
+        defaultValues: { termsAccepted: false, rememberMe: false, phoneCountryCode: "" },
         mode: "onChange",
     });
 
@@ -70,6 +70,7 @@ export const useAuth = (
                 res = await signIn({
                     username: data.email,
                     password: data.password,
+                    rememberMe: !!data.rememberMe,
                     ...(visitorId ? { visitorId } : {}),
                     ...(gaClientId ? { gaClientId } : {}),
                 });

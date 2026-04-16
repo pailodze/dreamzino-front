@@ -99,7 +99,7 @@ const SmsPasscodeForm: FC<Props> = ({ isLoading, errorMessage, onSubmit }) => {
 
     return (
         <form onSubmit={submit}>
-            <div className="flex flex-col md:gap-[72px] max-md:gap-[72px]">
+            <div className="flex flex-col gap-[72px]">
                 <div className="flex flex-col md:gap-8 max-md:gap-4">
                     <div className="flex items-center justify-center md:gap-[22px] max-md:gap-3">
                         {digits.map((digit, idx) => (

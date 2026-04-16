@@ -74,6 +74,7 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                 password: values.password,
                 passwordConfirmation: values.passwordConfirmation,
                 verificationCode: props.token,
+                ...(props.userId ? { userId: props.userId } : {}),
             });
             if (res.ok) {
                 addToast({

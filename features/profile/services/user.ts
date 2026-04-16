@@ -367,6 +367,7 @@ class UserService {
     password: string;
     passwordConfirmation: string;
     verificationCode: string;
+    userId?: string;
   }) {
     return await baseFetch<void>("forgot-password/reset", {
       method: "POST",
