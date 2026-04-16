@@ -2,7 +2,7 @@ import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
 import { InputSizeEnum } from "@/types/enums/input-size";
-import TextInput, { TextInputProps } from "@/components/ui/form/TextInput";
+import TextInput, { TextInputProps } from "@/components/ui/inputs/TextInput";
 import { FieldValues } from "react-hook-form";
 import { useTranslations } from "next-intl";
 

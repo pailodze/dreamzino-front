@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";

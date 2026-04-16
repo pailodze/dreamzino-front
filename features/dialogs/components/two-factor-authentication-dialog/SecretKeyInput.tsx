@@ -1,6 +1,6 @@
 import { InputSizeEnum } from "@/types/enums/input-size";
 import CopySecretKeyButton from "@/features/dialogs/components/two-factor-authentication-dialog/CopySecretKeyButton";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {FC} from "react";
 
 interface Props {

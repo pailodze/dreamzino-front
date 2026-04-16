@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Button } from '@heroui/button';
-import TextInput from '@/components/ui/form/TextInput';
+import TextInput from '@/components/ui/inputs/TextInput';
 import { setTotp } from '@/features/auth/actions';
 import SecretCodeDisplay from './SecretCodeDisplay';
 import { ITotp } from '@/types/totp';

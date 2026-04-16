@@ -1,7 +1,7 @@
 import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { InputSizeEnum } from "@/types/enums/input-size";
 import { FC, JSX } from "react";
 import Image from "next/image";

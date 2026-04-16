@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import EyeIcon from "@/components/ui/icons/EyeIcon";
 import { Control, FieldValues, Path } from "react-hook-form";
 import EyeOffIcon from "@/components/ui/icons/EyeOffIcon";

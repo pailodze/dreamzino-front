@@ -6,7 +6,7 @@ import { userService } from "@/features/profile/services/user";
 import { addToast } from "@heroui/toast";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import Dialog from "@/features/dialogs/components/Dialog";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { Button } from "@heroui/button";
 import PasswordLinkSentIcon from "@/components/ui/icons/PasswordLinkSentIcon";
 

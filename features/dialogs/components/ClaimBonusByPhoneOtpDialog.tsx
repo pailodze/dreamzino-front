@@ -4,7 +4,7 @@ import {FC, Key, useState, useCallback, useEffect, useRef, useMemo} from "react"
 
 type SharedSelection = "all" | Set<Key>;
 import {IDialogProps} from "@/types/dialog-props";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {useForm, Controller, type Resolver} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";

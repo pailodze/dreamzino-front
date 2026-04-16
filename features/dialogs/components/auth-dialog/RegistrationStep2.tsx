@@ -13,10 +13,10 @@ import PhoneGlyph from "@/components/ui/icons/glyphs/PhoneGlyph";
 import Flag from "@/components/ui/Flag";
 import CurrencyIcon from "@/components/ui/CurrencyIcon";
 
-import TextInput from "@/components/ui/form/TextInput";
-import IconDropdown, { IconDropdownOption } from "@/components/ui/form/IconDropdown";
-import PhoneInput from "@/components/ui/form/PhoneInput";
-import DatePicker from "@/components/ui/form/DatePicker";
+import TextInput from "@/components/ui/inputs/TextInput";
+import IconDropdown, { IconDropdownOption } from "@/components/ui/inputs/IconDropdown";
+import PhoneInput from "@/components/ui/inputs/PhoneInput";
+import DatePicker from "@/components/ui/inputs/DatePicker";
 
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { GENDER_OPTIONS } from "@/features/dialogs/constants/auth-dialog/genders";

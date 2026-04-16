@@ -6,7 +6,7 @@ import {useState} from "react";
 import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
 import {ButtonSizeEnum} from "@/components/ui/button/types/enums/button-size";
 import Button from "@/components/ui/button/Button";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {addToast} from "@heroui/toast";
 import {redeemBonusCode} from "@/features/profile/actions";
 import PromoCodeIcon from "@/components/ui/icons/PromoCodeIcon";

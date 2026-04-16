@@ -2,7 +2,7 @@ import {Control, FieldValues, UseFormSetValue} from "react-hook-form";
 import NetworkDropdown from "@/features/wallet/components/NetworkDropdown";
 import useWalletStore from "@/features/wallet/stores/wallet";
 import {CryptoNamesEnum} from "@/types/enums/crypto-names";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {formatNumber} from "@/lib/format-number";
 import {IUserWithdrawalFunds} from "@/types/user-withdrawal-funds";
 import {formatCurrency} from "@/lib/format-currency";

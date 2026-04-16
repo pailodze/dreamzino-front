@@ -3,7 +3,7 @@
 import { FC } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { kycPersonalIdValidation } from "@/features/dialogs/validations/kyc-verification-dialog/kyc-personal-id";
 import KycButton from "./KycButton";
 import KycGoBackButton from "./KycGoBackButton";

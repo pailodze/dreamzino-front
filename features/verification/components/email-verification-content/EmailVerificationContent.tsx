@@ -6,7 +6,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Button } from "@heroui/button";
 import { addToast } from "@heroui/toast";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { resendEmail, updateEmail, verifyEmailCode } from "@/features/profile/actions";
 import useAuthStore from "@/store/auth";
 

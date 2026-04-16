@@ -3,7 +3,7 @@ import {FC, useState, useEffect} from "react";
 import {useTranslations} from "next-intl";
 import Dialog from "@/features/dialogs/components/Dialog";
 import {IDialogProps} from "@/types/dialog-props";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import * as yup from "yup";
 import {useForm, type Resolver} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";

@@ -5,7 +5,7 @@ import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import PasswordInput from "@/components/ui/password-input/PasswordInput";
 import { Checkbox } from "@heroui/checkbox";
 import { Controller } from "react-hook-form";
-import TextInput from "@/components/ui/form/TextInput";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { AuthActionType } from "@/features/dialogs/types/auth-dialog/auth-action";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
