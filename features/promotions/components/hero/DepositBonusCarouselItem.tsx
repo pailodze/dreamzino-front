@@ -1,56 +1,95 @@
 "use client";
-import {FC} from "react";
-import {IUser} from "@/types/user";
-import {useDialog} from "@/features/dialogs/hooks/use-dialog";
-import {DialogsEnum} from "@/types/dialogs";
-import {useTranslations} from "next-intl";
-import Button from "@/components/ui/button/Button";
-import {ButtonVariantEnum} from "@/components/ui/button/types/enums/button-variant";
+import { FC } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { IUser } from "@/types/user";
+import { useDialog } from "@/features/dialogs/hooks/use-dialog";
+import { DialogsEnum } from "@/types/dialogs";
+import HeroPlayButton from "./HeroPlayButton";
 
 interface Props {
-    user: IUser | null;
+  user: IUser | null;
 }
 
-const DepositBonusCarouselItem: FC<Props> = ({user}) => {
-    const t = useTranslations("hero");
-    const {open} = useDialog();
+const headingShadow = { textShadow: "0 1px 0 rgba(0,0,0,0.5)" };
 
-    const onClick = () => {
-        if (user) {
-            open(DialogsEnum.DepositDialog, {});
-        } else {
-            open(DialogsEnum.AuthDialog, {authType: "sign-up"});
-        }
-    };
+const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
+  const t = useTranslations("hero");
+  const { open } = useDialog();
 
-    return (
-        <div className="relative w-full h-[176px] md:h-[323px] rounded-[16px] overflow-hidden bg-[#0C0D12] flex flex-col items-center justify-end px-4 py-4 md:py-8">
-            <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                    backgroundImage: "url('/images/hero/deposit-bonus-character.png')",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center top",
-                    backgroundSize: "contain",
-                }}
+  const onClick = () => {
+    if (user) {
+      open(DialogsEnum.DepositDialog, {});
+    } else {
+      open(DialogsEnum.AuthDialog, { authType: "sign-up" });
+    }
+  };
+
+  return (
+    <>
+      {/* Mobile layout */}
+      <div className="md:hidden w-full flex justify-center">
+        <div className="flex flex-col items-stretch w-full max-w-[351px] pb-8">
+          <div className="relative w-full aspect-[351/167] rounded-[22px] overflow-hidden -mb-5">
+            <Image
+              src="/images/hero/deposit-bonus-mobile.png"
+              alt=""
+              fill
+              sizes="(max-width: 767px) 351px, 100vw"
+              className="object-cover"
+              priority
             />
-            <div className="absolute inset-x-0 bottom-0 h-[60%] pointer-events-none bg-[linear-gradient(180deg,rgba(12,13,18,0)_0%,rgba(12,13,18,0.85)_50%,#0C0D12_100%)]" />
-            <div className="relative z-10 flex flex-col items-center gap-1 md:gap-2 w-full">
-                <span className="font-gilroy font-medium text-[12px] md:text-[14px] leading-[16px] text-white/80 text-center">
-                    {t("todayOnly")}
-                </span>
-                <h2 className="font-gilroy font-black text-[22px] md:text-[36px] leading-[27px] md:leading-[40px] text-white text-center">
-                    {t("newDepositTitle")}
-                </h2>
-                <p className="font-gilroy font-medium text-[14px] md:text-[16px] leading-[18px] md:leading-[22px] text-white/70 text-center">
-                    {t("newDepositSubtitle")}
-                </p>
-                <Button variant={ButtonVariantEnum.Primary} className="w-[163px] h-[40px] mt-2" onClick={onClick}>
-                    {t("play")}
-                </Button>
+          </div>
+          <div className="relative flex flex-col items-center gap-4 -mb-5">
+            <div
+              className="flex flex-col items-center text-center whitespace-nowrap"
+              style={headingShadow}
+            >
+              <span className="font-montserrat font-bold text-[10px] leading-4 text-white">
+                {t("todayOnly")}
+              </span>
+              <span className="font-alexandria font-bold text-[18px] leading-[27px] text-white">
+                {t("newDepositTitle")}
+              </span>
             </div>
+            <HeroPlayButton size="mobile" onClick={onClick}>
+              {t("play")}
+            </HeroPlayButton>
+          </div>
         </div>
-    );
+      </div>
+
+      {/* Desktop layout */}
+      <div className="hidden md:block w-full">
+        <div className="relative w-full h-[300px] rounded-[22px] overflow-hidden">
+          <Image
+            src="/images/hero/deposit-bonus-desktop.png"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 1272px, 100vw"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute left-8 top-8 flex flex-col items-start gap-8">
+            <div className="flex flex-col items-start gap-5">
+              <span className="inline-flex items-center justify-center rounded-lg border border-[rgba(198,208,255,0.1)] bg-[#363D54] px-3 py-1 font-alexandria font-semibold text-[16px] leading-6 text-white">
+                {t("todayOnly")}
+              </span>
+              <h2
+                className="font-alexandria font-bold text-[39px] leading-[46.8px] text-white max-w-[550px]"
+                style={headingShadow}
+              >
+                {t("newDepositTitleDesktop")}
+              </h2>
+            </div>
+            <HeroPlayButton size="desktop" onClick={onClick}>
+              {t("play")}
+            </HeroPlayButton>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default DepositBonusCarouselItem;
