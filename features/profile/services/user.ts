@@ -52,6 +52,9 @@ class UserService {
     username: string;
     password: string;
     totpCode?: string;
+    visitorId?: string;
+    userToken?: string;
+    gaClientId?: string;
   }) {
     return await baseFetch<ILoginResponse>("auth", {
       method: "POST",

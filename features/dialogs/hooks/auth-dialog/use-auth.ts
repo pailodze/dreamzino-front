@@ -65,9 +65,13 @@ export const useAuth = (
             let res;
 
             if (authType === "sign-in") {
+                const visitorId = await getVisitorId();
+                const gaClientId = gtag.getClientId();
                 res = await signIn({
                     username: data.email,
                     password: data.password,
+                    ...(visitorId ? { visitorId } : {}),
+                    ...(gaClientId ? { gaClientId } : {}),
                 });
             } else {
                 const visitorId = await getVisitorId();
@@ -194,10 +198,14 @@ export const useAuth = (
         setErrorMessage("");
 
         try {
+            const visitorId = await getVisitorId();
+            const gaClientId = gtag.getClientId();
             const res = await signIn({
                 username: storedCredentials.email,
                 password: storedCredentials.password,
                 totpCode,
+                ...(visitorId ? { visitorId } : {}),
+                ...(gaClientId ? { gaClientId } : {}),
             });
 
             if (!res.ok) {
@@ -225,8 +233,6 @@ export const useAuth = (
                 await amp.capture("login", userData);
             }
 
-            // Send GA client_id to backend (fire and forget)
-            const gaClientId = gtag.getClientId();
             if (gaClientId) {
                 userService.updateGaClientId(gaClientId).catch(() => {});
             }

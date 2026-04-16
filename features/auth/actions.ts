@@ -11,8 +11,10 @@ import { OAuthPayloadMap } from "@/features/auth/types/base-auth-dialog/oauth-pa
 export const signIn = async (data: {
   username: string;
   password: string;
-  userToken?: string;
   totpCode?: string;
+  visitorId?: string;
+  userToken?: string;
+  gaClientId?: string;
 }) => {
   try {
     const res = await userService.login(data);
