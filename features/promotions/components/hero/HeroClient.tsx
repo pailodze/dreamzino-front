@@ -22,11 +22,7 @@ const renderDepositBonus = (user: IUser | null, banner: HeroBannerPublic) => (
 );
 
 const BANNER_CONFIG: Partial<Record<ComponentKey, BannerConfig>> = {
-  [ComponentKey.TELEGRAM]: { component: renderDepositBonus },
   [ComponentKey.DEPOSIT_BONUS]: { component: renderDepositBonus },
-  [ComponentKey.VERIFICATION_BONUS]: { component: renderDepositBonus },
-  [ComponentKey.TRUSTPILOT]: { component: renderDepositBonus },
-  [ComponentKey.SLOT_CASHBACK]: { component: renderDepositBonus },
 };
 
 export interface HeroClientProps {
