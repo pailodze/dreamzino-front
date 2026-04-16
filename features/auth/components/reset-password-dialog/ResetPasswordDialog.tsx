@@ -69,24 +69,29 @@ const ResetPasswordDialog: FC<Props> = (props) => {
     const onSubmit = async (values: IResetPasswordForm) => {
         if (!canSubmit) return;
         setIsLoading(true);
-        const res = await userService.resetPassword({
-            password: values.password,
-            passwordConfirmation: values.passwordConfirmation,
-            verificationCode: props.token,
-        });
-        if (res.ok) {
-            addToast({
-                title: "Password updated",
-                description: "You can now sign in with your new password.",
-                color: "success",
+        try {
+            const res = await userService.resetPassword({
+                password: values.password,
+                passwordConfirmation: values.passwordConfirmation,
+                verificationCode: props.token,
             });
-            close(props.id);
-        } else {
-            Object.entries(res.errors).map(([, value]) => {
-                addToast({ title: value[0], color: "danger" });
-            });
+            if (res.ok) {
+                addToast({
+                    title: "Password updated",
+                    description: "You can now sign in with your new password.",
+                    color: "success",
+                });
+                close(props.id);
+            } else {
+                Object.entries(res.errors).map(([, value]) => {
+                    addToast({ title: value[0], color: "danger" });
+                });
+            }
+        } catch {
+            addToast({ title: "Something went wrong. Please try again.", color: "danger" });
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     };
 
     return (

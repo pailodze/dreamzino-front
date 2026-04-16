@@ -51,25 +51,29 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
 
     const onSubmit = async (values: IForgotPasswordForm) => {
         setIsLoading(true);
-        const res = await userService.requestForgotPassword(values);
+        try {
+            const res = await userService.requestForgotPassword(values);
 
-        if (res.ok) {
-            addToast({
-                title: "Email sent successfully",
-                description: "Please check your email",
-                color: "success",
-            });
-            setIsSubmitted(true);
-        } else {
-            Object.entries(res.errors).map(([, value]) => {
+            if (res.ok) {
                 addToast({
-                    title: value[0],
-                    color: "danger",
+                    title: "Email sent successfully",
+                    description: "Please check your email",
+                    color: "success",
                 });
-            });
+                setIsSubmitted(true);
+            } else {
+                Object.entries(res.errors).map(([, value]) => {
+                    addToast({
+                        title: value[0],
+                        color: "danger",
+                    });
+                });
+            }
+        } catch {
+            addToast({ title: "Something went wrong. Please try again.", color: "danger" });
+        } finally {
+            setIsLoading(false);
         }
-
-        setIsLoading(false);
     };
 
     const handleSwitchToSignUp = () => {
@@ -81,19 +85,24 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
         const email = getValues("email");
         if (!email) return;
         setIsResending(true);
-        const res = await userService.requestForgotPassword({ email });
-        if (res.ok) {
-            addToast({
-                title: "Email sent successfully",
-                description: "Please check your email",
-                color: "success",
-            });
-        } else {
-            Object.entries(res.errors).map(([, value]) => {
-                addToast({ title: value[0], color: "danger" });
-            });
+        try {
+            const res = await userService.requestForgotPassword({ email });
+            if (res.ok) {
+                addToast({
+                    title: "Email sent successfully",
+                    description: "Please check your email",
+                    color: "success",
+                });
+            } else {
+                Object.entries(res.errors).map(([, value]) => {
+                    addToast({ title: value[0], color: "danger" });
+                });
+            }
+        } catch {
+            addToast({ title: "Something went wrong. Please try again.", color: "danger" });
+        } finally {
+            setIsResending(false);
         }
-        setIsResending(false);
     };
 
     const handleLiveChat = () => {
