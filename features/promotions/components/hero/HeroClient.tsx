@@ -14,11 +14,11 @@ import {
 } from "@/features/promotions/services/hero-banner";
 
 interface BannerConfig {
-  component: (user: IUser | null) => ReactNode;
+  component: (user: IUser | null, banner: HeroBannerPublic) => ReactNode;
 }
 
-const renderDepositBonus = (user: IUser | null) => (
-  <DepositBonusCarouselItem user={user} />
+const renderDepositBonus = (user: IUser | null, banner: HeroBannerPublic) => (
+  <DepositBonusCarouselItem user={user} banner={banner} />
 );
 
 const BANNER_CONFIG: Partial<Record<ComponentKey, BannerConfig>> = {
@@ -67,7 +67,10 @@ export const HeroClient = ({ user, banners }: HeroClientProps) => {
                     const content =
                       banner.bannerType === BannerType.COMPONENT &&
                       banner.componentKey ? (
-                        BANNER_CONFIG[banner.componentKey]?.component(user)
+                        BANNER_CONFIG[banner.componentKey]?.component(
+                          user,
+                          banner,
+                        )
                       ) : (
                         <ImageBanner banner={banner} />
                       );

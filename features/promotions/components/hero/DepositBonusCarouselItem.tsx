@@ -5,10 +5,15 @@ import { useTranslations } from "next-intl";
 import { IUser } from "@/types/user";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import { DialogsEnum } from "@/types/dialogs";
+import type { HeroBannerPublic } from "@/features/promotions/services/hero-banner";
 
 interface Props {
   user: IUser | null;
+  banner?: HeroBannerPublic;
 }
+
+const FALLBACK_MOBILE_IMAGE = "/images/hero/deposit-bonus-mobile.png";
+const FALLBACK_DESKTOP_IMAGE = "/images/hero/deposit-bonus-desktop.png";
 
 const playButtonBaseClass =
   "relative flex items-center justify-center rounded-full border-2 border-[#49b5f5] font-alexandria font-semibold text-white whitespace-nowrap transition-transform active:scale-[0.98]";
@@ -23,9 +28,13 @@ const playButtonBaseStyle = {
 const playButtonInnerGlow =
   "pointer-events-none absolute -inset-0.5 rounded-full shadow-[inset_0_5px_12px_rgba(73,181,245,0.7),inset_0_-5px_12px_rgba(73,181,245,0.7)]";
 
-const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
+const DepositBonusCarouselItem: FC<Props> = ({ user, banner }) => {
   const t = useTranslations("hero");
   const { open } = useDialog();
+
+  const mobileImage = banner?.imageContent?.imageMobile ?? FALLBACK_MOBILE_IMAGE;
+  const desktopImage =
+    banner?.imageContent?.imageDesktop ?? FALLBACK_DESKTOP_IMAGE;
 
   const onClick = () => {
     if (user) {
@@ -42,7 +51,7 @@ const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
         <div className="flex flex-col items-stretch w-full max-w-[351px] pb-8">
           <div className="relative w-full aspect-[351/167] rounded-[22px] overflow-hidden -mb-5">
             <Image
-              src="/images/hero/deposit-bonus-mobile.png"
+              src={mobileImage}
               alt=""
               fill
               sizes="(max-width: 767px) 351px, 100vw"
@@ -79,7 +88,7 @@ const DepositBonusCarouselItem: FC<Props> = ({ user }) => {
       <div className="hidden md:block w-full">
         <div className="relative w-full h-[300px] rounded-[22px] overflow-hidden">
           <Image
-            src="/images/hero/deposit-bonus-desktop.png"
+            src={desktopImage}
             alt=""
             fill
             sizes="(min-width: 768px) 1272px, 100vw"
