@@ -3,7 +3,7 @@ import {FC, useState, useEffect} from "react";
 import {useTranslations} from "next-intl";
 import Dialog from "@/features/dialogs/components/Dialog";
 import {IDialogProps} from "@/types/dialog-props";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/inputs/TextInput";
 import * as yup from "yup";
 import {useForm, type Resolver} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
@@ -132,7 +132,7 @@ const UpdateNicknameDialog: FC<Props> = (props) => {
                 </div>
                 <form className='w-full' onSubmit={handleSubmit(onSubmit)}>
                     <div className='flex flex-col gap-5'>
-                        <Input
+                        <TextInput
                             name={'nickname'}
                             label={t('profile.whatShouldWeCallYou')}
                             control={control}

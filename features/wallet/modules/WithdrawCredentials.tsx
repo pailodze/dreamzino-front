@@ -2,7 +2,7 @@ import {Control, FieldValues, UseFormSetValue} from "react-hook-form";
 import NetworkDropdown from "@/features/wallet/components/NetworkDropdown";
 import useWalletStore from "@/features/wallet/stores/wallet";
 import {CryptoNamesEnum} from "@/types/enums/crypto-names";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {formatNumber} from "@/lib/format-number";
 import {IUserWithdrawalFunds} from "@/types/user-withdrawal-funds";
 import {formatCurrency} from "@/lib/format-currency";
@@ -69,13 +69,13 @@ const WithdrawCredentials = <T extends FieldValues>(props: Props<T>) => {
         <div className="flex flex-col gap-2">
             <div className="flex flex-col gap-6 lg:gap-4">
                 <NetworkDropdown/>
-                <Input control={props.control} size="md" label="Withdraw Address" name={"address"}/>
+                <TextInput control={props.control} size="md" label="Withdraw Address" name={"address"}/>
                 {isRippleSelected && (
-                    <Input control={props.control} size="md" label="Destination Tag" name={"tag"}/>
+                    <TextInput control={props.control} size="md" label="Destination Tag" name={"tag"}/>
                 )}
             </div>
             <div className="flex flex-col gap-1">
-                <Input
+                <TextInput
                     control={props.control}
                     type="number"
                     name="amount"

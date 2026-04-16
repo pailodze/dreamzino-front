@@ -1,11 +1,11 @@
 import { FC } from "react";
-import { Control, UseFormSetValue, UseFormTrigger } from "react-hook-form";
-import Input from "@/components/ui/input/Input";
+import { Control } from "react-hook-form";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import PasswordInput from "@/components/ui/password-input/PasswordInput";
 import { Checkbox } from "@heroui/checkbox";
 import { Controller } from "react-hook-form";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { AuthActionType } from "@/features/dialogs/types/auth-dialog/auth-action";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
@@ -13,26 +13,18 @@ import { useTranslations } from "next-intl";
 
 interface Props {
     control: Control<IAuthForm>;
-    setValue: UseFormSetValue<IAuthForm>;
-    trigger: UseFormTrigger<IAuthForm>;
     selectedTab: AuthActionType;
     isLoading: boolean;
     isFormValid: boolean;
     buttonText: string;
     errorMessage?: string;
     onForgotPassword?: () => void;
-    extendedRegistration: boolean;
-    registrationStep: number;
-    onContinue: () => void;
-    onBack: () => void;
 }
 
 const AuthForm: FC<Props> = ({
-    control, setValue, trigger, selectedTab, isLoading, isFormValid,
+    control, selectedTab, isLoading, isFormValid,
     buttonText, errorMessage, onForgotPassword,
-    extendedRegistration, registrationStep, onContinue, onBack
 }) => {
-    const t = useTranslations('forms');
     const tAuth = useTranslations('auth');
 
     const isSignUp = selectedTab === "sign-up";
@@ -46,7 +38,7 @@ const AuthForm: FC<Props> = ({
             )}
 
             <div className="flex flex-col gap-1">
-                <Input
+                <TextInput
                     placeholder="E-mail"
                     control={control}
                     name="email"
@@ -92,7 +84,7 @@ const AuthForm: FC<Props> = ({
                             onBlur={onBlur}
                             isInvalid={fieldState.invalid}
                             classNames={{
-                                base: "!p-0 w-full !m-0 !items-start",
+                                base: "!p-0 w-full !m-0 !items-center",
                                 wrapper: [
                                     "rounded-[4px] bg-card-mid",
                                     "before:border-1 before:border-secondary-stroke before:rounded-[4px]",
@@ -100,7 +92,6 @@ const AuthForm: FC<Props> = ({
                                     "w-[16px] h-[16px]",
                                     "group-data-[hover=true]:before:bg-card-light",
                                     "!text-white",
-                                    'mt-0.5'
                                 ],
                                 icon: "",
                             }}
@@ -129,7 +120,7 @@ const AuthForm: FC<Props> = ({
                     type="submit"
                     isLoading={isLoading}
                     isDisabled={!isFormValid}
-                    className="min-w-[130px]"
+                    className="w-full md:w-auto md:min-w-[130px]"
                 >
                     {buttonText}
                 </Button>

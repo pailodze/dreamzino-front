@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/inputs/TextInput";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
@@ -196,7 +196,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
     <div className="flex flex-col gap-4 w-full">
       {/* Amount Section */}
       <div className="flex flex-col gap-2">
-        <Input
+        <TextInput
           control={control}
           type="number"
           name="amount"
@@ -339,14 +339,14 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
           ) : (
             <>
               {/* Standard card input fields for non-Praxis gateways */}
-              <Input
+              <TextInput
                 control={control}
                 name="cardNumber"
                 size="md"
                 label="Card Number"
                 placeholder="1234 5678 9012 3456"
               />
-              <Input
+              <TextInput
                 control={control}
                 name="cardHolder"
                 size="md"
@@ -355,7 +355,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
               />
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="cardExpiryMonth"
                     size="md"
@@ -364,7 +364,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
                   />
                 </div>
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="cardExpiryYear"
                     size="md"
@@ -373,7 +373,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
                   />
                 </div>
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="cardCvv"
                     size="md"
@@ -440,7 +440,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
           </button>
           {showBilling && (
             <div className="flex flex-col gap-3">
-              <Input
+              <TextInput
                 control={control}
                 name="billingStreet1"
                 size="md"
@@ -449,7 +449,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
               />
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="billingCity"
                     size="md"
@@ -458,7 +458,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
                   />
                 </div>
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="billingState"
                     size="md"
@@ -469,7 +469,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
               </div>
               <div className="flex gap-3">
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="billingPostcode"
                     size="md"
@@ -478,7 +478,7 @@ const FiatDepositContent = ({ currency = "USD" }: FiatDepositContentProps) => {
                   />
                 </div>
                 <div className="flex-1">
-                  <Input
+                  <TextInput
                     control={control}
                     name="billingCountry"
                     size="md"

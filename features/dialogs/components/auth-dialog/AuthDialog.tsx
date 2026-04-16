@@ -5,10 +5,12 @@ import {useDialog} from "@/features/dialogs/hooks/use-dialog";
 import {useRouter} from "@/i18n/navigation";
 import Dialog from "../Dialog";
 import AuthForm from "./AuthForm";
+import RegistrationStep2 from "./RegistrationStep2";
 import Divider from "./Divider";
 import OAuthProviders from "./OAuthProviders";
 import TotpForm from "./TotpForm";
-import WelcomeBonusStep from "./WelcomeBonusStep";
+import WelcomeBonusStep, { type BonusOption } from "./WelcomeBonusStep";
+import LeaveConfirmStep from "./LeaveConfirmStep";
 import {useAuth} from "@/features/dialogs/hooks/auth-dialog/use-auth";
 import {IAuthForm} from "@/features/dialogs/types/auth-dialog/auth-form";
 import {AuthActionType} from "@/features/dialogs/types/auth-dialog/auth-action";
@@ -17,7 +19,14 @@ import {useTranslations} from "next-intl";
 import { gtag } from "@/lib/services/analytics";
 import { amp } from "@/lib/services/analytics-v2";
 import { baseFetch } from "@/lib/base-fetch";
+import { userService } from "@/features/profile/services/user";
 import type { IRegistrationSettings } from "@/types/registration-settings";
+import { loadRegistrationDraft, saveRegistrationDraft, clearRegistrationDraft } from "@/features/dialogs/lib/registration-draft";
+import ChevronLeftIcon from "@/components/ui/icons/ChevronLeftIcon";
+import ChevronSmallDownIcon from "@/components/ui/icons/ChevronSmallDownIcon";
+import CheckCircleIcon from "@/components/ui/icons/CheckCircleIcon";
+import CloseIcon from "@/components/ui/icons/CloseIcon";
+import { BONUS_OFFER } from "@/features/dialogs/constants/auth-dialog/bonuses";
 
 interface Props extends IDialogProps {
     authType: AuthActionType;
@@ -28,6 +37,9 @@ const AuthDialog: FC<Props> = (props) => {
     const [selectedTab, setSelectedTab] = useState<AuthActionType>(props.authType ?? "sign-in");
     const [registrationStep, setRegistrationStep] = useState(selectedTab === "sign-up" ? 0 : 1);
     const [extendedRegistration, setExtendedRegistration] = useState(false);
+    const [selectedBonus, setSelectedBonus] = useState<BonusOption>("casino");
+    const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
+    const [resumedFromDraft, setResumedFromDraft] = useState(false);
     const hasTrackedRegistrationStarted = useRef(false);
     const {
         control,
@@ -36,14 +48,14 @@ const AuthDialog: FC<Props> = (props) => {
         isLoading,
         isValid,
         reset,
-        setValue,
-        trigger,
+        getValues,
+        setError,
         errorMessage,
         setErrorMessage,
         isTotpChallenge,
         onTotpSubmit,
         resetTotpChallenge,
-    } = useAuth(selectedTab, props.registrationSource, extendedRegistration);
+    } = useAuth(selectedTab, props.registrationSource, extendedRegistration, registrationStep);
     const {close, open} = useDialog();
     const router = useRouter();
     const t = useTranslations('auth');
@@ -78,15 +90,35 @@ const AuthDialog: FC<Props> = (props) => {
     };
 
     useEffect(() => {
-        reset({ email: '', password: '' });
+        const draft = selectedTab === "sign-up" ? loadRegistrationDraft() : null;
+        if (draft) {
+            reset(draft.values);
+            setRegistrationStep(draft.step);
+            setSelectedBonus(draft.bonus);
+            setResumedFromDraft(true);
+        } else {
+            reset({ email: '', password: '' });
+            setRegistrationStep(selectedTab === "sign-up" ? 0 : 1);
+            setResumedFromDraft(false);
+        }
         setErrorMessage('');
         resetTotpChallenge();
-        setRegistrationStep(selectedTab === "sign-up" ? 0 : 1);
+        setShowLeaveConfirm(false);
     }, [selectedTab, reset, setErrorMessage, resetTotpChallenge]);
 
     const handleFormSubmit = handleSubmit(async (data: IAuthForm) => {
+        if (isSignUp && registrationStep === 1) {
+            const res = await userService.validateRegistration({ email: data.email });
+            if (!res.ok) {
+                setError("email", { message: res.message || t('emailAlreadyInUse') });
+                return;
+            }
+            setRegistrationStep(2);
+            return;
+        }
         const result = await onSubmit(data);
         if (result.success) {
+            clearRegistrationDraft();
             close(props.id);
             const redirectTo = (result.data as { redirectTo?: string } | undefined)?.redirectTo;
             if (redirectTo) {
@@ -94,6 +126,15 @@ const AuthDialog: FC<Props> = (props) => {
             }
         }
     });
+
+    const handleSaveAndFinish = () => {
+        saveRegistrationDraft({
+            values: getValues(),
+            step: Math.max(registrationStep, 1),
+            bonus: selectedBonus,
+        });
+        close(props.id);
+    };
 
     const handleTotpSubmit = async (totpCode: string) => {
         const result = await onTotpSubmit(totpCode);
@@ -108,12 +149,49 @@ const AuthDialog: FC<Props> = (props) => {
 
     const isSignUp = selectedTab === "sign-up";
     const isWelcomeBonusStep = isSignUp && registrationStep === 0;
+    const isRegistrationStep2 = isSignUp && registrationStep === 2;
 
-    const dialogTitle = isWelcomeBonusStep
-        ? "Choose Your Welcome Bonus"
-        : isSignUp
-            ? "Registration 1/2"
-            : t('signIn');
+    const dialogTitle = (() => {
+        if (showLeaveConfirm) return "Are you sure you want to leave?";
+        if (isWelcomeBonusStep) return "Choose Your Welcome Bonus";
+        if (!isSignUp) return t('signIn');
+        if (isRegistrationStep2) return resumedFromDraft ? "Finish Registering to Continue" : "Registration 2/2";
+        return "Registration 1/2";
+    })();
+
+    const handleHeaderClose = () => {
+        const skipConfirm = isWelcomeBonusStep && selectedBonus === "none";
+        if (isSignUp && !showLeaveConfirm && !skipConfirm) {
+            setShowLeaveConfirm(true);
+            return;
+        }
+        close(props.id);
+    };
+
+    const showBackButton = isSignUp && !showLeaveConfirm && (registrationStep === 1 || registrationStep === 2);
+
+    const isStepTitle = isSignUp && !showLeaveConfirm && (
+        registrationStep === 1 || (registrationStep === 2 && !resumedFromDraft)
+    );
+    const titleNode = isStepTitle ? (
+        <h2 className="font-alexandria font-semibold" style={{ display: "inline-flex", alignItems: "baseline" }}>
+            <span style={{ fontSize: 18, lineHeight: "27px", color: "#FFFFFF" }}>
+                {`Registration ${registrationStep}`}
+            </span>
+            <span style={{ fontSize: 17, lineHeight: 1, color: "rgba(255,255,255,0.5)", marginLeft: 1 }}>
+                /2
+            </span>
+        </h2>
+    ) : (
+        <h2 className="font-alexandria font-semibold text-[18px] text-white">
+            {dialogTitle}
+        </h2>
+    );
+
+    const handleBack = () => {
+        if (registrationStep === 2) setRegistrationStep(1);
+        else if (registrationStep === 1) setRegistrationStep(0);
+    };
 
     const switchText = isWelcomeBonusStep ? (
         <span className="font-montserrat font-semibold text-[12.8px] text-secondary">
@@ -134,16 +212,55 @@ const AuthDialog: FC<Props> = (props) => {
 
     return (
         <Dialog
-            className="max-w-[584px]"
+            className="max-w-[584px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
+            classNames={{ wrapper: "max-md:!items-end" }}
+            bodyClassName={`max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
             title={dialogTitle}
             isOpen={props.isOpen}
             id={props.id}
             placement="center"
+            shouldRenderHeader={!isSignUp}
+            isDismissable={!isSignUp}
+            isKeyboardDismissDisabled={isSignUp}
+            scrollBehavior="inside"
         >
-            {/* Switch text */}
-            <div className="-mt-3">{switchText}</div>
+            {isSignUp && (
+                <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            {showBackButton && (
+                                <button
+                                    type="button"
+                                    onClick={handleBack}
+                                    aria-label="Back"
+                                    className="w-[29px] h-[29px] rounded-full flex items-center justify-center cursor-pointer flex-shrink-0"
+                                >
+                                    <ChevronLeftIcon width="8" height="14"/>
+                                </button>
+                            )}
+                            {titleNode}
+                        </div>
+                        <button
+                            onClick={handleHeaderClose}
+                            aria-label="Close"
+                            className="w-[30px] h-[30px] rounded-full border border-secondary-divider flex items-center justify-center cursor-pointer text-secondary-icon"
+                        >
+                            <CloseIcon className="w-[10px] h-[10px]"/>
+                        </button>
+                    </div>
+                </div>
+            )}
 
-            {isTotpChallenge ? (
+            {/* Switch text */}
+            {!showLeaveConfirm && <div className="-mt-3">{switchText}</div>}
+
+            {showLeaveConfirm ? (
+                <LeaveConfirmStep
+                    bonus={selectedBonus}
+                    onContinue={() => setShowLeaveConfirm(false)}
+                    onSaveAndFinish={handleSaveAndFinish}
+                />
+            ) : isTotpChallenge ? (
                 <TotpForm
                     onSubmit={handleTotpSubmit}
                     isLoading={isLoading}
@@ -151,47 +268,48 @@ const AuthDialog: FC<Props> = (props) => {
                 />
             ) : isWelcomeBonusStep ? (
                 <WelcomeBonusStep
-                    onNext={() => setRegistrationStep(1)}
-                    onSwitchToLogin={switchToLogin}
+                    value={selectedBonus}
+                    onValueChange={setSelectedBonus}
+                    onNext={(bonus) => {
+                        setSelectedBonus(bonus);
+                        setRegistrationStep(1);
+                    }}
                 />
             ) : (
                 <div className="flex flex-col gap-4">
                     {/* Bonus summary pill (sign-up only) */}
-                    {isSignUp && (
+                    {isSignUp && BONUS_OFFER[selectedBonus] && (
                         <button
                             onClick={() => setRegistrationStep(0)}
                             className="flex items-center justify-between w-full h-[42px] px-4 rounded-xl bg-card-mid border border-primary"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="w-[18px] h-[18px] rounded-full bg-primary flex items-center justify-center">
-                                    <svg width="8" height="6" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1 4L4 7L10 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                                    </svg>
-                                </div>
-                                <span className="font-montserrat font-semibold text-[12.8px] text-white">100% up to $500 + 200 FS</span>
+                                <CheckCircleIcon className="text-primary w-[18px] h-[18px]"/>
+                                <span className="font-montserrat font-semibold text-[12.8px] text-white">{BONUS_OFFER[selectedBonus]}</span>
                             </div>
-                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 1L5 5L9 1" stroke="#C6D0FF" strokeOpacity="0.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
+                            <ChevronSmallDownIcon className="text-secondary-icon"/>
                         </button>
                     )}
 
                     <form onSubmit={handleFormSubmit}>
-                        <AuthForm
-                            control={control}
-                            setValue={setValue}
-                            trigger={trigger}
-                            selectedTab={selectedTab}
-                            isLoading={isLoading}
-                            isFormValid={isValid}
-                            buttonText="Next"
-                            errorMessage={errorMessage}
-                            onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
-                            extendedRegistration={extendedRegistration}
-                            registrationStep={registrationStep}
-                            onContinue={() => setRegistrationStep(2)}
-                            onBack={() => setRegistrationStep(1)}
-                        />
+                        {isRegistrationStep2 ? (
+                            <RegistrationStep2
+                                control={control}
+                                isLoading={isLoading}
+                                isFormValid={isValid}
+                                errorMessage={errorMessage}
+                            />
+                        ) : (
+                            <AuthForm
+                                control={control}
+                                selectedTab={selectedTab}
+                                isLoading={isLoading}
+                                isFormValid={isValid}
+                                buttonText={isSignUp ? "Next" : t('signIn')}
+                                errorMessage={errorMessage}
+                                onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
+                            />
+                        )}
                     </form>
                     {!isSignUp && (
                         <>

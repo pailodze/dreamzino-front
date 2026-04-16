@@ -1,8 +1,8 @@
 import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
-import Input from "@/components/ui/input/Input";
-import { InputSizeEnum } from "@/components/ui/input/types/enums/input-size";
+import TextInput from "@/components/ui/inputs/TextInput";
+import { InputSizeEnum } from "@/types/enums/input-size";
 import { FC, JSX } from "react";
 import Image from "next/image";
 
@@ -25,7 +25,7 @@ const WalletUsdToCryptoConverterInput: FC<Props> = (props) => {
       >
         {props.title}
       </Typography>
-      <Input
+      <TextInput
         type="number"
         onValueChange={(value: string) => props.onChange?.(props.isUsd, value)}
         value={props.value}

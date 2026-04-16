@@ -8,23 +8,34 @@ export const authSchema = yup.object({
     firstName: yup.string().optional(),
     lastName: yup.string().optional(),
     phone: yup.string().optional(),
+    phoneCountryCode: yup.string().optional(),
     dateOfBirth: yup.string().optional(),
     address: yup.string().optional(),
     city: yup.string().optional(),
     zipCode: yup.string().optional(),
+    gender: yup.string().oneOf(["male", "female", ""]).optional(),
+    country: yup.string().optional(),
+    currencyId: yup.number().transform((v, o) => (o === "" || o == null ? undefined : v)).optional(),
 })
 
-export const signUpSchema = authSchema.shape({
+export const signUpStep1Schema = authSchema.shape({
     termsAccepted: yup.boolean().oneOf([true], "You must accept the terms and conditions").required(),
 })
 
-export const extendedSignUpSchema = authSchema.shape({
+export const signUpStep2Schema = authSchema.shape({
     termsAccepted: yup.boolean().oneOf([true], "You must accept the terms and conditions").required(),
-    firstName: yup.string().required("First name is required"),
-    lastName: yup.string().required("Last name is required"),
-    phone: yup.string().required("Phone number is required"),
+    firstName: yup.string().trim().min(2, "Please enter a valid name.").required("Please enter a valid name."),
+    lastName: yup.string().trim().min(2, "Please enter a valid name.").required("Please enter a valid name."),
     dateOfBirth: yup.string().required("Date of birth is required"),
+    gender: yup.string().oneOf(["male", "female"], "Gender is required").required("Gender is required"),
+    phoneCountryCode: yup.string().required("Country code is required"),
+    phone: yup.string().matches(/^\d{4,15}$/, "Enter a valid phone number").required("Phone number is required"),
+    zipCode: yup.string().required("Postcode is required"),
     address: yup.string().required("Address is required"),
+    country: yup.string().required("Country is required"),
+    currencyId: yup.number().typeError("Currency is required").required("Currency is required"),
     city: yup.string().required("City is required"),
-    zipCode: yup.string().required("Zip code is required"),
 })
+
+export const signUpSchema = signUpStep1Schema;
+export const extendedSignUpSchema = signUpStep2Schema;

@@ -1,14 +1,15 @@
 import Typography from "@/components/ui/typography/Typography";
 import { TypographyTypeEnum } from "@/components/ui/typography/types/enums/typography-type";
 import { TypographyHtmlTagEnum } from "@/components/ui/typography/types/enums/typography-html-tag";
-import Input, { InputProps } from "@/components/ui/input/Input";
+import { InputSizeEnum } from "@/types/enums/input-size";
+import TextInput, { TextInputProps } from "@/components/ui/inputs/TextInput";
 import { FieldValues } from "react-hook-form";
 import { useTranslations } from "next-intl";
 
 export interface AuthInputProps<T extends FieldValues>
   extends Omit<
-    InputProps<T>,
-    "className" | "label" | "placeholder"
+    TextInputProps<T>,
+    "labelPlacement" | "className" | "label" | "placeholder"
   > {
   label?: string;
   placeholder: string;
@@ -30,7 +31,7 @@ const AuthInput = <T extends FieldValues>(props: AuthInputProps<T>) => {
                     </Typography>
                 </label>
             )}
-            <Input
+            <TextInput
                 id={props.name}
                 size="lg"
                 type={props.type}

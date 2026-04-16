@@ -3,7 +3,7 @@
 import { FC } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/inputs/TextInput";
 import { kycPersonalIdValidation } from "@/features/dialogs/validations/kyc-verification-dialog/kyc-personal-id";
 import KycButton from "./KycButton";
 import KycGoBackButton from "./KycGoBackButton";
@@ -36,7 +36,7 @@ const KycPersonalIdStep: FC<IProps> = ({ onSubmit, onBack, isLoading }) => {
         </p>
       </div>
 
-      <Input
+      <TextInput
         name="personalIdNumber"
         control={control}
         label="Personal ID Number"
