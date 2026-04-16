@@ -22,13 +22,12 @@ interface Props {
     onSmsLogin?: () => void;
 }
 
-const UserGlyph = () => (
-    <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+const MailGlyph = () => (
+    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M6.5 0a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM1.4 10.64A4.2 4.2 0 0 1 5.6 8.4h1.8a4.2 4.2 0 0 1 4.2 4.24V14H0v-1.36c0-.75.504-1.403 1.4-2Z"
-            fill="rgba(198,208,255,0.5)"
+            d="M1.8 14C1.305 14 0.88125 13.8286 0.52875 13.4859C0.17625 13.1432 0 12.7312 0 12.25V1.75C0 1.26875 0.17625 0.856771 0.52875 0.514062C0.88125 0.171354 1.305 0 1.8 0H16.2C16.695 0 17.1188 0.171354 17.4713 0.514062C17.8238 0.856771 18 1.26875 18 1.75V12.25C18 12.7312 17.8238 13.1432 17.4713 13.4859C17.1188 13.8286 16.695 14 16.2 14H1.8ZM9 7.72187C9.075 7.72187 9.15375 7.71094 9.23625 7.68906C9.31875 7.66719 9.3975 7.63438 9.4725 7.59062L15.84 3.71875C15.96 3.64583 16.05 3.55469 16.11 3.44531C16.17 3.33594 16.2 3.21563 16.2 3.08437C16.2 2.79271 16.0725 2.57396 15.8175 2.42812C15.5625 2.28229 15.3 2.28958 15.03 2.45L9 6.125L2.97 2.45C2.7 2.28958 2.4375 2.28594 2.1825 2.43906C1.9275 2.59219 1.8 2.80729 1.8 3.08437C1.8 3.23021 1.83 3.35781 1.89 3.46719C1.95 3.57656 2.04 3.66042 2.16 3.71875L8.5275 7.59062C8.6025 7.63438 8.68125 7.66719 8.76375 7.68906C8.84625 7.71094 8.925 7.72187 9 7.72187Z"
+            fill="#C6D0FF"
+            fillOpacity="0.5"
         />
     </svg>
 );
@@ -162,15 +161,15 @@ const AuthForm: FC<Props> = ({
     }
 
     const compactInputWrapper =
-        "!h-[48px] !min-h-[48px] !py-2 !px-4 !gap-0 !rounded-[12px] border-secondary-stroke";
+        "!h-[48px] !min-h-[48px] !py-2 md:!px-4 max-md:!px-3 !gap-0 !rounded-[12px] border-secondary-stroke";
     const compactInputClasses = {
         inputWrapper: compactInputWrapper,
         input: "!h-auto !py-0",
     };
 
     return (
-        <div className="flex flex-col gap-[72px]">
-            <div className="flex flex-col gap-7">
+        <div className="flex flex-col md:gap-[72px] max-md:gap-8">
+            <div className="flex flex-col md:gap-7 max-md:gap-6">
                 {errorMessage && (
                     <div className="bg-error/10 border border-error/30 rounded-xl p-3 font-montserrat text-[14px] text-error">
                         {errorMessage}
@@ -180,11 +179,12 @@ const AuthForm: FC<Props> = ({
                 <TextInput
                     name="email"
                     control={control}
-                    placeholder="Username"
+                    type="email"
+                    placeholder="E-mail"
                     label=""
                     startContent={
-                        <span className="flex items-center justify-center w-[13px] h-[14px] flex-shrink-0 mr-[6px]">
-                            <UserGlyph />
+                        <span className="flex items-center justify-center w-[18px] h-[14px] flex-shrink-0 mr-[6px]">
+                            <MailGlyph />
                         </span>
                     }
                     endContent={
@@ -269,15 +269,15 @@ const AuthForm: FC<Props> = ({
                 </div>
             </div>
 
-            <div className="flex flex-col gap-[18px]">
-                <div className="flex justify-center">
+            <div className="flex flex-col md:gap-[18px] max-md:gap-4">
+                <div className="flex md:justify-center max-md:self-stretch">
                     <Button
                         variant={ButtonVariantEnum.Secondary}
                         size={ButtonSizeEnum.Medium}
                         type="submit"
                         isLoading={isLoading}
                         isDisabled={!isFormValid}
-                        className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
+                        className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)] max-md:!w-full"
                     >
                         {buttonText}
                     </Button>

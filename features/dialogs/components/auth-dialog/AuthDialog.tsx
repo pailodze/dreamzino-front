@@ -237,7 +237,7 @@ const AuthDialog: FC<Props> = (props) => {
         <Dialog
             className="max-w-[584px] md:!rounded-[26px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
             classNames={{ wrapper: "max-md:!items-end" }}
-            bodyClassName={`md:!gap-8 max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
+            bodyClassName={`md:!gap-8 max-md:!gap-12 max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
             title={dialogTitle}
             isOpen={props.isOpen}
             id={props.id}

@@ -96,18 +96,18 @@ const ResetPasswordDialog: FC<Props> = (props) => {
             title="Create New Password"
             className="max-w-[584px] md:!rounded-[26px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
             classNames={{ wrapper: "max-md:!items-end" }}
-            bodyClassName="md:!gap-12 max-md:!px-3 max-md:!pt-4 max-md:!pb-12"
+            bodyClassName="md:!gap-12 max-md:!gap-[72px] max-md:!px-3 max-md:!pt-4 max-md:!pb-12"
         >
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex flex-col gap-12">
-                    <div className="flex flex-col gap-8">
-                        <div className="flex flex-col gap-3">
+                <div className="flex flex-col md:gap-12 max-md:gap-[72px]">
+                    <div className="flex flex-col md:gap-8 max-md:gap-6">
+                        <div className="flex flex-col md:gap-3 max-md:gap-2">
                             <Controller
                                 control={control}
                                 name="password"
                                 rules={{ required: true, minLength: 8 }}
                                 render={({ field }) => (
-                                    <div className="flex items-center justify-between bg-card-mid rounded-[12px] p-4 gap-3">
+                                    <div className="flex items-center justify-between md:bg-card-mid max-md:bg-card max-md:border max-md:border-secondary-stroke rounded-[12px] md:p-4 max-md:py-2 max-md:px-3 gap-3">
                                         <div className="flex items-center gap-3 flex-1 min-w-0">
                                             <span className="flex items-center justify-center w-[12.8px] h-[16px] flex-shrink-0">
                                                 <LockGlyph />
@@ -116,7 +116,7 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                                                 {...field}
                                                 type={showPassword ? "text" : "password"}
                                                 placeholder="New Password"
-                                                className="flex-1 min-w-0 bg-transparent outline-none border-0 font-alexandria font-medium text-[16px] leading-[1.5em] text-white placeholder:text-secondary placeholder:font-montserrat placeholder:font-semibold placeholder:text-[14px]"
+                                                className="flex-1 min-w-0 bg-transparent outline-none border-0 font-alexandria font-medium md:text-[16px] max-md:text-[14px] leading-[1.5em] text-white placeholder:text-secondary placeholder:font-montserrat placeholder:font-semibold placeholder:text-[14px]"
                                             />
                                         </div>
                                         <button
@@ -130,7 +130,7 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                                     </div>
                                 )}
                             />
-                            <p className="font-montserrat font-semibold text-[14px] leading-[21px] text-secondary">
+                            <p className="font-montserrat font-semibold md:text-[14px] md:leading-[21px] max-md:text-[10px] max-md:leading-[1.6em] text-secondary">
                                 Use 8+ characters. Add a mix of letters, numbers, or symbols for strength.
                             </p>
                         </div>
@@ -140,7 +140,7 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                             name="passwordConfirmation"
                             rules={{ required: true, validate: (v) => v === passwordValue }}
                             render={({ field }) => (
-                                <div className="flex items-center justify-between bg-card-mid rounded-[12px] p-4 gap-3">
+                                <div className="flex items-center justify-between md:bg-card-mid max-md:bg-card max-md:border max-md:border-secondary-stroke rounded-[12px] md:p-4 max-md:py-2 max-md:px-3 gap-3">
                                     <div className="flex items-center gap-3 flex-1 min-w-0">
                                         <span className="flex items-center justify-center w-[12.8px] h-[16px] flex-shrink-0">
                                             <LockGlyph />
@@ -149,7 +149,7 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                                             {...field}
                                             type={showConfirm ? "text" : "password"}
                                             placeholder="Confirm Password"
-                                            className="flex-1 min-w-0 bg-transparent outline-none border-0 font-alexandria font-medium text-[16px] leading-[1.5em] text-white placeholder:text-secondary placeholder:font-montserrat placeholder:font-semibold placeholder:text-[14px]"
+                                            className="flex-1 min-w-0 bg-transparent outline-none border-0 font-alexandria font-medium md:text-[16px] max-md:text-[14px] leading-[1.5em] text-white placeholder:text-secondary placeholder:font-montserrat placeholder:font-semibold placeholder:text-[14px]"
                                         />
                                     </div>
                                     <button
@@ -165,14 +165,14 @@ const ResetPasswordDialog: FC<Props> = (props) => {
                         />
                     </div>
 
-                    <div className="flex justify-center">
+                    <div className="flex md:justify-center max-md:self-stretch">
                         <Button
                             variant={ButtonVariantEnum.Secondary}
                             size={ButtonSizeEnum.Medium}
                             type="submit"
                             isLoading={isLoading}
                             isDisabled={!canSubmit}
-                            className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
+                            className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)] max-md:!w-full"
                         >
                             Change Password
                         </Button>

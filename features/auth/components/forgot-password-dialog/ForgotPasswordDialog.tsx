@@ -43,7 +43,7 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
     const [isSubmitted, setIsSubmitted] = useState(false);
 
     const compactInputWrapper =
-        "!h-[48px] !min-h-[48px] !py-2 !px-4 !gap-0 !rounded-[12px] border-secondary-stroke";
+        "!h-[48px] !min-h-[48px] !py-2 md:!px-4 max-md:!px-3 !gap-0 !rounded-[12px] border-secondary-stroke";
     const compactInputClasses = {
         inputWrapper: compactInputWrapper,
         input: "!h-auto !py-0",
@@ -107,11 +107,11 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
             title="Password recovery"
             className="max-w-[584px] md:!rounded-[26px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
             classNames={{ wrapper: "max-md:!items-end" }}
-            bodyClassName="md:!gap-8 max-md:!px-3 max-md:!pt-4 max-md:!pb-12"
+            bodyClassName="md:!gap-8 max-md:!gap-[72px] max-md:!px-3 max-md:!pt-4 max-md:!pb-12"
         >
             <form onSubmit={handleSubmit(onSubmit)}>
-                <div className="flex flex-col gap-[72px]">
-                    <div className="flex flex-col gap-2">
+                <div className="flex flex-col md:gap-[72px] max-md:gap-[72px]">
+                    <div className="flex flex-col md:gap-2 max-md:gap-2">
                         <TextInput
                             name="email"
                             control={control}
@@ -125,18 +125,18 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
                             }
                             classNames={compactInputClasses}
                         />
-                        <p className="font-montserrat font-semibold text-[12.8px] leading-[1.4em] text-secondary">
+                        <p className="font-montserrat font-semibold md:text-[12.8px] md:leading-[1.4em] max-md:text-[10px] max-md:leading-[1.6em] text-secondary">
                             Enter your registered email address and we&apos;ll send you a verification code.
                         </p>
                     </div>
 
-                    <div className="flex flex-col gap-[18px]">
+                    <div className="flex flex-col md:gap-[18px] max-md:gap-7">
                         {isSubmitted ? (
-                            <div className="flex justify-center gap-4">
+                            <div className="flex md:flex-row md:justify-center md:gap-4 max-md:flex-col-reverse max-md:gap-4 max-md:self-stretch">
                                 <button
                                     type="button"
                                     onClick={handleLiveChat}
-                                    className="flex items-center justify-center gap-[10px] border border-secondary-stroke rounded-full py-3 px-12 font-montserrat font-semibold text-[14px] leading-[21px] text-secondary cursor-pointer hover:bg-secondary-stroke/40 transition-colors"
+                                    className="flex items-center justify-center gap-[10px] border border-secondary-stroke rounded-full py-3 md:px-12 font-montserrat font-semibold text-[14px] leading-[21px] text-secondary cursor-pointer hover:bg-secondary-stroke/40 transition-colors max-md:w-full"
                                 >
                                     <LiveChatIcon />
                                     Live Chat
@@ -148,20 +148,20 @@ const ForgotPasswordDialog: FC<IDialogProps> = (props) => {
                                     type="button"
                                     onClick={handleResend}
                                     isLoading={isResending}
-                                    className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] !w-[187px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
+                                    className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] md:!w-[187px] max-md:!w-full [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
                                 >
                                     Resend
                                 </Button>
                             </div>
                         ) : (
-                            <div className="flex justify-center">
+                            <div className="flex md:justify-center max-md:self-stretch">
                                 <Button
                                     variant={ButtonVariantEnum.Secondary}
                                     size={ButtonSizeEnum.Medium}
                                     type="submit"
                                     isLoading={isLoading}
                                     isDisabled={!isValid}
-                                    className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
+                                    className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)] max-md:!w-full"
                                 >
                                     Send
                                 </Button>

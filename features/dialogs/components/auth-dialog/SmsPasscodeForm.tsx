@@ -99,9 +99,9 @@ const SmsPasscodeForm: FC<Props> = ({ isLoading, errorMessage, onSubmit }) => {
 
     return (
         <form onSubmit={submit}>
-            <div className="flex flex-col gap-[72px]">
-                <div className="flex flex-col gap-8">
-                    <div className="flex items-center justify-center gap-[22px]">
+            <div className="flex flex-col md:gap-[72px] max-md:gap-[72px]">
+                <div className="flex flex-col md:gap-8 max-md:gap-4">
+                    <div className="flex items-center justify-center md:gap-[22px] max-md:gap-3">
                         {digits.map((digit, idx) => (
                             <input
                                 key={idx}
@@ -117,7 +117,7 @@ const SmsPasscodeForm: FC<Props> = ({ isLoading, errorMessage, onSubmit }) => {
                                 onKeyDown={handleKeyDown(idx)}
                                 onPaste={handlePaste(idx)}
                                 onFocus={(e) => e.currentTarget.select()}
-                                className="w-12 h-12 rounded-[8px] bg-card-mid border border-secondary-stroke text-white text-center font-alexandria font-medium text-[20px] leading-none caret-primary outline-none focus:border-primary/60 transition-colors"
+                                className="md:w-12 md:h-12 max-md:w-11 max-md:h-12 rounded-[8px] md:bg-card-mid max-md:bg-card border border-secondary-stroke text-white text-center font-alexandria font-medium text-[20px] leading-none caret-primary outline-none focus:border-primary/60 transition-colors"
                             />
                         ))}
                     </div>
@@ -133,14 +133,14 @@ const SmsPasscodeForm: FC<Props> = ({ isLoading, errorMessage, onSubmit }) => {
                     )}
                 </div>
 
-                <div className="flex justify-center">
+                <div className="flex md:justify-center max-md:self-stretch">
                     <Button
                         variant={ButtonVariantEnum.Secondary}
                         size={ButtonSizeEnum.Medium}
                         type="submit"
                         isLoading={isLoading}
                         isDisabled={!isComplete}
-                        className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)]"
+                        className="!h-auto !min-h-0 !py-3 !px-12 !text-[14px] !leading-[21px] [text-shadow:0_1px_4px_rgba(0,0,0,0.25)] max-md:!w-full"
                     >
                         Log In
                     </Button>
