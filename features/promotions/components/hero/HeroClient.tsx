@@ -84,23 +84,23 @@ export const HeroClient = ({ user, banners }: HeroClientProps) => {
                 </div>
               </div>
             )}
-            <div className="flex mt-[16px] justify-center items-center h-[10px]">
-              {scrollSnaps?.length ? (
-                scrollSnaps.map((_, idx) => (
+            {loading ? (
+              <div className="flex mt-[16px] justify-center items-center h-[10px] gap-1">
+                <Skeleton className="w-4 h-2 rounded-full" />
+                <Skeleton className="w-2 h-2 rounded-full" />
+                <Skeleton className="w-2 h-2 rounded-full" />
+              </div>
+            ) : scrollSnaps.length > 1 ? (
+              <div className="flex mt-[16px] justify-center items-center h-[10px]">
+                {scrollSnaps.map((_, idx) => (
                   <DotButton
                     key={idx}
                     selected={selectedIndex === idx}
                     onClick={() => onDotButtonClick(idx)}
                   />
-                ))
-              ) : (
-                <div className="flex gap-1">
-                  <Skeleton className="w-4 h-2 rounded-full" />
-                  <Skeleton className="w-2 h-2 rounded-full" />
-                  <Skeleton className="w-2 h-2 rounded-full" />
-                </div>
-              )}
-            </div>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
