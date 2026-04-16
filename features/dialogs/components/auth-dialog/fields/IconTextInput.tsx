@@ -1,4 +1,4 @@
-import { FC, InputHTMLAttributes, ReactNode } from "react";
+import { InputHTMLAttributes, ReactNode } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 
 interface Props<T extends FieldValues> extends Omit<InputHTMLAttributes<HTMLInputElement>, "name" | "type"> {
@@ -9,7 +9,7 @@ interface Props<T extends FieldValues> extends Omit<InputHTMLAttributes<HTMLInpu
     transform?: (raw: string) => string;
 }
 
-const IconTextField = <T extends FieldValues>({
+const IconTextInput = <T extends FieldValues>({
     control, name, icon, type = "text", transform, className, ...input
 }: Props<T>) => (
     <Controller
@@ -41,4 +41,4 @@ const IconTextField = <T extends FieldValues>({
     />
 );
 
-export default IconTextField;
+export default IconTextInput;

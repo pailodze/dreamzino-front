@@ -1,4 +1,3 @@
-import { FC } from "react";
 import { Control, Controller, FieldPath, FieldValues } from "react-hook-form";
 import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
 import { Calendar } from "@heroui/calendar";
@@ -14,7 +13,7 @@ interface Props<T extends FieldValues> {
     minAge?: number;
 }
 
-const DateOfBirthField = <T extends FieldValues>({
+const DateOfBirthInput = <T extends FieldValues>({
     control, name, placeholder = "Date of birth", minAge = 18,
 }: Props<T>) => (
     <Controller
@@ -88,4 +87,4 @@ const DateOfBirthField = <T extends FieldValues>({
     />
 );
 
-export default DateOfBirthField;
+export default DateOfBirthInput;

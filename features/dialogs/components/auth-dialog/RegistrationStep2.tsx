@@ -10,10 +10,10 @@ import AddressGlyph from "@/components/ui/icons/glyphs/AddressGlyph";
 import Flag from "@/components/ui/Flag";
 import CurrencyIcon from "@/components/ui/CurrencyIcon";
 
-import IconTextField from "./fields/IconTextField";
+import IconTextInput from "./fields/IconTextInput";
 import IconSelect, { IconSelectOption } from "./fields/IconSelect";
-import PhoneField from "./fields/PhoneField";
-import DateOfBirthField from "./fields/DateOfBirthField";
+import PhoneInput from "./fields/PhoneInput";
+import DateOfBirthInput from "./fields/DateOfBirthInput";
 
 import { IAuthForm } from "@/features/dialogs/types/auth-dialog/auth-form";
 import { GENDER_OPTIONS } from "@/features/dialogs/constants/auth-dialog/genders";
@@ -67,14 +67,14 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
 
             {/* First / Last name */}
             <div className="flex flex-col md:flex-row gap-4">
-                <IconTextField control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
-                <IconTextField control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
+                <IconTextInput control={control} name="firstName" placeholder="First Name" icon={<UserGlyph/>}/>
+                <IconTextInput control={control} name="lastName" placeholder="Last Name" icon={<UserGlyph/>}/>
             </div>
 
             {/* DOB / Gender */}
             <div className="flex flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
-                    <DateOfBirthField control={control} name="dateOfBirth"/>
+                    <DateOfBirthInput control={control} name="dateOfBirth"/>
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
                     <IconSelect
@@ -89,18 +89,18 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
             {/* Phone / Postcode */}
             <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1 min-w-0 basis-0">
-                    <PhoneField
+                    <PhoneInput
                         control={control}
                         phoneName="phone"
                         countryCodeName="phoneCountryCode"
                     />
                 </div>
                 <div className="flex-1 min-w-0 basis-0">
-                    <IconTextField control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
+                    <IconTextInput control={control} name="zipCode" placeholder="Postcode" icon={<PostcodeGlyph/>}/>
                 </div>
             </div>
 
-            <IconTextField control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
+            <IconTextInput control={control} name="address" placeholder="Address" icon={<AddressGlyph/>}/>
 
             {/* Country / Currency */}
             <div className="flex flex-row gap-4">
@@ -136,7 +136,7 @@ const RegistrationStep2: FC<Props> = ({ control, isLoading, isFormValid, errorMe
                 </div>
             </div>
 
-            <IconTextField control={control} name="city" placeholder="City"/>
+            <IconTextInput control={control} name="city" placeholder="City"/>
 
             <div className="flex justify-center pt-2">
                 <Button

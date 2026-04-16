@@ -15,7 +15,7 @@ interface Props<T extends FieldValues> {
     placeholder?: string;
 }
 
-const PhoneField = <T extends FieldValues>({
+const PhoneInput = <T extends FieldValues>({
     control, phoneName, countryCodeName, placeholder = "Phone",
 }: Props<T>) => (
     <Controller
@@ -106,4 +106,4 @@ const PhoneField = <T extends FieldValues>({
     />
 );
 
-export default PhoneField;
+export default PhoneInput;
