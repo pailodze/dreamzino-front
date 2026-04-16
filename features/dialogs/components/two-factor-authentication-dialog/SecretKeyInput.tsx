@@ -1,6 +1,6 @@
-import { InputSizeEnum } from "@/components/ui/input/types/enums/input-size";
+import { InputSizeEnum } from "@/types/enums/input-size";
 import CopySecretKeyButton from "@/features/dialogs/components/two-factor-authentication-dialog/CopySecretKeyButton";
-import Input from "@/components/ui/input/Input";
+import TextInput from "@/components/ui/inputs/TextInput";
 import {FC} from "react";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const SecretKeyInput: FC<Props> = (props) => (
-  <Input
+  <TextInput
     isDisabled
     size={InputSizeEnum.Large}
     classNames={{

@@ -86,6 +86,7 @@
     "authorization": "Authorization",
     "or": "Or",
     "multiAccountDetected": "Multi-account detected. Your previous account has been frozen.",
+    "emailAlreadyInUse": "This email is already in use.",
     "accountFrozen": "Your account is currently frozen",
     "accountFrozenTitle": "Account Frozen",
     "accountFrozenDescription": "Your account has been frozen due to a violation of our multi-account policy. If you believe this is an error, please contact support.",

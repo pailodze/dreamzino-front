@@ -65,6 +65,13 @@ class UserService {
     });
   }
 
+  public async validateRegistration(data: { email: string }) {
+    return await baseFetch<unknown>("registration/validate", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+  }
+
   public async logout() {
     return await baseFetch<void>("user/logout", {
       method: "POST",

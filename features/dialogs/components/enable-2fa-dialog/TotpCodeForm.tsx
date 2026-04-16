@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Button } from '@heroui/button';
-import Input from '@/components/ui/input/Input';
+import TextInput from '@/components/ui/inputs/TextInput';
 import { setTotp } from '@/features/auth/actions';
 import SecretCodeDisplay from './SecretCodeDisplay';
 import { ITotp } from '@/types/totp';
@@ -60,7 +60,7 @@ const TotpCodeForm: FC<TotpCodeFormProps> = ({ onSuccess, totpInfo }) => {
           <div className='flex flex-col gap-4'>
             <SecretCodeDisplay secretCode={totpInfo?.secretCode} />
             <div className='flex flex-col gap-4'>
-              <Input label={t('security.twoFactorCode')} inputWrapperClassName='bg-[#0000004D] data-[hover=true]:!bg-[#0000004D] data-[focus=true]:!bg-[#0000004D]' size='md' name="totpCode" control={control} />
+              <TextInput label={t('security.twoFactorCode')} inputWrapperClassName='bg-[#0000004D] data-[hover=true]:!bg-[#0000004D] data-[focus=true]:!bg-[#0000004D]' size='md' name="totpCode" control={control} />
             </div>
           </div>
         </div>

@@ -6,4 +6,5 @@ export const STORAGE_KEYS = {
   UtmParams: "utm_params",
   AmplitudeDeviceId: "amplitude_device_id",
   ClosedPendingTransactionIds: "CLOSED_PENDING_TRANSACTION_IDS",
+  RegistrationDraft: "registration_draft",
 } as const;
