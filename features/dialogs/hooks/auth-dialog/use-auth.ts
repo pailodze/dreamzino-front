@@ -34,7 +34,7 @@ export const useAuth = (
     const [isTotpChallenge, setIsTotpChallenge] = useState(false);
     const [storedCredentials, setStoredCredentials] = useState<StoredCredentials | null>(null);
     const { authenticate } = useWebsocket();
-    const { getUtmData, clearUtmData, getReferralCode, getPromoCode, getInviteCode, clearInviteCode } = useAffiliateData();
+    const { getUtmData, clearUtmData, getReferralCode, getPromoCode, getInviteCode, clearInviteCode, getCxd, getCellxpertAffId } = useAffiliateData();
     const { getVisitorId } = useFingerprint();
     const tAuth = useTranslations('auth');
 
@@ -79,6 +79,8 @@ export const useAuth = (
                     ? `${data.phoneCountryCode ? (COUNTRY_DIAL_CODES.find(c => c.code === data.phoneCountryCode)?.dialCode ?? "") : ""}${data.phone}`
                     : undefined;
                 const gaClientId = gtag.getClientId();
+                const cxd = getCxd();
+                const cellxpertAffId = getCellxpertAffId();
                 res = await signUp({
                     email: data.email,
                     password: data.password,
@@ -100,6 +102,8 @@ export const useAuth = (
                     ...(data.gender ? { gender: data.gender } : {}),
                     ...(data.country ? { country: data.country } : {}),
                     ...(data.currencyId ? { preferredCurrencyId: data.currencyId } : {}),
+                    ...(cxd ? { cxd } : {}),
+                    ...(cellxpertAffId ? { cellxpertAffId } : {}),
                 });
             }
 
