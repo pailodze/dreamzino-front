@@ -3,6 +3,7 @@ export interface IAuthForm {
     password: string;
     nickname?: string;
     termsAccepted?: boolean;
+    rememberMe?: boolean;
     firstName?: string;
     lastName?: string;
     phone?: string;

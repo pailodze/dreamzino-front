@@ -113,4 +113,5 @@ export const DialogManager = {
   [DialogsEnum.Instant50EligibleDialog]: dynamic(() => import("@/features/instant50/components/Instant50EligibleDialog"), { ssr: false }),
   [DialogsEnum.FrozenAccountDialog]: dynamic(() => import("@/features/dialogs/components/FrozenAccountDialog"), { ssr: false }),
   [DialogsEnum.LockedFundsDialog]: dynamic(() => import("@/features/dialogs/components/LockedFundsDialog"), { ssr: false }),
+  [DialogsEnum.ResetPasswordDialog]: dynamic(() => import("@/features/auth/components/reset-password-dialog/ResetPasswordDialog"), { ssr: false }),
 };

@@ -1,6 +1,6 @@
 'use client'
 import {FC, useEffect} from "react";
-import InputOtp from "@/components/ui/input-otp/InputOtp";
+import InputOtp from "@/components/ui/inputs/InputOtp";
 import {useForm} from "react-hook-form";
 import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";

@@ -1,5 +1,5 @@
 "use client";
-import { ComponentType, FC, PropsWithChildren, useEffect } from "react";
+import { ComponentType, FC, PropsWithChildren, useEffect, useRef } from "react";
 import useDialogsStore from "@/features/dialogs/stores";
 import { DialogManager } from "@/lib/dialog-manager";
 import { useDialog } from "@/features/dialogs/hooks/use-dialog";
@@ -10,12 +10,22 @@ const DialogsProvider: FC<PropsWithChildren> = (props) => {
   const { open } = useDialog();
   const searchParams = useSearchParams();
   const dialogType = searchParams.get("dialog");
+  const resetId = searchParams.get("id");
+  const resetToken = searchParams.get("token");
+  const hasOpenedResetRef = useRef(false);
 
   useEffect(() => {
     if (dialogType) {
       open(dialogType as unknown as DialogsEnum, {});
     }
   }, [dialogType, open]);
+
+  useEffect(() => {
+    if (resetId && resetToken && !hasOpenedResetRef.current) {
+      hasOpenedResetRef.current = true;
+      open(DialogsEnum.ResetPasswordDialog, { userId: resetId, token: resetToken });
+    }
+  }, [resetId, resetToken, open]);
 
   return (
     <>

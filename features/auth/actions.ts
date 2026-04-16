@@ -11,16 +11,21 @@ import { OAuthPayloadMap } from "@/features/auth/types/base-auth-dialog/oauth-pa
 export const signIn = async (data: {
   username: string;
   password: string;
-  userToken?: string;
   totpCode?: string;
+  visitorId?: string;
+  userToken?: string;
+  gaClientId?: string;
+  rememberMe?: boolean;
 }) => {
   try {
-    const res = await userService.login(data);
+    const { rememberMe, ...payload } = data;
+    const res = await userService.login(payload);
 
     if (res.ok && res.data && !res.data.totpChallenge) {
       await handleAuthResponse(
         res.data.tokens.accessToken,
         res.data.tokens.refreshToken,
+        rememberMe,
       );
     }
 
@@ -113,24 +118,29 @@ export const socialLogin = async <T extends OAuthEnum>(
   return res;
 };
 
+const REMEMBER_ME_MAX_AGE = 60 * 60 * 24 * 30;
+
 export const handleAuthResponse = async (
   accessToken: string,
   refreshToken: string,
+  rememberMe?: boolean,
 ) => {
   try {
     const cookieStore = await cookies();
+    const persistentOptions = rememberMe ? { maxAge: REMEMBER_ME_MAX_AGE } : {};
 
-  cookieStore.set({
-    name: getCookieName("accessToken"),
-    value: accessToken,
-    path: "/",
-  });
-  cookieStore.set({
-    name: getCookieName("refreshToken"),
-    value: refreshToken,
-    path: "/",
-  });
-    
+    cookieStore.set({
+      name: getCookieName("accessToken"),
+      value: accessToken,
+      path: "/",
+      ...persistentOptions,
+    });
+    cookieStore.set({
+      name: getCookieName("refreshToken"),
+      value: refreshToken,
+      path: "/",
+      ...persistentOptions,
+    });
   } catch (error) {
     console.error('Error setting cookies:', error);
     throw new Error('Failed to set authentication cookies');

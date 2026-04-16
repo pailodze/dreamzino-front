@@ -52,6 +52,9 @@ class UserService {
     username: string;
     password: string;
     totpCode?: string;
+    visitorId?: string;
+    userToken?: string;
+    gaClientId?: string;
   }) {
     return await baseFetch<ILoginResponse>("auth", {
       method: "POST",
@@ -364,6 +367,7 @@ class UserService {
     password: string;
     passwordConfirmation: string;
     verificationCode: string;
+    userId?: string;
   }) {
     return await baseFetch<void>("forgot-password/reset", {
       method: "POST",

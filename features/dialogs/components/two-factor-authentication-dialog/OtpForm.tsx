@@ -1,4 +1,4 @@
-import InputOtp from "@/components/ui/input-otp/InputOtp";
+import InputOtp from "@/components/ui/inputs/InputOtp";
 import Button from "@/components/ui/button/Button";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
