@@ -21,24 +21,24 @@ const AuthButtons = () => {
     });
   };
 
-  return (
-    <div className="flex items-center gap-4">
-      <Button
-        size={ButtonSizeEnum.MediumTransparent}
-        variant={ButtonVariantEnum.Transparent}
-        onClick={() => onClick("sign-in")}
-      >
-        {t("signIn")}
-      </Button>
-      <Button
-        size={ButtonSizeEnum.Medium}
-        variant={ButtonVariantEnum.Primary}
-        onClick={() => onClick("sign-up")}
-      >
-        {t("signUp")}
-      </Button>
-    </div>
-  );
-};
+    return (
+        <div className="flex items-center gap-4">
+            <Button
+                size={ButtonSizeEnum.MediumTransparent}
+                variant={ButtonVariantEnum.Transparent}
+                onClick={() => onClick("sign-in")}
+            >
+                {t('signIn')}
+            </Button>
+            <Button
+                size={ButtonSizeEnum.Medium}
+                variant={ButtonVariantEnum.Primary}
+                onClick={() => onClick("sign-up")}
+            >
+                {t('signUp')}
+            </Button>
+        </div>
+    )
+}
 
 export default AuthButtons;

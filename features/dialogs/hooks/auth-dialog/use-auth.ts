@@ -34,7 +34,7 @@ export const useAuth = (
     const [isTotpChallenge, setIsTotpChallenge] = useState(false);
     const [storedCredentials, setStoredCredentials] = useState<StoredCredentials | null>(null);
     const { authenticate } = useWebsocket();
-    const { getUtmData, clearUtmData, getReferralCode, getPromoCode, getInviteCode, clearInviteCode } = useAffiliateData();
+    const { getUtmData, clearUtmData, getReferralCode, getPromoCode, getInviteCode, clearInviteCode, getCxd, getCellxpertAffId } = useAffiliateData();
     const { getVisitorId } = useFingerprint();
     const tAuth = useTranslations('auth');
 
@@ -46,7 +46,7 @@ export const useAuth = (
     const resolver = yupResolver(resolveSchema()) as unknown as Resolver<IAuthForm, unknown, IAuthForm>;
     const { control, handleSubmit, reset, setError, setValue, trigger, getValues, formState: { isValid } } = useForm<IAuthForm, unknown, IAuthForm>({
         resolver,
-        defaultValues: { termsAccepted: false, phoneCountryCode: "" },
+        defaultValues: { termsAccepted: false, rememberMe: false, phoneCountryCode: "" },
         mode: "onChange",
     });
 
@@ -65,9 +65,14 @@ export const useAuth = (
             let res;
 
             if (authType === "sign-in") {
+                const visitorId = await getVisitorId();
+                const gaClientId = gtag.getClientId();
                 res = await signIn({
                     username: data.email,
                     password: data.password,
+                    rememberMe: !!data.rememberMe,
+                    ...(visitorId ? { visitorId } : {}),
+                    ...(gaClientId ? { gaClientId } : {}),
                 });
             } else {
                 const visitorId = await getVisitorId();
@@ -79,6 +84,8 @@ export const useAuth = (
                     ? `${data.phoneCountryCode ? (COUNTRY_DIAL_CODES.find(c => c.code === data.phoneCountryCode)?.dialCode ?? "") : ""}${data.phone}`
                     : undefined;
                 const gaClientId = gtag.getClientId();
+                const cxd = getCxd();
+                const cellxpertAffId = getCellxpertAffId();
                 res = await signUp({
                     email: data.email,
                     password: data.password,
@@ -100,6 +107,8 @@ export const useAuth = (
                     ...(data.gender ? { gender: data.gender } : {}),
                     ...(data.country ? { country: data.country } : {}),
                     ...(data.currencyId ? { preferredCurrencyId: data.currencyId } : {}),
+                    ...(cxd ? { cxd } : {}),
+                    ...(cellxpertAffId ? { cellxpertAffId } : {}),
                 });
             }
 
@@ -194,10 +203,14 @@ export const useAuth = (
         setErrorMessage("");
 
         try {
+            const visitorId = await getVisitorId();
+            const gaClientId = gtag.getClientId();
             const res = await signIn({
                 username: storedCredentials.email,
                 password: storedCredentials.password,
                 totpCode,
+                ...(visitorId ? { visitorId } : {}),
+                ...(gaClientId ? { gaClientId } : {}),
             });
 
             if (!res.ok) {
@@ -225,8 +238,6 @@ export const useAuth = (
                 await amp.capture("login", userData);
             }
 
-            // Send GA client_id to backend (fire and forget)
-            const gaClientId = gtag.getClientId();
             if (gaClientId) {
                 userService.updateGaClientId(gaClientId).catch(() => {});
             }

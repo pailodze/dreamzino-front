@@ -67,6 +67,16 @@ const AffiliateDataProvider: FC<Props> = (props) => {
       setCookie(AFFILIATE_PARAM_KEYS.invite.cookieKey, inviteValue, { expires: dayjs().add(30, 'day').toDate() });
     }
 
+    const cxdValue = searchParams.get(AFFILIATE_PARAM_KEYS.cxd.queryParamKey);
+    if (cxdValue) {
+      setCookie(AFFILIATE_PARAM_KEYS.cxd.cookieKey, cxdValue, { expires: dayjs().add(30, 'day').toDate() });
+    }
+
+    const affIdValue = searchParams.get(AFFILIATE_PARAM_KEYS.cellxpertAffId.queryParamKey);
+    if (affIdValue) {
+      setCookie(AFFILIATE_PARAM_KEYS.cellxpertAffId.cookieKey, affIdValue, { expires: dayjs().add(30, 'day').toDate() });
+    }
+
     if (!hasAffiliateReferral(searchParams)) return;
 
     setAffiliateCookiesFromParams(searchParams);

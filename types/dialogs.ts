@@ -21,5 +21,6 @@ export enum DialogsEnum {
   ClaimBonusByPhoneOtpDialog = 'ClaimBonusByPhoneOtpDialog',
   Instant50EligibleDialog = 'Instant50EligibleDialog',
   FrozenAccountDialog = 'FrozenAccountDialog',
-  LockedFundsDialog = 'LockedFundsDialog'
+  LockedFundsDialog = 'LockedFundsDialog',
+  ResetPasswordDialog = 'ResetPasswordDialog'
 }

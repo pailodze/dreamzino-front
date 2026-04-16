@@ -6,9 +6,8 @@ import {useRouter} from "@/i18n/navigation";
 import Dialog from "../Dialog";
 import AuthForm from "./AuthForm";
 import RegistrationStep2 from "./RegistrationStep2";
-import Divider from "./Divider";
-import OAuthProviders from "./OAuthProviders";
 import TotpForm from "./TotpForm";
+import SmsPasscodeForm from "./SmsPasscodeForm";
 import WelcomeBonusStep, { type BonusOption } from "./WelcomeBonusStep";
 import LeaveConfirmStep from "./LeaveConfirmStep";
 import {useAuth} from "@/features/dialogs/hooks/auth-dialog/use-auth";
@@ -40,6 +39,9 @@ const AuthDialog: FC<Props> = (props) => {
     const [selectedBonus, setSelectedBonus] = useState<BonusOption>("casino");
     const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
     const [resumedFromDraft, setResumedFromDraft] = useState(false);
+    const [isSmsChallenge, setIsSmsChallenge] = useState(false);
+    const [smsLoading, setSmsLoading] = useState(false);
+    const [smsError, setSmsError] = useState<string>("");
     const hasTrackedRegistrationStarted = useRef(false);
     const {
         control,
@@ -153,11 +155,37 @@ const AuthDialog: FC<Props> = (props) => {
 
     const dialogTitle = (() => {
         if (showLeaveConfirm) return "Are you sure you want to leave?";
+        if (isSmsChallenge) return "Enter Passcode";
         if (isWelcomeBonusStep) return "Choose Your Welcome Bonus";
         if (!isSignUp) return t('signIn');
         if (isRegistrationStep2) return resumedFromDraft ? "Finish Registering to Continue" : "Registration 2/2";
         return "Registration 1/2";
     })();
+
+    const handleSmsSubmit = async (code: string) => {
+        setSmsLoading(true);
+        setSmsError("");
+        try {
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            if (code.length !== 6) {
+                setSmsError("Invalid code. Please try again.");
+                return;
+            }
+            close(props.id);
+        } finally {
+            setSmsLoading(false);
+        }
+    };
+
+    const handleSmsLogin = () => {
+        setIsSmsChallenge(true);
+        setSmsError("");
+    };
+
+    const handleSmsBack = () => {
+        setIsSmsChallenge(false);
+        setSmsError("");
+    };
 
     const handleHeaderClose = () => {
         const skipConfirm = isWelcomeBonusStep && selectedBonus === "none";
@@ -212,26 +240,26 @@ const AuthDialog: FC<Props> = (props) => {
 
     return (
         <Dialog
-            className="max-w-[584px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
+            className="max-w-[584px] md:!rounded-[26px] max-md:!m-0 max-md:!w-full max-md:!max-w-full max-md:!rounded-b-none max-md:!rounded-t-[32px]"
             classNames={{ wrapper: "max-md:!items-end" }}
-            bodyClassName={`max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
+            bodyClassName={`md:!gap-8 max-md:!gap-12 max-md:!px-3 max-md:!pt-4 ${isRegistrationStep2 ? "max-md:!pb-8" : "max-md:!pb-12"}`}
             title={dialogTitle}
             isOpen={props.isOpen}
             id={props.id}
             placement="center"
-            shouldRenderHeader={!isSignUp}
-            isDismissable={!isSignUp}
-            isKeyboardDismissDisabled={isSignUp}
+            shouldRenderHeader={!isSignUp && !isSmsChallenge}
+            isDismissable={!isSignUp && !isSmsChallenge}
+            isKeyboardDismissDisabled={isSignUp || isSmsChallenge}
             scrollBehavior="inside"
         >
-            {isSignUp && (
+            {(isSignUp || isSmsChallenge) && (
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            {showBackButton && (
+                            {(showBackButton || isSmsChallenge) && (
                                 <button
                                     type="button"
-                                    onClick={handleBack}
+                                    onClick={isSmsChallenge ? handleSmsBack : handleBack}
                                     aria-label="Back"
                                     className="w-[29px] h-[29px] rounded-full flex items-center justify-center cursor-pointer flex-shrink-0"
                                 >
@@ -251,14 +279,22 @@ const AuthDialog: FC<Props> = (props) => {
                 </div>
             )}
 
-            {/* Switch text */}
-            {!showLeaveConfirm && <div className="-mt-3">{switchText}</div>}
+            {/* Switch text (sign-up / bonus only — sign-in renders it below the button) */}
+            {!showLeaveConfirm && (isSignUp || isWelcomeBonusStep) && (
+                <div className="-mt-3">{switchText}</div>
+            )}
 
             {showLeaveConfirm ? (
                 <LeaveConfirmStep
                     bonus={selectedBonus}
                     onContinue={() => setShowLeaveConfirm(false)}
                     onSaveAndFinish={handleSaveAndFinish}
+                />
+            ) : isSmsChallenge ? (
+                <SmsPasscodeForm
+                    onSubmit={handleSmsSubmit}
+                    isLoading={smsLoading}
+                    errorMessage={smsError}
                 />
             ) : isTotpChallenge ? (
                 <TotpForm
@@ -308,15 +344,11 @@ const AuthDialog: FC<Props> = (props) => {
                                 buttonText={isSignUp ? "Next" : t('signIn')}
                                 errorMessage={errorMessage}
                                 onForgotPassword={selectedTab === "sign-in" ? handleForgotPassword : undefined}
+                                onSwitchToSignUp={selectedTab === "sign-in" ? switchToSignUp : undefined}
+                                onSmsLogin={selectedTab === "sign-in" ? handleSmsLogin : undefined}
                             />
                         )}
                     </form>
-                    {!isSignUp && (
-                        <>
-                            <Divider text={t('or')}/>
-                            <OAuthProviders/>
-                        </>
-                    )}
                 </div>
             )}
         </Dialog>

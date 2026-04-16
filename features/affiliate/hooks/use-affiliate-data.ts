@@ -48,6 +48,14 @@ export const useAffiliateData = () => {
     return getCookie(AFFILIATE_PARAM_KEYS.invite.cookieKey);
   }, []);
 
+  const getCxd = useCallback(() => {
+    return getCookie(AFFILIATE_PARAM_KEYS.cxd.cookieKey);
+  }, []);
+
+  const getCellxpertAffId = useCallback(() => {
+    return getCookie(AFFILIATE_PARAM_KEYS.cellxpertAffId.cookieKey);
+  }, []);
+
   const clearInviteCode = useCallback(() => {
     deleteCookie(AFFILIATE_PARAM_KEYS.invite.cookieKey);
   }, []);
@@ -58,5 +66,5 @@ export const useAffiliateData = () => {
     deleteCookie(UTM_PARAM_KEYS.utmCampaign.cookieKey);
   }, []);
 
-  return { getReferralCode, getClickId, getCkt, setCkt, getPromoCode, getInviteCode, clearInviteCode, getUtmSource, getUtmMedium, getUtmCampaign, getUtmData, clearUtmData };
+  return { getReferralCode, getClickId, getCkt, setCkt, getPromoCode, getInviteCode, clearInviteCode, getUtmSource, getUtmMedium, getUtmCampaign, getUtmData, clearUtmData, getCxd, getCellxpertAffId };
 };

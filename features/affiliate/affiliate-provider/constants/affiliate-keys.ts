@@ -21,7 +21,15 @@ export const AFFILIATE_PARAM_KEYS: { [key: string]: IAffiliateKeys } = {
   invite: {
     queryParamKey: "invite",
     cookieKey: COOKIE_NAMES.InviteCode,
-  }
+  },
+  cxd: {
+    queryParamKey: "cxd",
+    cookieKey: "cxd",
+  },
+  cellxpertAffId: {
+    queryParamKey: "affid",
+    cookieKey: "cellxpert_aff_id",
+  },
 };
 
 export const UTM_PARAM_KEYS = {

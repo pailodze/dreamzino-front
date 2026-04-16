@@ -5,6 +5,7 @@ export const authSchema = yup.object({
     password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
     nickname: yup.string().optional().matches(/^[a-zA-Z0-9]{3,35}$/, { message: "Nickname must be 3-35 alphanumeric characters", excludeEmptyString: true }),
     termsAccepted: yup.boolean().optional(),
+    rememberMe: yup.boolean().optional(),
     firstName: yup.string().optional(),
     lastName: yup.string().optional(),
     phone: yup.string().optional(),
