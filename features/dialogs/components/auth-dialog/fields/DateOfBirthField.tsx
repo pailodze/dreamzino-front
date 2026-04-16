@@ -6,7 +6,6 @@ import { parseDate, CalendarDate, type DateValue } from "@internationalized/date
 import dayjs from "dayjs";
 import CalendarGlyph from "@/components/ui/icons/glyphs/CalendarGlyph";
 import SelectChevronIcon from "@/components/ui/icons/SelectChevronIcon";
-import { FIELD_ICON, fieldWrapperClass } from "./field-styles";
 
 interface Props<T extends FieldValues> {
     control: Control<T>;
@@ -36,9 +35,9 @@ const DateOfBirthField = <T extends FieldValues>({
                         <PopoverTrigger>
                             <button
                                 type="button"
-                                className={`${fieldWrapperClass(!!fieldState.error)} w-full justify-between cursor-pointer`}
+                                className={`flex items-center h-12 rounded-xl bg-[#151822] border pl-4 pr-4 gap-3 transition-colors ${fieldState.error ? "border-error" : "border-secondary-stroke focus-within:border-primary/60"} w-full justify-between cursor-pointer`}
                             >
-                                <span className={FIELD_ICON}><CalendarGlyph/></span>
+                                <span className="text-secondary-icon flex-shrink-0 flex items-center justify-center w-[14px]"><CalendarGlyph/></span>
                                 <span className={`flex-1 text-left font-montserrat font-semibold text-[14px] ${filled ? "text-white" : "text-text-secondary"}`}>
                                     {display}
                                 </span>
