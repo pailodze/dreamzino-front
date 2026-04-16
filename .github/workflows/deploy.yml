@@ -29,8 +29,13 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Login to Harbor
+        env:
+          HARBOR_USER: ${{ secrets.HARBOR_USER }}
+          HARBOR_PASSWORD: ${{ secrets.HARBOR_PASSWORD }}
+          DOCKER_CONFIG: /tmp/docker-${{ github.run_id }}
         run: |
-          echo "${{ secrets.HARBOR_PASSWORD }}" | docker login ${{ secrets.HARBOR_REGISTRY }} -u "${{ secrets.HARBOR_USER }}" --password-stdin
+          mkdir -p "${DOCKER_CONFIG}"
+          echo "${HARBOR_PASSWORD}" | docker --config "${DOCKER_CONFIG}" login ${{ secrets.HARBOR_REGISTRY }} -u "${HARBOR_USER}" --password-stdin
 
       - name: Build and Push Docker image
         uses: docker/build-push-action@v6
