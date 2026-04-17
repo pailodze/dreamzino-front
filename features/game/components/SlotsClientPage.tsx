@@ -6,7 +6,6 @@ import GameViewSlots from '@/features/game/components/GameView'
 import { useSlotsStore } from '@/features/game/stores';
 import { IGameCategory } from '@/types/game-category';
 import GameCategorySlider from '@/features/game/components/game-category-slider/GameCategorySlider';
-import GameSlider from '@/features/game/components/game-slider/GameSlider';
 import useAuthStore from '@/store/auth';
 
 interface Props {
@@ -38,20 +37,16 @@ const SlotsClientPage = ({ parentCategory, initialProvider, initialCategory, cat
 
     return shouldDisplaySliders ? <div className='flex flex-col gap-8 md:gap-5 md:mt-3 px-4 md:px-0'>
         {hasLastPlayedGames && (
-            <GameSlider
-                title={t('games.lastPlayed')}
+            <GameCategorySlider
+                categoryName={t('games.lastPlayed')}
                 endPoint="games/last-played"
-                shouldDisplayViewAllButton={false}
-                queryParams={{ size: 24 }}
             />
         )}
         {hasFavoriteGames && (
-            <GameSlider
-                title={t('games.favouriteGames')}
+            <GameCategorySlider
+                categoryName={t('games.favouriteGames')}
                 endPoint="games/favorites"
-                shouldDisplayViewAllButton={true}
                 viewAllButtonHref="/favorites"
-                queryParams={{ size: 24 }}
                 areAllGamesFavorite={true}
             />
         )}

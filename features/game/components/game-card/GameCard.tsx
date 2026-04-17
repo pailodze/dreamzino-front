@@ -24,6 +24,7 @@ interface Props {
   isCountrySupported: boolean;
   name?: string
   isFavorite?: boolean;
+  className?: string;
   onFavoriteToggle?: (slug: string, isFavorite: boolean) => void;
 }
 
@@ -125,15 +126,20 @@ const GameCard: FC<Props> = (props) => {
     }
   };
 
-  const cardClassName = clsx(`w-full rounded-xl flex flex-col gap-2 border h-fit`, {
-    'border-[#E8364B]': !props.isCountrySupported,
-    'border-transparent': props.isCountrySupported,
-    'cursor-not-allowed': !props.isCountrySupported
-  });
+  const cardClassName = clsx(
+    'rounded-xl flex flex-col gap-2 border',
+    'w-[130.667px] h-[175.583px] md:w-[148.5px] md:h-[199.546875px]',
+    {
+      'border-[#E8364B]': !props.isCountrySupported,
+      'border-transparent': props.isCountrySupported,
+      'cursor-not-allowed': !props.isCountrySupported
+    },
+    props.className
+  );
 
   const cardContent = (
     <>
-      <div className={`relative overflow-hidden rounded-xl group`}>
+      <div className={`relative w-full h-full overflow-hidden rounded-xl group aspect-[297/193]`}>
         {isAuthorized && (
           <button
             onClick={handleFavoriteClick}
@@ -168,17 +174,17 @@ const GameCard: FC<Props> = (props) => {
         )}
 
         {isLoading && props.imageUrl && (
-          <div className="absolute top-0 left-0 h-full w-full flex items-center justify-center bg-[#FFFFFF12] animate-pulse z-20 aspect-[98/122] md:aspect-[297/193]">
+          <div className="absolute top-0 left-0 h-full w-full flex items-center justify-center bg-[#FFFFFF12] animate-pulse z-20">
           </div>
         )}
 
         {props.imageUrl ? (
           <Image
-            width={140}
-            height={189}
+            fill
+            sizes="(min-width: 1024px) 20vw, 50vw"
             onLoad={() => setIsLoading(false)}
             className={clsx(
-              "object-cover w-full transition-opacity duration-500  aspect-[297/193]",
+              "object-cover transition-opacity duration-500",
               !props.isCountrySupported && "opacity-50",
               isLoading ? "opacity-0" : "opacity-100"
             )}
@@ -186,7 +192,7 @@ const GameCard: FC<Props> = (props) => {
             src={props.imageUrl}
           />
         ) : (
-          <div className="w-full flex flex-col items-center justify-center bg-elevation  z-20 p-2  aspect-[297/193]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-elevation z-20 p-2">
             <p className="text-[12px] font-medium text-white leading-4 mt-2 text-center">
               {props.name}
             </p>

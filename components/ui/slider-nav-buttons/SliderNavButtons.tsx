@@ -33,7 +33,7 @@ const SliderNavButtons: FC<Props> = (props) => {
   return (
     <div
       className={clsx(
-        "flex items-center justify-center gap-[10px]",
+        "flex items-center justify-center gap-[8px]",
         props.classNames?.wrapper,
       )}
     >

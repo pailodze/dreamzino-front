@@ -5,31 +5,31 @@ import { useTranslations } from "next-intl";
 
 interface Props {
   categoryName: string;
-  categorySlug: string;
+  categorySlug?: string;
   categoryImageUrl?: string;
-  clasNames?: {
-    sliderWrapper?: string;
-    heading?: string;
-  }
+  endPoint?: string;
+  viewAllButtonHref?: string;
   seeMoreHref?: string;
+  areAllGamesFavorite?: boolean;
 }
 
 const GameCategorySlider: FC<Props> = (props) => {
   const t = useTranslations('games');
   const title = t.has(props.categoryName) ? t(props.categoryName) : props.categoryName;
+  const viewAllButtonHref =
+    props.viewAllButtonHref
+    ?? props.seeMoreHref
+    ?? (props.categorySlug ? `/slots/all/${props.categorySlug}` : undefined);
 
   return (
     <GameSlider
       withObserver={true}
       title={title}
       imageUrl={props.categoryImageUrl}
-      viewAllButtonHref={`/slots/all/${props.categorySlug}`}
-      queryParams={{
-        gameCategorySlug: props.categorySlug,
-        size: 24,
-      }}
-      clasNames={props.clasNames}
-      seeMoreHref={props.seeMoreHref}
+      endPoint={props.endPoint}
+      viewAllButtonHref={viewAllButtonHref}
+      areAllGamesFavorite={props.areAllGamesFavorite}
+      queryParams={props.categorySlug ? { gameCategorySlug: props.categorySlug, size: 24 } : { size: 24 }}
     />
   );
 };
