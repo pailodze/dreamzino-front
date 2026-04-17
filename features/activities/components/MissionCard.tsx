@@ -4,12 +4,16 @@ import { FC } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { IMission } from "@/types/mission";
+import Button from "@/components/ui/button/Button";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 
 interface Props {
   mission: IMission;
+  onMore?: (mission: IMission) => void;
 }
 
-const MissionCard: FC<Props> = ({ mission }) => {
+const MissionCard: FC<Props> = ({ mission, onMore }) => {
   const t = useTranslations("activities.missions");
   const hasProgress = typeof mission.progress === "number";
 
@@ -130,22 +134,24 @@ const MissionCard: FC<Props> = ({ mission }) => {
                 </div>
               </div>
               {/* More button */}
-              <button
-                type="button"
-                className="rounded-full bg-card-light px-3 py-2 font-montserrat text-[12.8px] font-semibold text-white transition-colors hover:bg-secondary-divider md:px-4"
-                style={{ textShadow: "0px 1px 4px rgba(0, 0, 0, 0.25)" }}
+              <Button
+                variant={ButtonVariantEnum.Ghost}
+                size={ButtonSizeEnum.Small}
+                onClick={() => onMore?.(mission)}
+                className="!px-3 md:!px-4"
               >
                 {t("more")}
-              </button>
+              </Button>
             </div>
           ) : (
-            <button
-              type="button"
-              className="w-fit rounded-full bg-card-light px-3 py-2 font-montserrat text-[12.8px] font-semibold text-white transition-colors hover:bg-secondary-divider md:px-4"
-              style={{ textShadow: "0px 1px 4px rgba(0, 0, 0, 0.25)" }}
+            <Button
+              variant={ButtonVariantEnum.Ghost}
+              size={ButtonSizeEnum.Small}
+              onClick={() => onMore?.(mission)}
+              className="!w-fit !px-3 md:!px-4"
             >
-              More
-            </button>
+              {t("more")}
+            </Button>
           )}
         </div>
       </div>

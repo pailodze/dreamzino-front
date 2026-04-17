@@ -1077,7 +1077,13 @@
       "freespins": "Freespins",
       "bonus": "Bonus",
       "cashSpins": "Cash Spins",
-      "cash": "Cash"
+      "cash": "Cash",
+      "filters": {
+        "all": "All Rewards",
+        "cashspins": "Cash Spins",
+        "freespins": "Freespins",
+        "money": "Money"
+      }
     },
     "missions": {
       "title": "Missions",

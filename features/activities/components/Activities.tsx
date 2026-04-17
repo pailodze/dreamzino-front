@@ -11,6 +11,7 @@ import RewardsClubHeader from "./RewardsClubHeader";
 import ActivitiesTabs from "./ActivitiesTabs";
 import HeroBanner from "./HeroBanner";
 import StoreSection from "./StoreSection";
+import StoreGrid from "./StoreGrid";
 import MissionsSection from "./MissionsSection";
 import InfoSection from "./InfoSection";
 import ActivitiesFaq from "./ActivitiesFaq";
@@ -54,7 +55,12 @@ const Activities: FC<Props> = ({
         )}
 
         {activeTab === "store" && (
-          <StoreSection items={storeItems} />
+          <>
+            <HeroBanner />
+            <StoreGrid items={storeItems} />
+            <InfoSection cards={infoCards} />
+            <ActivitiesFaq items={faqItems} />
+          </>
         )}
 
         {activeTab === "missions" && (
