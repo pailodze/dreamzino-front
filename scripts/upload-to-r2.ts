@@ -31,11 +31,12 @@ function getRequiredEnv(name: string): string {
   const value = process.env[name];
   if (!value) {
     console.error(`ERROR: Missing required environment variable: ${name}`);
-    console.error("Available R2 env vars:");
-    console.error(`  R2_ACCOUNT_ID: ${process.env.R2_ACCOUNT_ID ? "SET" : "NOT SET"}`);
-    console.error(`  R2_ACCESS_KEY_ID: ${process.env.R2_ACCESS_KEY_ID ? "SET" : "NOT SET"}`);
-    console.error(`  R2_SECRET_ACCESS_KEY: ${process.env.R2_SECRET_ACCESS_KEY ? "SET" : "NOT SET"}`);
-    console.error(`  R2_BUCKET_NAME: ${process.env.R2_BUCKET_NAME ? "SET" : "NOT SET"}`);
+    console.error("Available S3 env vars:");
+    console.error(`  S3_ENDPOINT: ${process.env.S3_ENDPOINT ? "SET" : "NOT SET"}`);
+    console.error(`  S3_REGION: ${process.env.S3_REGION ? "SET" : "NOT SET"}`);
+    console.error(`  S3_ACCESS_KEY_ID: ${process.env.S3_ACCESS_KEY_ID ? "SET" : "NOT SET"}`);
+    console.error(`  S3_SECRET_ACCESS_KEY: ${process.env.S3_SECRET_ACCESS_KEY ? "SET" : "NOT SET"}`);
+    console.error(`  S3_BUCKET_NAME: ${process.env.S3_BUCKET_NAME ? "SET" : "NOT SET"}`);
     throw new Error(`Missing required environment variable: ${name}`);
   }
   return value;
@@ -113,17 +114,21 @@ async function main(): Promise<void> {
   outputContents.forEach((item) => console.log(`  - ${item}`));
   console.log("");
 
-  const accountId = getRequiredEnv("R2_ACCOUNT_ID");
-  const accessKeyId = getRequiredEnv("R2_ACCESS_KEY_ID");
-  const secretAccessKey = getRequiredEnv("R2_SECRET_ACCESS_KEY");
-  const bucketName = getRequiredEnv("R2_BUCKET_NAME");
+  const accessKeyId = getRequiredEnv("S3_ACCESS_KEY_ID");
+  const secretAccessKey = getRequiredEnv("S3_SECRET_ACCESS_KEY");
+  const bucketName = getRequiredEnv("S3_BUCKET_NAME");
+  const endpoint = process.env.S3_ENDPOINT;
+  const region = process.env.S3_REGION || "auto";
+  const forcePathStyle = process.env.S3_FORCE_PATH_STYLE === "true";
 
   console.log(`Uploading to bucket: ${bucketName}`);
-  console.log(`R2 endpoint: https://${accountId}.r2.cloudflarestorage.com\n`);
+  console.log(`S3 endpoint: ${endpoint || "(AWS default)"}`);
+  console.log(`S3 region: ${region}\n`);
 
   const client = new S3Client({
-    region: "auto",
-    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+    region,
+    ...(endpoint ? { endpoint } : {}),
+    ...(forcePathStyle ? { forcePathStyle: true } : {}),
     credentials: {
       accessKeyId,
       secretAccessKey,

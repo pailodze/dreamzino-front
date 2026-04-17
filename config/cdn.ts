@@ -1,4 +1,4 @@
-export const CDN_BASE = "https://cnd-dreamzino.mybc.game";
+export const CDN_BASE = process.env.NEXT_PUBLIC_CDN_BASE || "https://cnd-dreamzino.mybc.game";
 
 export const DEFAULT_WIDTHS = [640, 750, 1080, 1200, 1920];
 

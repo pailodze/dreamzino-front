@@ -58,7 +58,6 @@ next-env.d.ts
 .wrangler/
 /scripts/translate.mjs
 .idea
-.github
 .vscode
 .mcp.json
 .cloude
