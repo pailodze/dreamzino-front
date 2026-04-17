@@ -23,7 +23,7 @@ parameters:
 resources:
   pipelines:
     - pipeline: IgamingFrontBuild
-      source: 'igaming-front-build'   # Must match the pipeline name in Azure DevOps
+      source: 'igaming-platform-frontend'   # Must match the pipeline name in Azure DevOps
       trigger:
         branches:
           include:
