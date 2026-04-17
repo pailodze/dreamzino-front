@@ -22,41 +22,60 @@ type Props = PropsWithChildren &
 const Dialog = (props: Props) => {
   const { close } = useDialog();
 
+  const {
+    id,
+    isOpen,
+    title: titleProp,
+    heading,
+    subtitle,
+    description,
+    shouldRenderHeader: shouldRenderHeaderProp,
+    shouldDisplayHeader,
+    headerOverlay: _headerOverlay,
+    bodyClassName,
+    className,
+    classNames,
+    placement,
+    onClose: onCloseProp,
+    children,
+    ...modalProps
+  } = props;
+
   const onClose = () => {
-    close(props.id);
-    props.onClose?.();
+    close(id);
+    onCloseProp?.();
   };
 
   const shouldRenderHeader =
-    props.shouldRenderHeader ?? props.shouldDisplayHeader ?? true;
-  const title = props.title ?? props.heading ?? "";
+    shouldRenderHeaderProp ?? shouldDisplayHeader ?? true;
+  const title = titleProp ?? heading ?? "";
 
   return (
     <Modal
-      {...props}
-      placement={props.placement ?? "center"}
+      {...modalProps}
+      placement={placement ?? "center"}
       classNames={{
-        ...(props.classNames as Record<string, string> | undefined),
+        ...(classNames as Record<string, string> | undefined),
         backdrop: twMerge(
           "backdrop-blur-[0px] bg-[rgba(0,0,0,0.5)]",
-          props?.classNames?.backdrop,
+          classNames?.backdrop,
         ),
         base: twMerge(
           "m-4 bg-[#151822] p-0 border-0",
-          props.className,
-          props?.classNames?.base,
+          className,
+          classNames?.base,
         ),
       }}
       hideCloseButton
-      isOpen={props.isOpen}
+      isOpen={isOpen}
       onClose={onClose}
     >
       <ModalContent>
         <ModalBody
           className={twMerge(
             "p-6 md:p-8 flex flex-col gap-5",
-            props.bodyClassName,
-            props?.classNames?.body,
+            bodyClassName,
+            classNames?.body,
           )}
         >
           {shouldRenderHeader && (
@@ -86,19 +105,19 @@ const Dialog = (props: Props) => {
                   </svg>
                 </button>
               </div>
-              {props.subtitle && (
+              {subtitle && (
                 <p className="font-montserrat font-semibold text-[12.8px] text-secondary">
-                  {props.subtitle}
+                  {subtitle}
                 </p>
               )}
-              {props.description && (
+              {description && (
                 <p className="font-montserrat text-[14px] text-secondary">
-                  {props.description}
+                  {description}
                 </p>
               )}
             </div>
           )}
-          {props.children}
+          {children}
         </ModalBody>
       </ModalContent>
     </Modal>

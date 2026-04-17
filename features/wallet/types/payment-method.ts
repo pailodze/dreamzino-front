@@ -1,7 +1,8 @@
 import type { MethodType } from "./flow";
+import type { PaymentMethodId } from "./payment-method-id";
 
 export interface PaymentMethod {
-  id: string;
+  id: PaymentMethodId;
   type: MethodType;
   label: string;
   iconUrl: string;

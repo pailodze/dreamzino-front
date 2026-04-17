@@ -5,11 +5,12 @@ import { useDialog } from "@/features/dialogs/hooks/use-dialog";
 import useWalletStore from "../stores/wallet";
 import { MOCK_PAYMENT_METHODS } from "../mocks/payment-methods";
 import type { WalletTab } from "../types/flow";
+import type { PaymentMethodId } from "../types/payment-method-id";
 
 interface Params {
   id: string;
   initialTab?: WalletTab;
-  initialMethodId?: string;
+  initialMethodId?: PaymentMethodId;
 }
 
 export function useWalletShell({ id, initialTab, initialMethodId }: Params) {

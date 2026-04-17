@@ -11,10 +11,11 @@ import WalletTabBar from "./common/WalletTabBar";
 import WalletStepContent from "./common/WalletStepContent";
 import UnverifiedScreen from "./common/UnverifiedScreen";
 import type { WalletTab } from "../types/flow";
+import type { PaymentMethodId } from "../types/payment-method-id";
 
 interface Props extends IDialogProps {
   initialTab?: WalletTab;
-  initialMethodId?: string;
+  initialMethodId?: PaymentMethodId;
 }
 
 const WalletDrawer: FC<Props> = (props) => {

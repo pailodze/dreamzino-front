@@ -1,24 +1,40 @@
 "use client";
 
 import { FC } from "react";
+import { twMerge } from "tailwind-merge";
 
 interface Props {
   value: string;
-  onChange: (v: string) => void;
+  onChange: (value: string) => void;
   symbol?: string;
   placeholder?: string;
+  className?: string;
 }
 
-const AmountInput: FC<Props> = ({ value, onChange, symbol = "$", placeholder = "0.00" }) => (
-  <div className="relative">
-    <span className="absolute left-4 top-1/2 -translate-y-1/2 font-montserrat font-semibold text-[14px] text-secondary">{symbol}</span>
+const AmountInput: FC<Props> = ({
+  value,
+  onChange,
+  symbol = "$",
+  placeholder = "0",
+  className,
+}) => (
+  <div
+    className={twMerge(
+      "flex items-center w-full h-[52px] rounded-[12px] bg-card px-4 py-2 gap-1",
+      "border border-secondary-stroke md:border-0",
+      className,
+    )}
+  >
+    <span className="font-alexandria font-semibold text-[18px] leading-[27px] text-white">
+      {symbol}
+    </span>
     <input
-      type="number"
+      type="text"
       inputMode="decimal"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e) => onChange(e.target.value.replace(/[^\d.]/g, ""))}
       placeholder={placeholder}
-      className="w-full pl-8 pr-4 py-3 rounded-lg bg-card-light border border-secondary-stroke text-white font-montserrat font-semibold text-[14px] placeholder:text-secondary-divider focus:border-primary/60 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+      className="flex-1 min-w-0 bg-transparent outline-none border-0 font-alexandria font-semibold text-[18px] leading-[27px] text-white placeholder:text-secondary-divider [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
     />
   </div>
 );

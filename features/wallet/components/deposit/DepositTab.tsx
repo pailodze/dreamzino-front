@@ -3,12 +3,12 @@
 import { FC } from "react";
 import useWalletStore from "../../stores/wallet";
 import { getMethodsForTab } from "../../mocks/payment-methods";
-import { MOCK_PAYMENT_METHODS } from "../../mocks/payment-methods";
+import { PaymentMethodId } from "../../types/payment-method-id";
 import MethodList from "../common/MethodList";
 import DepositCrypto from "./DepositCrypto";
 import DepositCard from "./DepositCard";
 import DepositEWallet from "./DepositEWallet";
-import DepositBankTransfer from "./DepositBankTransfer";
+import DepositHutch from "./DepositHutch";
 
 const DepositTab: FC = () => {
   const { step, selectedMethodId, realBalanceUsd, selectMethod } = useWalletStore();
@@ -24,18 +24,19 @@ const DepositTab: FC = () => {
     );
   }
 
-  const method = MOCK_PAYMENT_METHODS.find((m) => m.id === selectedMethodId);
-  if (!method) return null;
-
-  switch (method.type) {
-    case "crypto":
-      return <DepositCrypto />;
-    case "card":
+  switch (selectedMethodId) {
+    case PaymentMethodId.Visa:
+    case PaymentMethodId.Mastercard:
+    case PaymentMethodId.Amex:
       return <DepositCard />;
-    case "ewallet":
+    case PaymentMethodId.Crypto:
+      return <DepositCrypto />;
+    case PaymentMethodId.ApplePay:
+    case PaymentMethodId.GooglePay:
+    case PaymentMethodId.EloPay:
       return <DepositEWallet />;
-    case "bank":
-      return <DepositBankTransfer />;
+    case PaymentMethodId.OpenBanking:
+      return <DepositHutch />;
     default:
       return null;
   }

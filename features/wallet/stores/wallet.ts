@@ -1,13 +1,14 @@
 import { create } from "zustand";
 import type { WalletTab, FlowStep, FormField, CardDraft, BillingDraft } from "../types/flow";
 import { EMPTY_CARD_DRAFT, EMPTY_BILLING_DRAFT } from "../types/flow";
+import type { PaymentMethodId } from "../types/payment-method-id";
 
 interface WalletState {
   isOpen: boolean;
   activeTab: WalletTab;
   step: FlowStep;
 
-  selectedMethodId: string | null;
+  selectedMethodId: PaymentMethodId | null;
   selectedCryptoSlug: string | null;
   selectedNetworkId: string | null;
   selectedSavedCardId: string | null;
@@ -25,10 +26,10 @@ interface WalletState {
   lastTxnRef: string | null;
   lastError: string | null;
 
-  open: (opts?: { tab?: WalletTab; methodId?: string }) => void;
+  open: (opts?: { tab?: WalletTab; methodId?: PaymentMethodId }) => void;
   close: () => void;
   setTab: (tab: WalletTab) => void;
-  selectMethod: (id: string) => void;
+  selectMethod: (id: PaymentMethodId) => void;
   selectCrypto: (slug: string) => void;
   selectNetwork: (id: string) => void;
   selectSavedCard: (id: string) => void;

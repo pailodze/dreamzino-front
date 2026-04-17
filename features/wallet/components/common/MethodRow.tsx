@@ -2,11 +2,12 @@
 
 import { CSSProperties, FC } from "react";
 import type { PaymentMethod } from "../../types/payment-method";
+import type { PaymentMethodId } from "../../types/payment-method-id";
 import { BrandLogo } from "./BrandLogos";
 
 interface Props {
   method: PaymentMethod;
-  onClick: (id: string) => void;
+  onClick: (id: PaymentMethodId) => void;
 }
 
 const METHOD_BORDER_GRADIENTS: Record<string, string> = {

@@ -13,7 +13,6 @@ interface Props {
 }
 
 const SubmitButton: FC<Props> = ({ label, onClick, isLoading, isDisabled }) => (
-  <div className="px-4">
     <Button
       variant={ButtonVariantEnum.Primary}
       size={ButtonSizeEnum.Lg}
@@ -24,7 +23,6 @@ const SubmitButton: FC<Props> = ({ label, onClick, isLoading, isDisabled }) => (
     >
       {label}
     </Button>
-  </div>
 );
 
 export default SubmitButton;

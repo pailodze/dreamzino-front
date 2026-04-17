@@ -2,6 +2,7 @@
 
 import { FC, useState } from "react";
 import type { PaymentMethod } from "../../types/payment-method";
+import type { PaymentMethodId } from "../../types/payment-method-id";
 import MethodRow from "./MethodRow";
 import BalanceLabel from "./BalanceLabel";
 import Button from "@/components/ui/button/Button";
@@ -12,7 +13,7 @@ interface Props {
   methods: PaymentMethod[];
   balanceUsd: number;
   title: string;
-  onSelectMethod: (id: string) => void;
+  onSelectMethod: (id: PaymentMethodId) => void;
   initialVisibleCount?: number;
 }
  
@@ -37,7 +38,7 @@ const MethodList: FC<Props> = ({ methods, balanceUsd, title, onSelectMethod, ini
           variant={ButtonVariantEnum.Ghost}
           size={ButtonSizeEnum.Large}
           onClick={() => setShowAll(true)}
-          className="self-center py-3 px-12 h-[45px] mt-10 rounded-full font-montserrat font-semibold text-[14px] leading-[21px] text-secondary transition-colors"
+          className="w-full md:w-auto self-center py-3 px-12 h-[45px] mt-10 rounded-full font-montserrat font-semibold text-[14px] leading-[21px] text-secondary transition-colors"
         >
           View All
         </Button>
