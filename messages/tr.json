@@ -972,7 +972,15 @@
       "title": "Missions",
       "viewAll": "View All",
       "reward": "Reward:",
-      "more": "More"
+      "more": "More",
+      "totalReward": "Total reward:",
+      "completed": "Completed",
+      "filters": {
+        "overview": "Overview",
+        "available": "Available",
+        "locked": "Locked",
+        "completed": "Completed"
+      }
     },
     "info": {
       "title": "How It Works"
@@ -985,7 +993,9 @@
       "play": "Play"
     },
     "wheel": {
-      "comingSoon": "Wheel coming soon"
-    }
+      "emptyTitle": "No available wheels",
+      "emptyDescription": "You don't have any wheels available to spin right now! Check back soon or visit our Promotions page to find new ways to win."
+    },
+    "hotPromo": "Hot Promo"
   }
 }

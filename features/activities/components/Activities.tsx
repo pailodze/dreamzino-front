@@ -1,7 +1,6 @@
 "use client";
 
 import { FC, useState } from "react";
-import { useTranslations } from "next-intl";
 import type { IStoreItem } from "@/types/store-item";
 import type { IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
@@ -13,6 +12,9 @@ import HeroBanner from "./HeroBanner";
 import StoreSection from "./StoreSection";
 import StoreGrid from "./StoreGrid";
 import MissionsSection from "./MissionsSection";
+import MissionsGrid from "./MissionsGrid";
+import WheelEmptyState from "./WheelEmptyState";
+import HotPromoSection from "./HotPromoSection";
 import InfoSection from "./InfoSection";
 import ActivitiesFaq from "./ActivitiesFaq";
 
@@ -31,7 +33,6 @@ const Activities: FC<Props> = ({
   infoCards,
   faqItems,
 }) => {
-  const t = useTranslations("activities.wheel");
   const [activeTab, setActiveTab] = useState<ActivitiesTab>("activities");
 
   return (
@@ -64,15 +65,21 @@ const Activities: FC<Props> = ({
         )}
 
         {activeTab === "missions" && (
-          <MissionsSection missions={missions} />
+          <>
+            <HeroBanner />
+            <MissionsGrid missions={missions} />
+            <InfoSection cards={infoCards} />
+            <ActivitiesFaq items={faqItems} />
+          </>
         )}
 
         {activeTab === "wheel" && (
-          <div className="flex min-h-[200px] items-center justify-center rounded-[22px] bg-card">
-            <span className="font-alexandria text-[18px] font-semibold text-text-secondary">
-              {t("comingSoon")}
-            </span>
-          </div>
+          <>
+            <WheelEmptyState />
+            <HotPromoSection />
+            <InfoSection cards={infoCards} />
+            <ActivitiesFaq items={faqItems} />
+          </>
         )}
       </div>
     </div>
