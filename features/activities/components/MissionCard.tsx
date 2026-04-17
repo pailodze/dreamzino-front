@@ -33,7 +33,7 @@ const MissionCard: FC<Props> = ({ mission, onMore }) => {
     mission.rewardLabel === "totalReward" ? t("totalReward") : t("reward");
 
   return (
-    <div className="relative h-[153px] w-full flex-shrink-0 overflow-hidden rounded-2xl bg-white md:h-[180px] md:w-[409px] md:rounded-[22px]">
+    <div className="relative h-[153px] w-full flex-shrink-0 overflow-hidden rounded-2xl bg-white md:h-[180px] md:rounded-[22px]">
       {/* Background image */}
       <Image src={mission.bgImage} alt="" fill className="object-cover" />
 

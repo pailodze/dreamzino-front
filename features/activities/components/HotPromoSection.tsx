@@ -41,7 +41,7 @@ const HotPromoSection: FC = () => {
   const t = useTranslations("activities");
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-[14px] md:gap-[18px]">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -63,7 +63,7 @@ const HotPromoSection: FC = () => {
       </div>
 
       {/* Cards row */}
-      <div className="flex flex-col gap-4 md:flex-row md:gap-[22px] md:overflow-x-auto">
+      <div className="flex flex-col gap-4 md:flex-row md:gap-[22px]">
         {MOCK_PROMOS.map((promo) => (
           <HotPromoCard key={promo.id} promo={promo} />
         ))}

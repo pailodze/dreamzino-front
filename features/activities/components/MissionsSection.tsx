@@ -15,7 +15,7 @@ const MissionsSection: FC<Props> = ({ missions }) => {
   const t = useTranslations("activities.missions");
 
   return (
-    <div className="flex flex-col gap-[14px] md:gap-4">
+    <div className="flex flex-col gap-[14px] md:gap-[18px]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <CrownIcon size={18} className="md:hidden" />
@@ -34,7 +34,9 @@ const MissionsSection: FC<Props> = ({ missions }) => {
       </div>
       <div className="flex flex-col gap-4 md:flex-row md:gap-[22px] md:overflow-x-auto">
         {missions.map((mission) => (
-          <MissionCard key={mission.id} mission={mission} />
+          <div key={mission.id} className="md:w-[409px] md:flex-shrink-0">
+            <MissionCard mission={mission} />
+          </div>
         ))}
       </div>
     </div>

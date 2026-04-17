@@ -980,7 +980,9 @@
         "available": "Available",
         "locked": "Locked",
         "completed": "Completed"
-      }
+      },
+      "emptyTitle": "No available missions",
+      "emptyDescription": "You don't have any missions available right now! Check back soon or visit our Promotions page to find new ways to earn rewards."
     },
     "info": {
       "title": "How It Works"

@@ -14,7 +14,7 @@ const HeroBanner: FC = () => {
     <HeroCard
       title={t("title")}
       className="!h-[167px] md:!h-[170px] !rounded-[22px] !bg-gradient-to-r !from-[#1a1040] !via-[#2d1b69] !to-[#4666FF]"
-      align="center"
+      align="left"
       footer={
         <Button
           variant={ButtonVariantEnum.Primary}

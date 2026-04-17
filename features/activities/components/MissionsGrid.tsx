@@ -19,7 +19,7 @@ const MissionsGrid: FC<Props> = ({ missions, onMore }) => {
   }, [missions, activeCategory]);
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-4 md:gap-7">
       <MissionCategoryFilter
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}

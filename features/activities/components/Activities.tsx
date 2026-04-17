@@ -13,6 +13,7 @@ import StoreSection from "./StoreSection";
 import StoreGrid from "./StoreGrid";
 import MissionsSection from "./MissionsSection";
 import MissionsGrid from "./MissionsGrid";
+import MissionsEmptyState from "./MissionsEmptyState";
 import WheelEmptyState from "./WheelEmptyState";
 import HotPromoSection from "./HotPromoSection";
 import InfoSection from "./InfoSection";
@@ -36,15 +37,18 @@ const Activities: FC<Props> = ({
   const [activeTab, setActiveTab] = useState<ActivitiesTab>("activities");
 
   return (
-    <div className="flex w-full flex-col gap-[26px] pb-12 pt-3 md:gap-9 md:p-[18px] md:pt-[18px]">
-      {/* Top: header + tabs */}
+    <div className="flex w-full flex-col pb-12 pt-3 md:p-[18px] md:pt-[18px]">
+      {/* Top: header + tabs — 12px mobile, 18px desktop */}
       <div className="flex flex-col gap-3 md:gap-[18px]">
         <RewardsClubHeader balance={balance} />
         <ActivitiesTabs activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
-      {/* Content sections */}
-      <div className="flex flex-col gap-[38px] px-3 md:gap-9 md:px-0">
+      {/* Spacer between top and content — 26px mobile, 28px desktop */}
+      <div className="h-[26px] md:h-7" />
+
+      {/* Content sections — 28px desktop between sections, 38px mobile */}
+      <div className="flex flex-col gap-[38px] px-3 md:gap-7 md:px-0">
         {activeTab === "activities" && (
           <>
             <HeroBanner />
@@ -67,7 +71,11 @@ const Activities: FC<Props> = ({
         {activeTab === "missions" && (
           <>
             <HeroBanner />
-            <MissionsGrid missions={missions} />
+            {missions.length > 0 ? (
+              <MissionsGrid missions={missions} />
+            ) : (
+              <MissionsEmptyState />
+            )}
             <InfoSection cards={infoCards} />
             <ActivitiesFaq items={faqItems} />
           </>

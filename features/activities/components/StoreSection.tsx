@@ -15,7 +15,7 @@ const StoreSection: FC<Props> = ({ items }) => {
   const t = useTranslations("activities.store");
 
   return (
-    <div className="flex flex-col gap-[14px] md:gap-4">
+    <div className="flex flex-col gap-[14px] md:gap-[18px]">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <CrownIcon size={18} className="md:hidden" />

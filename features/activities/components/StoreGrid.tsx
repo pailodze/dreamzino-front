@@ -27,7 +27,7 @@ const StoreGrid: FC<Props> = ({ items }) => {
   }, [items, activeCategory]);
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-4 md:gap-7">
       <StoreCategoryFilter
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
