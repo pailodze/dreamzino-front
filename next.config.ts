@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_FINGERPRINT_KEY: process.env.NEXT_PUBLIC_FINGERPRINT_KEY,
     NEXT_PUBLIC_IS_STAGING: process.env.NEXT_PUBLIC_IS_STAGING,
     NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID,
+    NEXT_PUBLIC_CDN_BASE: process.env.NEXT_PUBLIC_CDN_BASE,
     WAF_BYPASS_SECRET: process.env.WAF_BYPASS_SECRET,
   },
   async headers() {

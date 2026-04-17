@@ -13,14 +13,17 @@ function getRequiredEnv(name: string): string {
 }
 
 async function main() {
-  const accountId = getRequiredEnv("R2_ACCOUNT_ID");
-  const accessKeyId = getRequiredEnv("R2_ACCESS_KEY_ID");
-  const secretAccessKey = getRequiredEnv("R2_SECRET_ACCESS_KEY");
-  const bucketName = process.env.R2_BUCKET_NAME || "mybc-game";
+  const accessKeyId = getRequiredEnv("S3_ACCESS_KEY_ID");
+  const secretAccessKey = getRequiredEnv("S3_SECRET_ACCESS_KEY");
+  const bucketName = process.env.S3_BUCKET_NAME || "mybc-game";
+  const endpoint = process.env.S3_ENDPOINT;
+  const region = process.env.S3_REGION || "auto";
+  const forcePathStyle = process.env.S3_FORCE_PATH_STYLE === "true";
 
   const s3 = new S3Client({
-    region: "auto",
-    endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+    region,
+    ...(endpoint ? { endpoint } : {}),
+    ...(forcePathStyle ? { forcePathStyle: true } : {}),
     credentials: { accessKeyId, secretAccessKey },
   });
 
