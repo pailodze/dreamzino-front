@@ -36,7 +36,7 @@ const GamificationWidget: FC = async () => {
           sizes="100vw"
           className="object-cover pointer-events-none -z-10"
         />
-        <div className="grid grid-cols-2 md:flex md:flex-row gap-3 md:gap-[18px]">
+        <div className="grid grid-cols-2 md:flex md:flex-row md:h-[138px] gap-[12px] md:gap-[18px] w-full">
           {items.map((item) => (
             <GamificationCard key={item.id} item={item} />
           ))}
