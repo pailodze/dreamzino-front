@@ -3,7 +3,7 @@
 import { FC } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import type { IMission } from "@/types/mission";
+import { MissionStatusEnum, type IMission } from "@/types/mission";
 import Button from "@/components/ui/button/Button";
 import CardGradientOverlay from "./CardGradientOverlay";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
@@ -16,7 +16,7 @@ interface Props {
 
 const MissionCard: FC<Props> = ({ mission, onMore }) => {
   const t = useTranslations("activities.missions");
-  const isCompleted = mission.status === "completed";
+  const isCompleted = mission.status === MissionStatusEnum.Completed;
   const hasFractionalProgress =
     mission.progressCurrent != null && mission.progressTotal != null;
   const hasPercentProgress = typeof mission.progress === "number";

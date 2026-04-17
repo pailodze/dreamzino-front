@@ -1,5 +1,5 @@
 import type { IStoreItem } from "@/types/store-item";
-import type { IMission } from "@/types/mission";
+import { MissionStatusEnum, type IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
 import type { IFaqItem } from "@/types/faq-item";
 
@@ -150,7 +150,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-1-5d49fe.png",
     objectImage: "/images/activities/mission-obj-1-34e038.png",
     objectPosition: { x: 254, y: 25, width: 186, height: 156 },
-    status: "available",
+    status: MissionStatusEnum.Available,
   },
   {
     id: "2",
@@ -159,7 +159,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-2-31b911.png",
     objectImage: "/images/activities/mission-obj-2.png",
     objectPosition: { x: 266, y: 0, width: 153, height: 191 },
-    status: "available",
+    status: MissionStatusEnum.Available,
   },
   {
     id: "3",
@@ -168,7 +168,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-3-1b6384.png",
     objectImage: "/images/activities/mission-obj-3-6c9b03.png",
     objectPosition: { x: 249, y: 22, width: 194, height: 158 },
-    status: "available",
+    status: MissionStatusEnum.Available,
     progress: 25,
   },
   {
@@ -179,7 +179,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-1-5d49fe.png",
     objectImage: "/images/activities/mission-obj-1-34e038.png",
     objectPosition: { x: 254, y: 25, width: 186, height: 156 },
-    status: "available",
+    status: MissionStatusEnum.Available,
     progressCurrent: 1,
     progressTotal: 3,
   },
@@ -191,7 +191,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-2-31b911.png",
     objectImage: "/images/activities/mission-obj-2.png",
     objectPosition: { x: 266, y: 0, width: 153, height: 191 },
-    status: "locked",
+    status: MissionStatusEnum.Locked,
   },
   {
     id: "6",
@@ -200,7 +200,7 @@ const MOCK_MISSIONS: IMission[] = [
     bgImage: "/images/activities/mission-bg-3-1b6384.png",
     objectImage: "/images/activities/mission-obj-3-6c9b03.png",
     objectPosition: { x: 249, y: 22, width: 194, height: 158 },
-    status: "completed",
+    status: MissionStatusEnum.Completed,
     completedDate: "20.10.2026",
   },
 ];

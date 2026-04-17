@@ -7,7 +7,7 @@ import type { IStoreItem } from "@/types/store-item";
 import type { IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
 import type { IFaqItem } from "@/types/faq-item";
-import type { ActivitiesTab } from "@/types/activities-tab";
+import { ActivitiesTabEnum, type ActivitiesTab } from "@/types/activities-tab";
 import EmptyStateCard from "@/components/ui/empty-state-card/EmptyStateCard";
 import RewardsClubHeader from "./RewardsClubHeader";
 import ActivitiesTabs from "./ActivitiesTabs";
@@ -21,10 +21,10 @@ import InfoSection from "./InfoSection";
 import ActivitiesFaq from "./ActivitiesFaq";
 
 const TAB_ROUTES: Record<ActivitiesTab, string> = {
-  activities: "/activities",
-  store: "/activities/store",
-  missions: "/activities/missions",
-  wheel: "/activities/wheel",
+  [ActivitiesTabEnum.Activities]: "/activities",
+  [ActivitiesTabEnum.Store]: "/activities/store",
+  [ActivitiesTabEnum.Missions]: "/activities/missions",
+  [ActivitiesTabEnum.Wheel]: "/activities/wheel",
 };
 
 interface Props {
@@ -42,7 +42,7 @@ const Activities: FC<Props> = ({
   missions,
   infoCards,
   faqItems,
-  defaultTab = "activities",
+  defaultTab = ActivitiesTabEnum.Activities,
 }) => {
   const t = useTranslations("activities");
   const router = useRouter();
@@ -62,7 +62,7 @@ const Activities: FC<Props> = ({
       <div className="h-[26px] md:h-7" />
 
       <div className="flex flex-col gap-[38px] px-3 md:gap-7 md:px-0">
-        {activeTab === "activities" && (
+        {activeTab === ActivitiesTabEnum.Activities && (
           <>
             <HeroBanner />
             <StoreSection items={storeItems} />
@@ -72,7 +72,7 @@ const Activities: FC<Props> = ({
           </>
         )}
 
-        {activeTab === "store" && (
+        {activeTab === ActivitiesTabEnum.Store && (
           <>
             <HeroBanner />
             <StoreGrid items={storeItems} />
@@ -81,7 +81,7 @@ const Activities: FC<Props> = ({
           </>
         )}
 
-        {activeTab === "missions" && (
+        {activeTab === ActivitiesTabEnum.Missions && (
           <>
             <HeroBanner />
             {missions.length > 0 ? (
@@ -97,7 +97,7 @@ const Activities: FC<Props> = ({
           </>
         )}
 
-        {activeTab === "wheel" && (
+        {activeTab === ActivitiesTabEnum.Wheel && (
           <>
             <EmptyStateCard
               title={t("wheel.emptyTitle")}

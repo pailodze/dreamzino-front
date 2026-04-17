@@ -1,5 +1,6 @@
 import Activities from "@/features/activities/components/Activities";
 import { activitiesService } from "@/lib/services/activities";
+import { ActivitiesTabEnum } from "@/types/activities-tab";
 
 export default async function StoreTabPage() {
   const [storeItems, missions, infoCards, faqItems, balance] =
@@ -18,7 +19,7 @@ export default async function StoreTabPage() {
       missions={missions}
       infoCards={infoCards}
       faqItems={faqItems}
-      defaultTab="store"
+      defaultTab={ActivitiesTabEnum.Store}
     />
   );
 }

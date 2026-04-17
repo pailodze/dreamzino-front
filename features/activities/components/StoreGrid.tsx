@@ -2,7 +2,7 @@
 
 import { FC, useMemo, useState } from "react";
 import type { IStoreItem } from "@/types/store-item";
-import type { StoreCategory } from "@/types/store-category";
+import { StoreCategoryEnum, type StoreCategory } from "@/types/store-category";
 import StoreCategoryFilter from "./StoreCategoryFilter";
 import StoreCard from "./StoreCard";
 
@@ -11,14 +11,14 @@ interface Props {
 }
 
 const CATEGORY_TYPE_MAP: Record<StoreCategory, IStoreItem["type"][] | null> = {
-  all: null,
-  cashspins: ["cashspins"],
-  freespins: ["freespins"],
-  money: ["bonus", "cash"],
+  [StoreCategoryEnum.All]: null,
+  [StoreCategoryEnum.Cashspins]: ["cashspins"],
+  [StoreCategoryEnum.Freespins]: ["freespins"],
+  [StoreCategoryEnum.Money]: ["bonus", "cash"],
 };
 
 const StoreGrid: FC<Props> = ({ items }) => {
-  const [activeCategory, setActiveCategory] = useState<StoreCategory>("all");
+  const [activeCategory, setActiveCategory] = useState<StoreCategory>(StoreCategoryEnum.All);
 
   const filteredItems = useMemo(() => {
     const types = CATEGORY_TYPE_MAP[activeCategory];

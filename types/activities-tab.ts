@@ -1,1 +1,2 @@
-export type ActivitiesTab = "activities" | "store" | "wheel" | "missions";
+export { ActivitiesTabEnum } from "./enums/activities-tab";
+export type ActivitiesTab = `${import("./enums/activities-tab").ActivitiesTabEnum}`;

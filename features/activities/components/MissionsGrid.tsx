@@ -1,7 +1,7 @@
 "use client";
 
 import { FC, useMemo, useState } from "react";
-import type { IMission, MissionCategory } from "@/types/mission";
+import { MissionCategoryEnum, type IMission, type MissionCategory } from "@/types/mission";
 import MissionCategoryFilter from "./MissionCategoryFilter";
 import MissionCard from "./MissionCard";
 
@@ -11,10 +11,10 @@ interface Props {
 }
 
 const MissionsGrid: FC<Props> = ({ missions, onMore }) => {
-  const [activeCategory, setActiveCategory] = useState<MissionCategory>("overview");
+  const [activeCategory, setActiveCategory] = useState<MissionCategory>(MissionCategoryEnum.Overview);
 
   const filteredMissions = useMemo(() => {
-    if (activeCategory === "overview") return missions;
+    if (activeCategory === MissionCategoryEnum.Overview) return missions;
     return missions.filter((m) => m.status === activeCategory);
   }, [missions, activeCategory]);
 

@@ -1,6 +1,7 @@
-export type MissionStatus = "available" | "locked" | "completed";
-
-export type MissionCategory = "overview" | "available" | "locked" | "completed";
+export { MissionStatusEnum } from "./enums/mission-status";
+export { MissionCategoryEnum } from "./enums/mission-category";
+export type MissionStatus = `${import("./enums/mission-status").MissionStatusEnum}`;
+export type MissionCategory = `${import("./enums/mission-category").MissionCategoryEnum}`;
 
 export interface IMission {
   id: string;

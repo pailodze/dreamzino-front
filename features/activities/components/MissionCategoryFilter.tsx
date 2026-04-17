@@ -3,7 +3,7 @@
 import { FC, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import ScrollablePillTabs, { type PillTab } from "@/components/ui/scrollable-pill-tabs/ScrollablePillTabs";
-import type { MissionCategory } from "@/types/mission";
+import { MissionCategoryEnum, type MissionCategory } from "@/types/mission";
 
 interface Props {
   activeCategory: MissionCategory;
@@ -11,10 +11,10 @@ interface Props {
 }
 
 const CATEGORIES: { key: MissionCategory; labelKey: string }[] = [
-  { key: "overview", labelKey: "filters.overview" },
-  { key: "available", labelKey: "filters.available" },
-  { key: "locked", labelKey: "filters.locked" },
-  { key: "completed", labelKey: "filters.completed" },
+  { key: MissionCategoryEnum.Overview, labelKey: "filters.overview" },
+  { key: MissionCategoryEnum.Available, labelKey: "filters.available" },
+  { key: MissionCategoryEnum.Locked, labelKey: "filters.locked" },
+  { key: MissionCategoryEnum.Completed, labelKey: "filters.completed" },
 ];
 
 const MissionCategoryFilter: FC<Props> = ({ activeCategory, onCategoryChange }) => {
