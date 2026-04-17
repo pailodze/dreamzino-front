@@ -1,6 +1,7 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { IStoreItem } from "@/types/store-item";
 import type { IMission } from "@/types/mission";
@@ -19,12 +20,20 @@ import HotPromoSection from "./HotPromoSection";
 import InfoSection from "./InfoSection";
 import ActivitiesFaq from "./ActivitiesFaq";
 
+const TAB_ROUTES: Record<ActivitiesTab, string> = {
+  activities: "/activities",
+  store: "/activities/store",
+  missions: "/activities/missions",
+  wheel: "/activities/wheel",
+};
+
 interface Props {
   balance: number;
   storeItems: IStoreItem[];
   missions: IMission[];
   infoCards: IInfoCard[];
   faqItems: IFaqItem[];
+  defaultTab?: ActivitiesTab;
 }
 
 const Activities: FC<Props> = ({
@@ -33,15 +42,21 @@ const Activities: FC<Props> = ({
   missions,
   infoCards,
   faqItems,
+  defaultTab = "activities",
 }) => {
   const t = useTranslations("activities");
-  const [activeTab, setActiveTab] = useState<ActivitiesTab>("activities");
+  const router = useRouter();
+  const activeTab = defaultTab;
+
+  const handleTabChange = (tab: ActivitiesTab) => {
+    router.push(TAB_ROUTES[tab]);
+  };
 
   return (
     <div className="flex w-full flex-col pb-12 pt-3 md:p-[18px] md:pt-[18px]">
       <div className="flex flex-col gap-3 md:gap-[18px]">
         <RewardsClubHeader balance={balance} />
-        <ActivitiesTabs activeTab={activeTab} onTabChange={setActiveTab} />
+        <ActivitiesTabs activeTab={activeTab} onTabChange={handleTabChange} />
       </div>
 
       <div className="h-[26px] md:h-7" />
