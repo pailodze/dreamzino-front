@@ -7,6 +7,7 @@ import BigWinsTicker from "@/features/home/components/big-wins-ticker";
 import PromoCardsRow from "@/features/home/components/promo-cards-row";
 import TopMatches from "@/features/home/components/top-matches";
 import TournamentsSection from "@/features/home/components/tournaments-section";
+import GamificationWidget from "@/features/gamification/components/gamification-widget";
 import {
   FireIcon,
   SoccerIcon,
@@ -86,6 +87,7 @@ const LandingPage: FC<{
               categoryImageUrl="/icons/categories/hot.png"
             />
           )}
+          <GamificationWidget />
           {allowedSlugs.has("slots") && (
             <GameCategorySlider
               categoryName="newSlots"
