@@ -47,13 +47,6 @@ const GamePage: NextPage<IParams<{ slug: string }>> = async (props) => {
           />
         </div>
         <div className="flex-col gap-8 hidden px-4 md:px-0 md:flex">
-          <GameSlider
-            queryParams={{
-              gameCategorySlug: "hot-games",
-            }}
-            shouldDisplayViewAllButton={false}
-            title={"Recommended Games"}
-          />
           <GameCategorySlider
             categoryName="Hot Games"
             categorySlug="hot-games"
