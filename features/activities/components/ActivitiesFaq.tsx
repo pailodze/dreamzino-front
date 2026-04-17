@@ -27,6 +27,7 @@ const ActivitiesFaq: FC<Props> = ({ items }) => {
             <button
               key={item.id}
               type="button"
+              aria-expanded={isOpen}
               onClick={() => setOpenId(isOpen ? null : item.id)}
               className="flex w-full flex-col rounded-xl bg-card p-3 text-left transition-colors md:p-4"
             >
