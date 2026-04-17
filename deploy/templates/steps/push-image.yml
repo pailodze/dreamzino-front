@@ -1,0 +1,23 @@
+parameters:
+  - name: containerTag
+    type: string
+  - name: sourceBranch
+    type: string
+
+steps:
+  - bash: |
+      if [ "${{ parameters.sourceBranch }}" == "main" ]; then
+        PREFIX=""
+      else
+        PREFIX="staging-"
+      fi
+
+      echo "Pushing image — prefix: '${PREFIX}' | tag: ${{ parameters.containerTag }}"
+
+      docker push "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:${{ parameters.containerTag }}" &
+      docker push "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:latest" &
+
+      wait
+      echo "Image pushed successfully."
+    displayName: 'Push frontend image to ECR'
+    workingDirectory: $(Build.SourcesDirectory)

@@ -1,0 +1,38 @@
+name: $(majorVersion).$(minorVersion).$(Build.BuildId).$(branchSuffix)
+
+trigger:
+  branches:
+    include:
+      - main
+      - dev
+
+pr: none
+
+variables:
+  - group: ContinuousIntegration
+  - group: FrontendCI
+  - name: majorVersion
+    value: '1'
+  - name: minorVersion
+    value: '0'
+  - name: AWS.AccessKeyID
+    value: $(CONTINOUS_INTEGRATION_AWS_ACCESS_KEY_ID)
+  - name: AWS.SecretAccessKey
+    value: $(CONTINUOUS_INTEGRATION_AWS_ACCESS_KEY_SECRET)
+  - name: AWS.ECR.Address
+    value: $(CONTINUOUS_INTEGRATION_AWS_ECR_ADDRESS)
+  - name: AWS.ECR.Region
+    value: $(CONTINUOUS_INTEGRATION_AWS_ECR_REGION)
+  - name: containerTag
+    value: $(majorVersion).$(minorVersion).$(Build.BuildId)
+  - name: branchSuffix
+    ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+      value: 'production'
+    ${{ else }}:
+      value: 'staging'
+
+stages:
+  - template: templates/build-stage.yml
+    parameters:
+      containerTag: $(containerTag)
+      sourceBranch: $(Build.SourceBranchName)

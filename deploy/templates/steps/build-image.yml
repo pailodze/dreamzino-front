@@ -1,0 +1,53 @@
+parameters:
+  - name: containerTag
+    type: string
+  - name: sourceBranch
+    type: string
+
+steps:
+  - bash: |
+      docker image prune -af --filter "until=24h" || true
+      docker builder prune -af --filter "until=24h" || true
+    displayName: 'Prune old Docker images'
+
+  - bash: |
+      if [ "${{ parameters.sourceBranch }}" == "main" ]; then
+        PREFIX=""
+        IS_STAGING="false"
+        API_ROOT="$(PRODUCTION_NEXT_PUBLIC_API_ROOT)"
+        WEBSOCKET_URL="$(PRODUCTION_NEXT_PUBLIC_WEBSOCKET_URL)"
+      else
+        PREFIX="staging-"
+        IS_STAGING="true"
+        API_ROOT="$(STAGING_NEXT_PUBLIC_API_ROOT)"
+        WEBSOCKET_URL="$(STAGING_NEXT_PUBLIC_WEBSOCKET_URL)"
+      fi
+
+      echo "Building image — prefix: '${PREFIX}' | tag: ${{ parameters.containerTag }}"
+
+      DOCKER_BUILDKIT=1 docker build --no-cache \
+        --build-arg NEXT_PUBLIC_API_ROOT="${API_ROOT}" \
+        --build-arg NEXT_PUBLIC_API_URL="${API_ROOT}" \
+        --build-arg NEXT_PUBLIC_WEBSOCKET_URL="${WEBSOCKET_URL}" \
+        --build-arg NEXT_PUBLIC_SOCKET_URL="${WEBSOCKET_URL}" \
+        --build-arg NEXT_PUBLIC_DOMAIN="$(NEXT_PUBLIC_DOMAIN)" \
+        --build-arg NEXT_PUBLIC_WEBSITE_HOSTNAME="$(NEXT_PUBLIC_WEBSITE_HOSTNAME)" \
+        --build-arg NEXT_PUBLIC_FINGERPRINT_KEY="$(NEXT_PUBLIC_FINGERPRINT_KEY)" \
+        --build-arg NEXT_PUBLIC_IS_STAGING="${IS_STAGING}" \
+        --build-arg NEXT_PUBLIC_TELEGRAM_BOT_ID="$(NEXT_PUBLIC_TELEGRAM_BOT_ID)" \
+        --build-arg NEXT_PUBLIC_GOOGLE_CLIENT_ID="$(NEXT_PUBLIC_GOOGLE_CLIENT_ID)" \
+        --build-arg NEXT_PUBLIC_INTERCOM_APP_ID="$(NEXT_PUBLIC_INTERCOM_APP_ID)" \
+        --build-arg NEXT_PUBLIC_AMPLITUDE_API_KEY="$(NEXT_PUBLIC_AMPLITUDE_API_KEY)" \
+        --build-arg NEXT_PUBLIC_BUILD_ID="${{ parameters.containerTag }}" \
+        --build-arg WAF_BYPASS_SECRET="$(WAF_BYPASS_SECRET)" \
+        --build-arg R2_ACCOUNT_ID="$(R2_ACCOUNT_ID)" \
+        --build-arg R2_ACCESS_KEY_ID="$(R2_ACCESS_KEY_ID)" \
+        --build-arg R2_SECRET_ACCESS_KEY="$(R2_SECRET_ACCESS_KEY)" \
+        --build-arg R2_BUCKET_NAME="$(R2_BUCKET_NAME)" \
+        -t "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:${{ parameters.containerTag }}" \
+        -t "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:latest" \
+        .
+
+      echo "Image built successfully."
+    displayName: 'Build frontend Docker image'
+    workingDirectory: $(Build.SourcesDirectory)

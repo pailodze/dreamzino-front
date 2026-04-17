@@ -1,0 +1,13 @@
+services:
+  frontend:
+    image: ${ECR_ADDRESS}/mybc-front/${IMAGE_PREFIX}frontend:${CONTAINER_TAG}
+    container_name: frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - mybc-front-network
+
+networks:
+  mybc-front-network:
+    driver: bridge

@@ -1,0 +1,61 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: manualTarget
+    displayName: Deploy target (manual runs)
+    type: string
+    default: staging
+    values:
+      - staging
+      - production
+      - both
+
+  - name: imagePrefix
+    displayName: "Image prefix override (auto = branch default | prod = main branch images | staging = dev branch images)"
+    type: string
+    default: auto
+    values:
+      - auto
+      - prod
+      - staging
+
+resources:
+  pipelines:
+    - pipeline: IgamingFrontBuild
+      source: 'igaming-front-build'   # Must match the pipeline name in Azure DevOps
+      trigger:
+        branches:
+          include:
+            - main
+            - dev
+
+variables:
+  - group: ContinuousIntegration
+  - name: majorVersion
+    value: '1'
+  - name: minorVersion
+    value: '0'
+  - name: vmTag
+    value: 'igaming-frontend'
+  - name: AWS.AccessKeyID
+    value: $(CONTINOUS_INTEGRATION_AWS_ACCESS_KEY_ID)
+  - name: AWS.SecretAccessKey
+    value: $(CONTINUOUS_INTEGRATION_AWS_ACCESS_KEY_SECRET)
+  - name: AWS.ECR.Address
+    value: $(CONTINUOUS_INTEGRATION_AWS_ECR_ADDRESS)
+  - name: AWS.ECR.Region
+    value: $(CONTINUOUS_INTEGRATION_AWS_ECR_REGION)
+  - name: branchSuffix
+    ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+      value: 'production'
+    ${{ else }}:
+      value: 'staging'
+
+name: $(majorVersion).$(minorVersion).$(Build.BuildId).$(branchSuffix)
+
+stages:
+  - template: templates/deploy-stage.yml
+    parameters:
+      manualTarget: ${{ parameters.manualTarget }}
+      imagePrefix: ${{ parameters.imagePrefix }}

@@ -1,0 +1,8 @@
+steps:
+  - task: Bash@3
+    displayName: Logout of ECR
+    inputs:
+      targetType: inline
+      script: |
+        docker logout $(AWS.ECR.Address)
+    condition: always()

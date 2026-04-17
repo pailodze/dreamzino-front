@@ -1,0 +1,45 @@
+parameters:
+  - name: CONTAINER_TAG
+    type: string
+  - name: IMAGE_PREFIX
+    type: string
+    default: ''
+
+steps:
+  - script: |
+      echo "Verifying image exists in ECR before pulling..."
+      echo "ECR Address : $(AWS.ECR.Address)"
+      echo "Prefix      : ${{ parameters.IMAGE_PREFIX }}"
+      echo "Tag         : ${{ parameters.CONTAINER_TAG }}"
+
+      REPO="mybc-front/${{ parameters.IMAGE_PREFIX }}frontend"
+      echo "Checking: ${REPO}:${{ parameters.CONTAINER_TAG }}"
+      if aws ecr describe-images \
+          --repository-name "${REPO}" \
+          --image-ids imageTag=${{ parameters.CONTAINER_TAG }} \
+          --region $(AWS.ECR.Region) > /dev/null 2>&1; then
+        echo "  Found: ${REPO}:${{ parameters.CONTAINER_TAG }}"
+      else
+        echo "  ERROR: Image not found in ECR — ${REPO}:${{ parameters.CONTAINER_TAG }}"
+        echo "  Available tags (last 10):"
+        aws ecr describe-images \
+          --repository-name "${REPO}" \
+          --region $(AWS.ECR.Region) \
+          --query 'sort_by(imageDetails,&imagePushedAt)[-10:].imageTags[0]' \
+          --output table || true
+        exit 1
+      fi
+      echo "Image verified."
+    displayName: Verify image exists in ECR
+    env:
+      AWS_ACCESS_KEY_ID: $(AWS.AccessKeyID)
+      AWS_SECRET_ACCESS_KEY: $(AWS.SecretAccessKey)
+
+  - task: ECRPullImage@1
+    displayName: Pull frontend image from ECR
+    inputs:
+      awsCredentials: "AWS"
+      regionName: "$(AWS.ECR.Region)"
+      repository: "mybc-front/${{ parameters.IMAGE_PREFIX }}frontend"
+      imageSource: "imagetag"
+      imageTag: "${{ parameters.CONTAINER_TAG }}"

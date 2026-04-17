@@ -1,0 +1,31 @@
+parameters:
+  - name: containerTag
+    type: string
+  - name: sourceBranch
+    type: string
+
+stages:
+  - stage: Build
+    displayName: 'Build & Push Docker Image'
+    jobs:
+      - job: BuildAndPush
+        displayName: 'Build and Push Frontend Image'
+        pool:
+          vmImage: ubuntu-latest
+        timeoutInMinutes: 60
+        steps:
+          - template: steps/registry-login.yml
+
+          - template: steps/create-ecr-repos.yml
+
+          - template: steps/build-image.yml
+            parameters:
+              containerTag: ${{ parameters.containerTag }}
+              sourceBranch: ${{ parameters.sourceBranch }}
+
+          - template: steps/push-image.yml
+            parameters:
+              containerTag: ${{ parameters.containerTag }}
+              sourceBranch: ${{ parameters.sourceBranch }}
+
+          - template: steps/registry-logout.yml

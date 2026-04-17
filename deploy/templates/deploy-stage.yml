@@ -1,0 +1,178 @@
+parameters:
+  - name: manualTarget
+    type: string
+    default: staging
+
+  - name: imagePrefix
+    type: string
+    default: auto
+
+stages:
+  # ── Stage 1: Artifact Creation ─────────────────────────────────────────────
+  # Runs on the pipeline agent (not on EC2). Publishes docker-compose.yml as an
+  # artifact that the deployment stages will download onto the target VMs.
+  - stage: Build
+    jobs:
+      - job: ArtifactCreation
+        displayName: Create deployment artifact
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - script: |
+              # Build pipeline run name is "1.0.12345.staging" or "1.0.12345.production".
+              # Strip the branch suffix to get the container tag "1.0.12345".
+              RAW_RUN_NAME="$(resources.pipeline.IgamingFrontBuild.runName)"
+              CONTAINER_TAG=$(echo "${RAW_RUN_NAME}" | sed 's/\.[^.]*$//')
+              echo "Raw run name  : ${RAW_RUN_NAME}"
+              echo "Container tag : ${CONTAINER_TAG}"
+              echo "##vso[task.setvariable variable=ContainerTag;isOutput=true]${CONTAINER_TAG}"
+            displayName: Set container tag from build pipeline
+            name: TagSetter
+
+          - task: CopyFiles@2
+            displayName: Copy docker-compose.yml to artifact staging directory
+            inputs:
+              sourceFolder: "$(Build.SourcesDirectory)/deploy/"
+              contents: "docker-compose.yml"
+              targetFolder: "$(Build.ArtifactStagingDirectory)/"
+              overWrite: true
+
+          - publish: "$(Build.ArtifactStagingDirectory)"
+            artifact: DeployArtifact
+
+  # ── Stage 2: Deploy to Staging (EC2) ──────────────────────────────────────
+  # Auto-runs when triggered by the build pipeline from the 'dev' branch.
+  # Can also be triggered manually by setting manualTarget to 'staging' or 'both'.
+  # Requires an EC2 instance registered in Azure DevOps environment "datacenter-staging"
+  # with tag "igaming-frontend".
+  - stage: Deploy_to_Staging
+    displayName: Deploy to Staging (EC2)
+    dependsOn: Build
+    condition: |
+      and(
+        succeeded(),
+        or(
+          and(
+            ne(variables['Build.Reason'], 'Manual'),
+            eq(variables['resources.pipeline.IgamingFrontBuild.sourceBranch'], 'refs/heads/dev')
+          ),
+          eq('${{ parameters.manualTarget }}', 'staging'),
+          eq('${{ parameters.manualTarget }}', 'both')
+        )
+      )
+    jobs:
+      - deployment: Deployment
+        displayName: Deploy to datacenter-staging
+        variables:
+          - name: CONTAINER_TAG
+            value: $[ stageDependencies.Build.ArtifactCreation.outputs['TagSetter.ContainerTag'] ]
+          - name: IMAGE_PREFIX
+            ${{ if eq(parameters.imagePrefix, 'prod') }}:
+              value: ''
+            ${{ else }}:
+              value: 'staging-'
+        environment:
+          name: "datacenter-staging"
+          resourceType: VirtualMachine
+          tags: igaming-frontend
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Deploying tag=$(CONTAINER_TAG) prefix=$(IMAGE_PREFIX)"
+                  displayName: Print deployment info
+
+                - script: |
+                    echo "Preparing deployment directory..."
+                    sudo rm -rf $(Pipeline.Workspace)/DeployArtifact
+                    mkdir -p $(Pipeline.Workspace)/DeployArtifact
+                    chmod 755 $(Pipeline.Workspace)/DeployArtifact
+                    echo "Done."
+                  displayName: Prepare deployment directory
+
+                - download: current
+                  artifact: DeployArtifact
+
+                - script: ls -la $(Pipeline.Workspace)/DeployArtifact/
+                  displayName: Verify artifact contents
+
+                - template: steps/pull-image.yml
+                  parameters:
+                    CONTAINER_TAG: $(CONTAINER_TAG)
+                    IMAGE_PREFIX: $(IMAGE_PREFIX)
+
+                - template: steps/run-docker.yml
+                  parameters:
+                    CONTAINER_TAG: $(CONTAINER_TAG)
+                    IMAGE_PREFIX: $(IMAGE_PREFIX)
+
+  # ── Stage 3: Deploy to Production (EC2) ───────────────────────────────────
+  # Auto-runs when triggered by the build pipeline from the 'main' branch.
+  # Can also be triggered manually by setting manualTarget to 'production' or 'both'.
+  # Requires an EC2 instance registered in Azure DevOps environment "aws"
+  # with tag "igaming-frontend".
+  - stage: Deploy_to_Production
+    displayName: Deploy to Production (EC2)
+    dependsOn: Build
+    condition: |
+      and(
+        succeeded(),
+        or(
+          and(
+            ne(variables['Build.Reason'], 'Manual'),
+            eq(variables['resources.pipeline.IgamingFrontBuild.sourceBranch'], 'refs/heads/main')
+          ),
+          and(
+            eq(variables['Build.Reason'], 'Manual'),
+            or(
+              eq('${{ parameters.manualTarget }}', 'production'),
+              eq('${{ parameters.manualTarget }}', 'both')
+            )
+          )
+        )
+      )
+    jobs:
+      - deployment: Deployment_Prod
+        displayName: Deploy to aws
+        variables:
+          - name: CONTAINER_TAG
+            value: $[ stageDependencies.Build.ArtifactCreation.outputs['TagSetter.ContainerTag'] ]
+          - name: IMAGE_PREFIX
+            ${{ if eq(parameters.imagePrefix, 'staging') }}:
+              value: 'staging-'
+            ${{ else }}:
+              value: ''
+        environment:
+          name: "aws"
+          resourceType: VirtualMachine
+          tags: igaming-frontend
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: echo "Deploying tag=$(CONTAINER_TAG) prefix=$(IMAGE_PREFIX)"
+                  displayName: Print deployment info
+
+                - script: |
+                    echo "Preparing deployment directory..."
+                    sudo rm -rf $(Pipeline.Workspace)/DeployArtifact
+                    mkdir -p $(Pipeline.Workspace)/DeployArtifact
+                    chmod 755 $(Pipeline.Workspace)/DeployArtifact
+                    echo "Done."
+                  displayName: Prepare deployment directory
+
+                - download: current
+                  artifact: DeployArtifact
+
+                - script: ls -la $(Pipeline.Workspace)/DeployArtifact/
+                  displayName: Verify artifact contents
+
+                - template: steps/pull-image.yml
+                  parameters:
+                    CONTAINER_TAG: $(CONTAINER_TAG)
+                    IMAGE_PREFIX: $(IMAGE_PREFIX)
+
+                - template: steps/run-docker.yml
+                  parameters:
+                    CONTAINER_TAG: $(CONTAINER_TAG)
+                    IMAGE_PREFIX: $(IMAGE_PREFIX)

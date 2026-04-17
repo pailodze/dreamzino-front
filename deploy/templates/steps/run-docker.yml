@@ -1,0 +1,31 @@
+parameters:
+  - name: CONTAINER_TAG
+    type: string
+  - name: IMAGE_PREFIX
+    type: string
+    default: ''
+
+steps:
+  - script: |
+      echo "CONTAINER_TAG=${{ parameters.CONTAINER_TAG }}  IMAGE_PREFIX=${{ parameters.IMAGE_PREFIX }}"
+    displayName: Print docker-compose args
+
+  - script: |
+      # Copy latest docker-compose.yml to the fixed app directory and run from there.
+      sudo mkdir -p /opt/igaming-frontend
+      sudo cp $(Pipeline.Workspace)/DeployArtifact/docker-compose.yml /opt/igaming-frontend/docker-compose.yml
+
+      cd /opt/igaming-frontend
+
+      CONTAINER_TAG=${{ parameters.CONTAINER_TAG }} \
+      IMAGE_PREFIX=${{ parameters.IMAGE_PREFIX }} \
+      ECR_ADDRESS=$(AWS.ECR.Address) \
+      docker compose up -d --remove-orphans
+    displayName: Run docker compose up
+
+  - script: |
+      echo "Pruning old Docker images (older than 168 hours)..."
+      docker image prune -a --filter "until=168h" -f
+      echo "Docker prune completed."
+    displayName: Prune old Docker images
+    condition: succeeded()
