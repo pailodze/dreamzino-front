@@ -2,8 +2,9 @@
 
 import { FC, useRef } from "react";
 import { useTranslations } from "next-intl";
+import type { IPromoCardData } from "@/types/promo-card";
 import ActivitiesSectionHeader from "./ActivitiesSectionHeader";
-import HotPromoCard, { type IPromoCardData } from "./HotPromoCard";
+import HotPromoCard from "./HotPromoCard";
 
 const FIRE_ICON = (
   <svg width="19" height="20" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -12,38 +13,11 @@ const FIRE_ICON = (
   </svg>
 );
 
-const MOCK_PROMOS: IPromoCardData[] = [
-  {
-    id: "1",
-    badge: "Deposit bonus",
-    title: "$1500 Casino Reload Bonus",
-    bgImage: "/images/activities/mission-bg-3-1b6384.png",
-    objectImage: "/images/activities/mission-obj-3-6c9b03.png",
-    objectPosition: { x: 249, y: 22, width: 194, height: 158 },
-    buttonLabel: "Get Bonus",
-  },
-  {
-    id: "2",
-    badge: "Daily bonus",
-    title: "$1500 Friday Bonus",
-    bgImage: "/images/activities/mission-bg-1-5d49fe.png",
-    objectImage: "/images/activities/mission-obj-1-34e038.png",
-    objectPosition: { x: 254, y: 25, width: 186, height: 156 },
-    buttonLabel: "Get Bonus",
-  },
-  {
-    id: "3",
-    badge: "Deposit bonus",
-    title: "UP TO $1500",
-    subtitle: "+250 FS",
-    bgImage: "/images/activities/mission-bg-3-1b6384.png",
-    objectImage: "/images/activities/mission-obj-3-6c9b03.png",
-    objectPosition: { x: 249, y: 22, width: 194, height: 158 },
-    buttonLabel: "Get Bonus",
-  },
-];
+interface Props {
+  promos: IPromoCardData[];
+}
 
-const HotPromoSection: FC = () => {
+const HotPromoSection: FC<Props> = ({ promos }) => {
   const t = useTranslations("activities");
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -53,14 +27,14 @@ const HotPromoSection: FC = () => {
         title={t("hotPromo")}
         icon={FIRE_ICON}
         actionLabel={t("store.viewAll")}
-        count={MOCK_PROMOS.length}
+        count={promos.length}
         scrollRef={scrollRef}
       />
       <div
         ref={scrollRef}
         className="flex flex-col gap-4 md:flex-row md:gap-[22px] md:overflow-x-auto md:scrollbar-hide"
       >
-        {MOCK_PROMOS.map((promo) => (
+        {promos.map((promo) => (
           <HotPromoCard key={promo.id} promo={promo} />
         ))}
       </div>

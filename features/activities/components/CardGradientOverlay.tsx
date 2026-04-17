@@ -1,23 +1,12 @@
 import { FC } from "react";
 import Image from "next/image";
 
-interface ObjectPosition {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
 interface Props {
   bgImage: string;
   objectImage: string;
-  objectPosition: ObjectPosition;
 }
 
-const CARD_REF_WIDTH = 409;
-const CARD_REF_HEIGHT = 180;
-
-const CardGradientOverlay: FC<Props> = ({ bgImage, objectImage, objectPosition }) => (
+const CardGradientOverlay: FC<Props> = ({ bgImage, objectImage }) => (
   <>
     <Image src={bgImage} alt="" fill className="object-cover" />
 
@@ -32,15 +21,9 @@ const CardGradientOverlay: FC<Props> = ({ bgImage, objectImage, objectPosition }
     <Image
       src={objectImage}
       alt=""
-      width={objectPosition.width}
-      height={objectPosition.height}
-      className="pointer-events-none absolute object-contain"
-      style={{
-        left: `${(objectPosition.x / CARD_REF_WIDTH) * 100}%`,
-        top: `${(objectPosition.y / CARD_REF_HEIGHT) * 100}%`,
-        width: `${(objectPosition.width / CARD_REF_WIDTH) * 100}%`,
-        height: "auto",
-      }}
+      width={194}
+      height={158}
+      className="pointer-events-none absolute right-0 top-0 h-full w-auto object-contain"
     />
 
     <div

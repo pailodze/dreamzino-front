@@ -38,7 +38,6 @@ const MissionCard: FC<Props> = ({ mission, onMore }) => {
       <CardGradientOverlay
         bgImage={mission.bgImage}
         objectImage={mission.objectImage}
-        objectPosition={mission.objectPosition}
       />
 
       {/* Content */}

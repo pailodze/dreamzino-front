@@ -10,7 +10,6 @@ export interface IMission {
   rewardLabel?: "reward" | "totalReward";
   bgImage: string;
   objectImage: string;
-  objectPosition: { x: number; y: number; width: number; height: number };
   status: MissionStatus;
   progress?: number;
   progressCurrent?: number;

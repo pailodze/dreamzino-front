@@ -7,6 +7,7 @@ import type { IStoreItem } from "@/types/store-item";
 import type { IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
 import type { IFaqItem } from "@/types/faq-item";
+import type { IPromoCardData } from "@/types/promo-card";
 import { ActivitiesTabEnum, type ActivitiesTab } from "@/types/activities-tab";
 import EmptyStateCard from "@/components/ui/empty-state-card/EmptyStateCard";
 import RewardsClubHeader from "./RewardsClubHeader";
@@ -31,6 +32,7 @@ interface Props {
   balance: number;
   storeItems: IStoreItem[];
   missions: IMission[];
+  promos: IPromoCardData[];
   infoCards: IInfoCard[];
   faqItems: IFaqItem[];
   defaultTab?: ActivitiesTab;
@@ -40,6 +42,7 @@ const Activities: FC<Props> = ({
   balance,
   storeItems,
   missions,
+  promos,
   infoCards,
   faqItems,
   defaultTab = ActivitiesTabEnum.Activities,
@@ -59,9 +62,7 @@ const Activities: FC<Props> = ({
         <ActivitiesTabs activeTab={activeTab} onTabChange={handleTabChange} />
       </div>
 
-      <div className="h-[26px] md:h-7" />
-
-      <div className="flex flex-col gap-[38px] px-3 md:gap-7 md:px-0">
+      <div className="mt-[26px] flex flex-col gap-[38px] px-3 md:mt-7 md:gap-7 md:px-0">
         {activeTab === ActivitiesTabEnum.Activities && (
           <>
             <HeroBanner />
@@ -103,7 +104,7 @@ const Activities: FC<Props> = ({
               title={t("wheel.emptyTitle")}
               description={t("wheel.emptyDescription")}
             />
-            <HotPromoSection />
+            <HotPromoSection promos={promos} />
             <InfoSection cards={infoCards} />
             <ActivitiesFaq items={faqItems} />
           </>

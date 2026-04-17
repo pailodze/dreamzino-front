@@ -3,19 +3,8 @@
 import { FC } from "react";
 import Button from "@/components/ui/button/Button";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
+import type { IPromoCardData } from "@/types/promo-card";
 import CardGradientOverlay from "./CardGradientOverlay";
-
-export interface IPromoCardData {
-  id: string;
-  badge: string;
-  title: string;
-  subtitle?: string;
-  bgImage: string;
-  objectImage: string;
-  objectPosition: { x: number; y: number; width: number; height: number };
-  buttonLabel: string;
-  onAction?: () => void;
-}
 
 interface Props {
   promo: IPromoCardData;
@@ -26,7 +15,6 @@ const HotPromoCard: FC<Props> = ({ promo }) => (
     <CardGradientOverlay
       bgImage={promo.bgImage}
       objectImage={promo.objectImage}
-      objectPosition={promo.objectPosition}
     />
 
     {/* Content */}
