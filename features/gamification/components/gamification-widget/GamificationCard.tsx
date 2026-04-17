@@ -10,7 +10,7 @@ interface Props {
 const GamificationCard: FC<Props> = ({ item }) => (
   <Link
     href={item.href}
-    className="group relative flex flex-col items-center justify-center aspect-square md:aspect-auto md:flex-row md:items-center md:justify-between overflow-hidden rounded-[12px] md:rounded-[16px] border border-[#faaf33] backdrop-blur-[2.5px] bg-[rgba(21,24,34,0.5)] p-3 md:p-[18px] transition-colors hover:bg-[rgba(21,24,34,0.7)]"
+    className="gamification-card group relative flex flex-col items-center justify-center aspect-square md:aspect-auto md:flex-row md:items-center md:justify-between overflow-hidden rounded-[12px] md:rounded-[16px] backdrop-blur-[2.5px] bg-[rgba(21,24,34,0.5)] p-3 md:p-[18px] transition-colors hover:bg-[rgba(21,24,34,0.7)]"
   >
     {/* Mobile: icon centered on top, Desktop: hidden (icon on right instead) */}
     <div className="flex flex-col items-center gap-1 md:hidden">

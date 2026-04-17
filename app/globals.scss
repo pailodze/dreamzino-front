@@ -183,6 +183,31 @@ input::-webkit-inner-spin-button {
   mask-composite: exclude;
 }
 
+/* Gamification card gradient border */
+.gamification-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    127.72deg,
+    rgba(250, 175, 51, 0.5) -0.96%,
+    rgba(250, 175, 51, 0.025) 52.21%,
+    rgba(250, 175, 51, 0.5) 99.36%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* BiggestWinnersItem gradient border */
 .winners-item::before {
   content: "";
