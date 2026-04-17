@@ -1055,5 +1055,48 @@
       "megaways": "Megaways",
       "liveBlackjack": "Live Blackjack"
     }
+  },
+  "activities": {
+    "rewardsClub": "Rewards Club",
+    "balance": "Balance:",
+    "tabs": {
+      "activities": "Activities",
+      "store": "Store",
+      "wheel": "Wheel",
+      "missions": "Missions"
+    },
+    "store": {
+      "title": "Store",
+      "viewAll": "View All",
+      "viewStore": "View Store",
+      "buy": "Buy",
+      "cost": "Cost:",
+      "bet": "Bet:",
+      "wager": "Wager:",
+      "spins": "Spins:",
+      "freespins": "Freespins",
+      "bonus": "Bonus",
+      "cashSpins": "Cash Spins",
+      "cash": "Cash"
+    },
+    "missions": {
+      "title": "Missions",
+      "viewAll": "View All",
+      "reward": "Reward:",
+      "more": "More"
+    },
+    "info": {
+      "title": "How It Works"
+    },
+    "faq": {
+      "title": "FAQ"
+    },
+    "hero": {
+      "title": "$1500 Casino Reload Bonus",
+      "play": "Play"
+    },
+    "wheel": {
+      "comingSoon": "Wheel coming soon"
+    }
   }
 }
