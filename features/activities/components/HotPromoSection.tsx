@@ -1,10 +1,16 @@
 "use client";
 
-import { FC } from "react";
+import { FC, useRef } from "react";
 import { useTranslations } from "next-intl";
-import ChevronRight from "@/components/ui/icons/ChevronRight";
-import { Link } from "@/i18n/navigation";
+import ActivitiesSectionHeader from "./ActivitiesSectionHeader";
 import HotPromoCard, { type IPromoCardData } from "./HotPromoCard";
+
+const FIRE_ICON = (
+  <svg width="19" height="20" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7 0C7 4 3 4 3 8C3 10 4 11 4 11C2.5 10 1 8 1 6C0 9 0 12 2 14C3 15 5 16 7 16C9 16 11 15 12 14C14 12 14 9 13 6C13 8 11.5 10 10 11C10 11 11 10 11 8C11 4 7 4 7 0Z" fill="#FF6B35" />
+    <path d="M7 4C7 6 5 6 5 9C5 11 7 12 7 12C7 12 9 11 9 9C9 6 7 6 7 4Z" fill="#FFD23F" />
+  </svg>
+);
 
 const MOCK_PROMOS: IPromoCardData[] = [
   {
@@ -39,31 +45,21 @@ const MOCK_PROMOS: IPromoCardData[] = [
 
 const HotPromoSection: FC = () => {
   const t = useTranslations("activities");
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="flex flex-col gap-[14px] md:gap-[18px]">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <svg width="19" height="20" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 0C7 4 3 4 3 8C3 10 4 11 4 11C2.5 10 1 8 1 6C0 9 0 12 2 14C3 15 5 16 7 16C9 16 11 15 12 14C14 12 14 9 13 6C13 8 11.5 10 10 11C10 11 11 10 11 8C11 4 7 4 7 0Z" fill="#FF6B35" />
-            <path d="M7 4C7 6 5 6 5 9C5 11 7 12 7 12C7 12 9 11 9 9C9 6 7 6 7 4Z" fill="#FFD23F" />
-          </svg>
-          <h3 className="font-alexandria text-[18px] font-semibold leading-[1.5em] text-white md:text-[22px] md:leading-[1.36em]">
-            {t("hotPromo")}
-          </h3>
-        </div>
-        <Link
-          href="/promotions"
-          className="flex h-[30px] items-center gap-1 rounded-[20px] bg-card-mid px-2.5 font-montserrat text-[10px] font-semibold text-white transition-colors hover:bg-card-light md:h-8 md:px-3 md:text-[12.8px]"
-        >
-          {t("store.viewAll")}
-          <ChevronRight width="16" height="16" />
-        </Link>
-      </div>
-
-      {/* Cards row */}
-      <div className="flex flex-col gap-4 md:flex-row md:gap-[22px]">
+      <ActivitiesSectionHeader
+        title={t("hotPromo")}
+        icon={FIRE_ICON}
+        actionLabel={t("store.viewAll")}
+        count={MOCK_PROMOS.length}
+        scrollRef={scrollRef}
+      />
+      <div
+        ref={scrollRef}
+        className="flex flex-col gap-4 md:flex-row md:gap-[22px] md:overflow-x-auto md:scrollbar-hide"
+      >
         {MOCK_PROMOS.map((promo) => (
           <HotPromoCard key={promo.id} promo={promo} />
         ))}

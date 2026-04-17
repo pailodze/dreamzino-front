@@ -1,9 +1,9 @@
 "use client";
 
 import { FC } from "react";
-import Image from "next/image";
 import Button from "@/components/ui/button/Button";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
+import CardGradientOverlay from "./CardGradientOverlay";
 
 export interface IPromoCardData {
   id: string;
@@ -23,39 +23,10 @@ interface Props {
 
 const HotPromoCard: FC<Props> = ({ promo }) => (
   <div className="relative h-[153px] w-full flex-shrink-0 overflow-hidden rounded-2xl bg-white md:h-[180px] md:w-[409px] md:rounded-[22px]">
-    {/* Background image */}
-    <Image src={promo.bgImage} alt="" fill className="object-cover" />
-
-    {/* Dark vignette */}
-    <div
-      className="pointer-events-none absolute"
-      style={{
-        right: 0, top: 25, width: 201, height: 175,
-        background: "radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 37%, rgba(0, 0, 0, 0) 100%)",
-      }}
-    />
-
-    {/* Object/character image */}
-    <Image
-      src={promo.objectImage}
-      alt=""
-      width={promo.objectPosition.width}
-      height={promo.objectPosition.height}
-      className="pointer-events-none absolute object-contain"
-      style={{
-        left: `${(promo.objectPosition.x / 409) * 100}%`,
-        top: `${(promo.objectPosition.y / 180) * 100}%`,
-        width: `${(promo.objectPosition.width / 409) * 100}%`,
-        height: "auto",
-      }}
-    />
-
-    {/* Left radial gradient overlay */}
-    <div
-      className="absolute left-0 top-0 h-full w-[246px] rounded-l-2xl md:w-[282px] md:rounded-l-[22px]"
-      style={{
-        background: "radial-gradient(circle at 29% 35%, rgba(21, 24, 34, 1) 52%, rgba(21, 24, 34, 0) 71%)",
-      }}
+    <CardGradientOverlay
+      bgImage={promo.bgImage}
+      objectImage={promo.objectImage}
+      objectPosition={promo.objectPosition}
     />
 
     {/* Content */}

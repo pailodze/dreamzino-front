@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { IMission } from "@/types/mission";
 import Button from "@/components/ui/button/Button";
+import CardGradientOverlay from "./CardGradientOverlay";
 import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
 import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 
@@ -34,39 +35,10 @@ const MissionCard: FC<Props> = ({ mission, onMore }) => {
 
   return (
     <div className="relative h-[153px] w-full flex-shrink-0 overflow-hidden rounded-2xl bg-white md:h-[180px] md:rounded-[22px]">
-      {/* Background image */}
-      <Image src={mission.bgImage} alt="" fill className="object-cover" />
-
-      {/* Dark vignette ellipse */}
-      <div
-        className="pointer-events-none absolute"
-        style={{
-          right: 0, top: 25, width: 201, height: 175,
-          background: "radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 37%, rgba(0, 0, 0, 0) 100%)",
-        }}
-      />
-
-      {/* Object/character image */}
-      <Image
-        src={mission.objectImage}
-        alt=""
-        width={mission.objectPosition.width}
-        height={mission.objectPosition.height}
-        className="pointer-events-none absolute object-contain"
-        style={{
-          left: `${(mission.objectPosition.x / 409) * 100}%`,
-          top: `${(mission.objectPosition.y / 180) * 100}%`,
-          width: `${(mission.objectPosition.width / 409) * 100}%`,
-          height: "auto",
-        }}
-      />
-
-      {/* Left radial gradient overlay */}
-      <div
-        className="absolute left-0 top-0 h-full w-[246px] rounded-l-2xl md:w-[282px] md:rounded-l-[22px]"
-        style={{
-          background: "radial-gradient(circle at 29% 35%, rgba(21, 24, 34, 1) 52%, rgba(21, 24, 34, 0) 67%)",
-        }}
+      <CardGradientOverlay
+        bgImage={mission.bgImage}
+        objectImage={mission.objectImage}
+        objectPosition={mission.objectPosition}
       />
 
       {/* Content */}

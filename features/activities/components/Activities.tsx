@@ -1,11 +1,13 @@
 "use client";
 
 import { FC, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { IStoreItem } from "@/types/store-item";
 import type { IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
 import type { IFaqItem } from "@/types/faq-item";
 import type { ActivitiesTab } from "@/types/activities-tab";
+import EmptyStateCard from "@/components/ui/empty-state-card/EmptyStateCard";
 import RewardsClubHeader from "./RewardsClubHeader";
 import ActivitiesTabs from "./ActivitiesTabs";
 import HeroBanner from "./HeroBanner";
@@ -13,8 +15,6 @@ import StoreSection from "./StoreSection";
 import StoreGrid from "./StoreGrid";
 import MissionsSection from "./MissionsSection";
 import MissionsGrid from "./MissionsGrid";
-import MissionsEmptyState from "./MissionsEmptyState";
-import WheelEmptyState from "./WheelEmptyState";
 import HotPromoSection from "./HotPromoSection";
 import InfoSection from "./InfoSection";
 import ActivitiesFaq from "./ActivitiesFaq";
@@ -34,20 +34,18 @@ const Activities: FC<Props> = ({
   infoCards,
   faqItems,
 }) => {
+  const t = useTranslations("activities");
   const [activeTab, setActiveTab] = useState<ActivitiesTab>("activities");
 
   return (
     <div className="flex w-full flex-col pb-12 pt-3 md:p-[18px] md:pt-[18px]">
-      {/* Top: header + tabs — 12px mobile, 18px desktop */}
       <div className="flex flex-col gap-3 md:gap-[18px]">
         <RewardsClubHeader balance={balance} />
         <ActivitiesTabs activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
-      {/* Spacer between top and content — 26px mobile, 28px desktop */}
       <div className="h-[26px] md:h-7" />
 
-      {/* Content sections — 28px desktop between sections, 38px mobile */}
       <div className="flex flex-col gap-[38px] px-3 md:gap-7 md:px-0">
         {activeTab === "activities" && (
           <>
@@ -74,7 +72,10 @@ const Activities: FC<Props> = ({
             {missions.length > 0 ? (
               <MissionsGrid missions={missions} />
             ) : (
-              <MissionsEmptyState />
+              <EmptyStateCard
+                title={t("missions.emptyTitle")}
+                description={t("missions.emptyDescription")}
+              />
             )}
             <InfoSection cards={infoCards} />
             <ActivitiesFaq items={faqItems} />
@@ -83,7 +84,10 @@ const Activities: FC<Props> = ({
 
         {activeTab === "wheel" && (
           <>
-            <WheelEmptyState />
+            <EmptyStateCard
+              title={t("wheel.emptyTitle")}
+              description={t("wheel.emptyDescription")}
+            />
             <HotPromoSection />
             <InfoSection cards={infoCards} />
             <ActivitiesFaq items={faqItems} />
