@@ -15,7 +15,7 @@ stages:
         displayName: 'Build and Push Frontend Image'
         pool:
           vmImage: ubuntu-latest
-        timeoutInMinutes: 60
+        timeoutInMinutes: 180
         steps:
           - template: steps/registry-login.yml
 
