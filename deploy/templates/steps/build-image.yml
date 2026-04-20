@@ -23,6 +23,20 @@ steps:
         WEBSOCKET_URL="$(STAGING_NEXT_PUBLIC_WEBSOCKET_URL)"
       fi
 
+      # Detect images to process for S3 upload
+      if [ "$(FORCE_IMAGE_UPLOAD)" == "true" ]; then
+        echo "Force mode: collecting all images from public/"
+        CHANGED_IMAGES=$(find public/images public/icons -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.svg" -o -name "*.webp" -o -name "*.avif" \) 2>/dev/null | tr '\n' ',' | sed 's/,$//')
+        echo "Collected images: $CHANGED_IMAGES"
+      else
+        CHANGED_IMAGES=$(git diff --name-only HEAD~1 HEAD -- 'public/images/' 'public/icons/' 2>/dev/null | tr '\n' ',' | sed 's/,$//')
+        if [ -n "$CHANGED_IMAGES" ]; then
+          echo "Changed images detected: $CHANGED_IMAGES"
+        else
+          echo "No image changes detected, skipping image optimization"
+        fi
+      fi
+
       echo "Building image — prefix: '${PREFIX}' | tag: ${{ parameters.containerTag }}"
 
       DOCKER_BUILDKIT=1 docker build --no-cache \
@@ -47,6 +61,7 @@ steps:
         --build-arg S3_SECRET_ACCESS_KEY="$(S3_SECRET_ACCESS_KEY)" \
         --build-arg S3_BUCKET_NAME="$(S3_BUCKET_NAME)" \
         --build-arg S3_FORCE_PATH_STYLE="$(S3_FORCE_PATH_STYLE)" \
+        --build-arg IMAGES_TO_PROCESS="${CHANGED_IMAGES}" \
         -t "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:${{ parameters.containerTag }}" \
         -t "$(AWS.ECR.Address)/mybc-front/${PREFIX}frontend:latest" \
         .
