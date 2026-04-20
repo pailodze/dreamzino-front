@@ -1,5 +1,11 @@
 name: $(majorVersion).$(minorVersion).$(Build.BuildId).$(branchSuffix)
 
+parameters:
+  - name: forceImageUpload
+    displayName: 'Force upload all images to S3'
+    type: boolean
+    default: false
+
 trigger:
   branches:
     include:
@@ -36,3 +42,4 @@ stages:
     parameters:
       containerTag: $(containerTag)
       sourceBranch: $(Build.SourceBranchName)
+      forceImageUpload: ${{ parameters.forceImageUpload }}

@@ -3,6 +3,9 @@ parameters:
     type: string
   - name: sourceBranch
     type: string
+  - name: forceImageUpload
+    type: boolean
+    default: false
 
 steps:
   - bash: |
@@ -24,7 +27,7 @@ steps:
       fi
 
       # Detect images to process for S3 upload
-      if [ "$(FORCE_IMAGE_UPLOAD)" == "true" ]; then
+      if [ "${{ parameters.forceImageUpload }}" == "True" ]; then
         echo "Force mode: collecting all images from public/"
         CHANGED_IMAGES=$(find public/images public/icons -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.svg" -o -name "*.webp" -o -name "*.avif" \) 2>/dev/null | tr '\n' ',' | sed 's/,$//')
         echo "Collected images: $CHANGED_IMAGES"

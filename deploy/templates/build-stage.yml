@@ -3,6 +3,9 @@ parameters:
     type: string
   - name: sourceBranch
     type: string
+  - name: forceImageUpload
+    type: boolean
+    default: false
 
 stages:
   - stage: Build
@@ -22,6 +25,7 @@ stages:
             parameters:
               containerTag: ${{ parameters.containerTag }}
               sourceBranch: ${{ parameters.sourceBranch }}
+              forceImageUpload: ${{ parameters.forceImageUpload }}
 
           - template: steps/push-image.yml
             parameters:
