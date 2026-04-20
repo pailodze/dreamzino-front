@@ -2,10 +2,11 @@ import Activities from "@/features/activities/components/Activities";
 import { activitiesService } from "@/lib/services/activities";
 
 export default async function ActivitiesPage() {
-  const [storeItems, missions, infoCards, faqItems, balance] =
+  const [storeItems, missions, promos, infoCards, faqItems, balance] =
     await Promise.all([
       activitiesService.getStoreItems(),
       activitiesService.getMissions(),
+      activitiesService.getPromos(),
       activitiesService.getInfoCards(),
       activitiesService.getFaqItems(),
       activitiesService.getBalance(),
@@ -16,6 +17,7 @@ export default async function ActivitiesPage() {
       balance={balance}
       storeItems={storeItems}
       missions={missions}
+      promos={promos}
       infoCards={infoCards}
       faqItems={faqItems}
     />

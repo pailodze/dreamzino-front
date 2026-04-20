@@ -1,7 +1,8 @@
 import type { IStoreItem } from "@/types/store-item";
-import type { IMission } from "@/types/mission";
+import { MissionStatusEnum, type IMission } from "@/types/mission";
 import type { IInfoCard } from "@/types/info-card";
 import type { IFaqItem } from "@/types/faq-item";
+import type { IPromoCardData } from "@/types/promo-card";
 
 const MOCK_STORE_ITEMS: IStoreItem[] = [
   {
@@ -48,6 +49,98 @@ const MOCK_STORE_ITEMS: IStoreItem[] = [
     cost: 1000,
     wager: "X1",
   },
+  {
+    id: "5",
+    type: "freespins",
+    title: "Big Bass Bonanza",
+    subtitle: "30 Free Spins",
+    provider: "Pragmatic",
+    imageUrl: "/images/activities/gates-of-olympus.png",
+    imageBgColor: "#2563EB",
+    cost: 200,
+    spins: 30,
+    bet: "$0.1",
+    wager: "X40",
+  },
+  {
+    id: "6",
+    type: "bonus",
+    title: "$50 Bonus Money",
+    subtitle: "",
+    imageBgColor: "#7C3AED",
+    cost: 150,
+    wager: "X30",
+  },
+  {
+    id: "7",
+    type: "cashspins",
+    title: "Book of Dead",
+    subtitle: "20 Cash Spins",
+    provider: "Play'n GO",
+    imageUrl: "/images/activities/sweet-bonanza.png",
+    imageBgColor: "#DC2626",
+    cost: 300,
+    spins: 20,
+    bet: "$0.3",
+    wager: "X25",
+  },
+  {
+    id: "8",
+    type: "cash",
+    title: "$25 Cash",
+    subtitle: "",
+    imageBgColor: "#059669",
+    cost: 500,
+    wager: "X1",
+  },
+  {
+    id: "9",
+    type: "freespins",
+    title: "Wolf Gold",
+    subtitle: "50 Free Spins",
+    provider: "Pragmatic",
+    imageUrl: "/images/activities/gates-of-olympus.png",
+    imageBgColor: "#B45309",
+    cost: 350,
+    spins: 50,
+    bet: "$0.25",
+    wager: "X30",
+  },
+  {
+    id: "10",
+    type: "cashspins",
+    title: "Starburst",
+    subtitle: "25 Cash Spins",
+    provider: "NetEnt",
+    imageUrl: "/images/activities/sweet-bonanza.png",
+    imageBgColor: "#6D28D9",
+    cost: 250,
+    spins: 25,
+    bet: "$0.2",
+    wager: "X20",
+  },
+  {
+    id: "11",
+    type: "bonus",
+    title: "$200 Bonus Money",
+    subtitle: "",
+    imageBgColor: "#1D4ED8",
+    cost: 400,
+    wager: "X40",
+  },
+  {
+    id: "12",
+    type: "freespins",
+    title: "Sugar Rush",
+    subtitle: "45 Free Spins",
+    provider: "Pragmatic",
+    imageUrl: "/images/activities/gates-of-olympus.png",
+    imageBgColor: "#E11D48",
+    cost: 300,
+    spins: 45,
+    bet: "$0.15",
+    wager: "X35",
+  },
 ];
 
 const MOCK_MISSIONS: IMission[] = [
@@ -57,7 +150,8 @@ const MOCK_MISSIONS: IMission[] = [
     reward: 150,
     bgImage: "/images/activities/mission-bg-1-5d49fe.png",
     objectImage: "/images/activities/mission-obj-1-34e038.png",
-    objectPosition: { x: 254, y: 25, width: 186, height: 156 },
+
+    status: MissionStatusEnum.Available,
   },
   {
     id: "2",
@@ -65,7 +159,8 @@ const MOCK_MISSIONS: IMission[] = [
     reward: 300,
     bgImage: "/images/activities/mission-bg-2-31b911.png",
     objectImage: "/images/activities/mission-obj-2.png",
-    objectPosition: { x: 266, y: 0, width: 153, height: 191 },
+
+    status: MissionStatusEnum.Available,
   },
   {
     id: "3",
@@ -73,8 +168,41 @@ const MOCK_MISSIONS: IMission[] = [
     reward: 500,
     bgImage: "/images/activities/mission-bg-3-1b6384.png",
     objectImage: "/images/activities/mission-obj-3-6c9b03.png",
-    objectPosition: { x: 249, y: 22, width: 194, height: 158 },
+
+    status: MissionStatusEnum.Available,
     progress: 25,
+  },
+  {
+    id: "4",
+    title: "3 Missions & Victory!",
+    reward: 1500,
+    rewardLabel: "totalReward",
+    bgImage: "/images/activities/mission-bg-1-5d49fe.png",
+    objectImage: "/images/activities/mission-obj-1-34e038.png",
+
+    status: MissionStatusEnum.Available,
+    progressCurrent: 1,
+    progressTotal: 3,
+  },
+  {
+    id: "5",
+    title: "Moon Princess Power Of Love - Bronze",
+    reward: 10000,
+    rewardLabel: "totalReward",
+    bgImage: "/images/activities/mission-bg-2-31b911.png",
+    objectImage: "/images/activities/mission-obj-2.png",
+
+    status: MissionStatusEnum.Locked,
+  },
+  {
+    id: "6",
+    title: "Make your first deposit",
+    reward: 500,
+    bgImage: "/images/activities/mission-bg-3-1b6384.png",
+    objectImage: "/images/activities/mission-obj-3-6c9b03.png",
+
+    status: MissionStatusEnum.Completed,
+    completedDate: "20.10.2026",
   },
 ];
 
@@ -132,6 +260,37 @@ const MOCK_FAQ_ITEMS: IFaqItem[] = [
   },
 ];
 
+const MOCK_PROMOS: IPromoCardData[] = [
+  {
+    id: "1",
+    badge: "Deposit bonus",
+    title: "$1500 Casino Reload Bonus",
+    bgImage: "/images/activities/mission-bg-3-1b6384.png",
+    objectImage: "/images/activities/mission-obj-3-6c9b03.png",
+
+    buttonLabel: "Get Bonus",
+  },
+  {
+    id: "2",
+    badge: "Daily bonus",
+    title: "$1500 Friday Bonus",
+    bgImage: "/images/activities/mission-bg-1-5d49fe.png",
+    objectImage: "/images/activities/mission-obj-1-34e038.png",
+
+    buttonLabel: "Get Bonus",
+  },
+  {
+    id: "3",
+    badge: "Deposit bonus",
+    title: "UP TO $1500",
+    subtitle: "+250 FS",
+    bgImage: "/images/activities/mission-bg-3-1b6384.png",
+    objectImage: "/images/activities/mission-obj-3-6c9b03.png",
+
+    buttonLabel: "Get Bonus",
+  },
+];
+
 class ActivitiesService {
   public async getStoreItems(): Promise<IStoreItem[]> {
     return MOCK_STORE_ITEMS;
@@ -147,6 +306,10 @@ class ActivitiesService {
 
   public async getFaqItems(): Promise<IFaqItem[]> {
     return MOCK_FAQ_ITEMS;
+  }
+
+  public async getPromos(): Promise<IPromoCardData[]> {
+    return MOCK_PROMOS;
   }
 
   public async getBalance(): Promise<number> {

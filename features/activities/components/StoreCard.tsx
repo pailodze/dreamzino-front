@@ -4,9 +4,13 @@ import { FC } from "react";
 import { useTranslations } from "next-intl";
 import type { IStoreItem } from "@/types/store-item";
 import CrownIcon from "@/components/ui/icons/CrownIcon";
+import Button from "@/components/ui/button/Button";
+import { ButtonSizeEnum } from "@/components/ui/button/types/enums/button-size";
+import { ButtonVariantEnum } from "@/components/ui/button/types/enums/button-variant";
 
 interface Props {
   item: IStoreItem;
+  onBuy?: (item: IStoreItem) => void;
 }
 
 const TYPE_LABEL_KEY: Record<IStoreItem["type"], string> = {
@@ -16,7 +20,7 @@ const TYPE_LABEL_KEY: Record<IStoreItem["type"], string> = {
   cash: "cash",
 };
 
-const StoreCard: FC<Props> = ({ item }) => {
+const StoreCard: FC<Props> = ({ item, onBuy }) => {
   const t = useTranslations("activities.store");
   const hasImage = item.type === "freespins" || item.type === "cashspins";
 
@@ -114,17 +118,14 @@ const StoreCard: FC<Props> = ({ item }) => {
               </span>
             </div>
           </div>
-          <button
-            type="button"
-            className="w-full rounded-full bg-primary py-2 font-montserrat text-[12.8px] font-semibold text-white"
-            style={{
-              boxShadow:
-                "0px 0px 27.4px rgba(39, 65, 192, 1), 0px 4px 4px rgba(0, 0, 0, 0.25)",
-              textShadow: "0px 1px 4px rgba(0, 0, 0, 0.25)",
-            }}
+          <Button
+            variant={ButtonVariantEnum.Secondary}
+            size={ButtonSizeEnum.Small}
+            fullWidth
+            onClick={() => onBuy?.(item)}
           >
             {t("buy")}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -185,17 +186,14 @@ const StoreCard: FC<Props> = ({ item }) => {
             </div>
 
             {/* Buy button */}
-            <button
-              type="button"
-              className="w-full rounded-full bg-primary p-2 font-montserrat text-[12.8px] font-semibold text-white"
-              style={{
-                boxShadow:
-                  "0px 0px 27.4px rgba(39, 65, 192, 1), 0px 4px 4px rgba(0, 0, 0, 0.25)",
-                textShadow: "0px 1px 4px rgba(0, 0, 0, 0.25)",
-              }}
+            <Button
+              variant={ButtonVariantEnum.Secondary}
+              size={ButtonSizeEnum.Small}
+              fullWidth
+              onClick={() => onBuy?.(item)}
             >
               {t("buy")}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -205,14 +203,12 @@ const StoreCard: FC<Props> = ({ item }) => {
             className="relative h-[145px] w-[125px] overflow-hidden rounded-2xl"
             style={{ backgroundColor: item.imageBgColor }}
           >
-            {/* Blurred background image */}
             {hasImage && item.imageUrl && (
               <div
                 className="absolute inset-[-2px] bg-cover bg-center blur-sm"
                 style={{ backgroundImage: `url(${item.imageUrl})` }}
               />
             )}
-            {/* Center game logo */}
             {hasImage && item.imageUrl && (
               <div className="absolute inset-0 flex items-center justify-center pt-[25px]">
                 <div

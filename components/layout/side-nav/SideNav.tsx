@@ -192,9 +192,9 @@ const SideNav: FC<Props> = (props) => {
   const desktopMenuItems = useMemo(
     () => [
       { label: "Activities", icon: <SideNavIcon src="/icons/sidenav/activities.png" alt="Activities" />, href: "/activities" as const },
-      { label: "Wheel", icon: <SideNavIcon src="/icons/sidenav/wheel.png" alt="Wheel" />, href: "/wheel" as const },
-      { label: "Store", icon: <SideNavIcon src="/icons/sidenav/store.png" alt="Store" />, href: "/store" as const },
-      { label: "Missions", icon: <SideNavIcon src="/icons/sidenav/missions.png" alt="Missions" />, href: "/missions" as const },
+      { label: "Wheel", icon: <SideNavIcon src="/icons/sidenav/wheel.png" alt="Wheel" />, href: "/activities/wheel" as const },
+      { label: "Store", icon: <SideNavIcon src="/icons/sidenav/store.png" alt="Store" />, href: "/activities/store" as const },
+      { label: "Missions", icon: <SideNavIcon src="/icons/sidenav/missions.png" alt="Missions" />, href: "/activities/missions" as const },
       { label: "Casino", icon: <SideNavIcon src="/icons/sidenav/casino.png" alt="Casino" />, href: "/category/popular" as const },
       { label: "Live Casino", icon: <SideNavIcon src="/icons/sidenav/live-casino.png" alt="Live Casino" />, href: "/live-casino/all" as const },
       { label: "Sports", icon: <SideNavIcon src="/icons/sidenav/sports.png" alt="Sports" />, href: "/sports" as const },
