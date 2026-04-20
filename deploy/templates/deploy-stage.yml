@@ -69,6 +69,10 @@ stages:
           - name: IMAGE_PREFIX
             ${{ if eq(parameters.imagePrefix, 'prod') }}:
               value: ''
+            ${{ elseif eq(parameters.imagePrefix, 'staging') }}:
+              value: 'staging-'
+            ${{ elseif eq(variables['resources.pipeline.IgamingFrontBuild.sourceBranch'], 'refs/heads/main') }}:
+              value: ''
             ${{ else }}:
               value: 'staging-'
         environment:
